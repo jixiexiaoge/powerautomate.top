@@ -1,0 +1,236 @@
+---
+// 教程页共用：结果图、提示词框样式 + 复制提示词脚本
+---
+<style is:global>
+  .tut-figure {
+    margin: 0 0 26px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .tut-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 12 / 7;
+    object-fit: cover;
+  }
+  .tut-figure figcaption {
+    padding: 10px 16px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--text-3);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .tut-prompt {
+    margin: 18px 0 24px;
+    padding: 16px 18px;
+    background: #f4f8fc;
+    border: 1px solid #dbe7f2;
+    border-left: 4px solid var(--brand-1);
+    border-radius: 0 14px 14px 0;
+  }
+  .tut-prompt-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .tut-prompt-head strong {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-1);
+  }
+  .tut-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--brand-1);
+    cursor: pointer;
+    transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .tut-copy:hover {
+    background: #084f98;
+    transform: translateY(-1px);
+  }
+  .tut-prompt pre {
+    margin: 0;
+    padding: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: transparent;
+    color: var(--text-2);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.85;
+  }
+  .tut-lic {
+    margin: 20px 0;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .tut-lic h3 {
+    margin: 0 0 8px !important;
+    font-size: 15.5px !important;
+    font-weight: 800;
+    color: var(--text-1) !important;
+  }
+  .tut-lic ul {
+    margin: 6px 0 0 !important;
+  }
+  .tut-lic li {
+    font-size: 14px !important;
+    line-height: 1.85 !important;
+  }
+  .tut-verify {
+    margin: 18px 0;
+    padding: 16px 20px;
+    background: #f0f7ff;
+    border: 1px solid #cfe2f5;
+    border-radius: 16px;
+  }
+  .tut-verify ul {
+    margin: 6px 0 0 !important;
+  }
+  .tut-verify li {
+    font-size: 14px !important;
+  }
+  @media (max-width: 680px) {
+    .tut-prompt {
+      padding: 13px 14px;
+    }
+    .tut-prompt pre {
+      font-size: 13px;
+    }
+    .tut-lic,
+    .tut-verify {
+      padding: 14px 15px;
+    }
+  }
+  .tut-team {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    margin: 26px 0 8px;
+    padding: 20px 22px;
+    color: #fff;
+    background: linear-gradient(135deg, #0a2540 0%, #0f4c81 100%);
+    border-radius: 18px;
+  }
+  .tut-team h3 {
+    margin: 0 0 6px !important;
+    font-size: 18px !important;
+    font-weight: 800;
+    color: #fff !important;
+  }
+  .tut-team p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #c6dcf0;
+  }
+  .tut-team-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .tut-team-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0a4f9e;
+    background: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tut-team-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0, 20, 45, 0.24);
+  }
+  .tut-team-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #dceaf7;
+    text-decoration: none;
+  }
+  .tut-team-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    .tut-team {
+      padding: 16px 16px;
+    }
+    .tut-team-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  const copy = async (btn: HTMLButtonElement) => {
+    const targetId = btn.dataset.copyPrompt || '';
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    const text = target.textContent || '';
+    const original = btn.dataset.label || btn.textContent || '复制提示词';
+    btn.dataset.label = original;
+    const done = () => {
+      btn.textContent = '已复制 ✓';
+      window.setTimeout(() => {
+        if (btn.isConnected) btn.textContent = original;
+      }, 1600);
+    };
+    try {
+      await navigator.clipboard.writeText(text);
+      done();
+      return;
+    } catch (e) {
+      /* 回退到 execCommand，兼容微信内置浏览器等 */
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (ok) {
+        done();
+        return;
+      }
+    } catch (e) {}
+    window.prompt('请手动复制以下内容（长按全选后复制）', text);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => copy(btn));
+  });
+</script>

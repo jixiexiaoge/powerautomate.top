@@ -1,0 +1,207 @@
+---
+import ArticlePage from '../../../components/ArticlePage.astro';
+import TutorialExtras from '../../../components/TutorialExtras.astro';
+import { caseById } from '../../../data/skill-tree-cases';
+
+const c = caseById.weekly;
+const url = 'https://powerautomate.top' + c.tutorial;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: 'Copilot 技能树', item: 'https://powerautomate.top/copilot-skill-tree/' },
+      { '@type': 'ListItem', position: 3, name: '用 Copilot 整理项目周报', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: '用 Copilot 从邮件和会议纪要整理项目周报',
+    description:
+      '用 Microsoft 365 Copilot 或 Copilot Chat 把本周邮件、会议纪要和任务清单整理成一页项目周报：含虚构样例数据、可复制提示词、结果核对方法，以及许可与入口没开时的替代做法。',
+    image: 'https://powerautomate.top/images/skill-tree/result-weekly.webp',
+    author: {
+      '@type': 'Person',
+      name: '朱栋（Jeff Zhu）',
+      alternateName: '机械小鸽',
+      jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP',
+      url: 'https://powerautomate.top/aboutjeff/',
+    },
+    publisher: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    inLanguage: 'zh-CN',
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    mainEntityOfPage: url,
+  },
+];
+---
+
+<ArticlePage
+  title="用 Copilot 从邮件和会议纪要整理项目周报｜虚构样例与可复制提示词 · 机械小鸽"
+  description="手把手用 Microsoft 365 Copilot 或 Copilot Chat 把本周邮件、会议纪要和任务清单整理成一页项目周报：附虚构样例数据、可复制提示词、结果核对方法，以及需要什么许可证、入口没开怎么办。"
+  keywords="Copilot 周报,Copilot 会议纪要,Microsoft 365 Copilot 项目周报,Copilot Chat 提示词,项目周报模板,Work IQ 工作周报,朱栋,机械小鸽"
+  category="项目周报"
+  crumbParentLabel="Copilot 技能树"
+  crumbParentHref="/copilot-skill-tree/"
+  h1="如何用 Copilot 从邮件和会议纪要整理项目周报"
+  lead="周报难的不是写，而是从邮件、纪要和任务清单里找出「哪条有依据、哪条还没确认」。这篇教程用一份虚构的星桥项目数据，示范怎样让 Copilot 输出一页可追溯的项目周报，并保留「未提及」。"
+  date="2026-12-19"
+  readMins={5}
+  ogImage="/images/skill-tree/og-skill-tree.jpg"
+  jsonLd={jsonLd}
+  i18n={false}
+>
+  <figure class="tut-figure">
+    <img
+      src="/images/skill-tree/result-weekly.webp"
+      alt="星桥项目第 12 周周报结果示意：本周结论、进展表格与风险提示，使用虚构样例数据"
+      width="960"
+      height="560"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption>结果示意 · 使用虚构样例「星桥项目」生成，不指代任何实际项目或客户。</figcaption>
+  </figure>
+
+  <h2>你将得到什么</h2>
+  <p>
+    一份五段式项目周报：<strong>本周结论、已完成、进行中、风险与逾期、下周计划</strong>。每条进展都带来源（邮件主题与日期，或会议名称与日期）；资料里没写的负责人、日期和进度统一显示为「未提及」，相互矛盾的说法并列呈现，交给项目负责人判断。
+  </p>
+  <p>
+    整个流程大约 10–15 分钟。课堂里我常让学员先用手上的虚构或脱敏资料跑一遍，再拿自己的岗位材料替换——关键不是让 Copilot「写得更漂亮」，而是让它<strong>不替你把不知道的事编出来</strong>。
+  </p>
+
+  <h2>虚构样例数据</h2>
+  <p>以下数据全部为虚构教学样例，用来演示提示词和核对方法。真实使用时请换成脱敏后的项目资料。</p>
+  <div class="art-table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>状态</th>
+          <th>事项</th>
+          <th>说明</th>
+          <th>来源</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>已完成</td>
+          <td>样件验收</td>
+          <td>验收单已签字</td>
+          <td>任务清单（周一）</td>
+        </tr>
+        <tr>
+          <td>进行中</td>
+          <td>供应商比价</td>
+          <td>等待第二轮报价；负责人：采购-王敏</td>
+          <td>周四采购邮件</td>
+        </tr>
+        <tr>
+          <td>已逾期</td>
+          <td>包装确认</td>
+          <td>截止日已过，尚无确认记录</td>
+          <td>任务清单 / 周三项目例会</td>
+        </tr>
+        <tr>
+          <td>下周准备</td>
+          <td>项目评审</td>
+          <td>整理风险清单（负责人与日期未提及）</td>
+          <td>任务清单</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>周三项目例会：</strong>确认样件验收通过；包装确认因包材规格未定而延后，需项目发起人确认是否接受替代包材。</li>
+    <li><strong>周四采购邮件：</strong>已收到甲、乙两家第二轮报价，预计下周二前完成比价。</li>
+  </ul>
+
+  <h2>操作步骤</h2>
+  <ol>
+    <li>
+      <strong>准备三样材料：</strong>本周相关邮件、会议纪要或回顾、任务清单。课堂或公开演示只用虚构、脱敏材料；不要把自己的真实客户报价、未公开财务数据贴进未经批准的 AI 工具。
+    </li>
+    <li>
+      <strong>选择入口：</strong>有 Microsoft 365 Copilot 许可时，可以在 Outlook、Teams 或 Copilot Chat 中引用本周邮件、会议回顾和任务文件；只有 Copilot Chat 时，把上述文本直接粘贴到对话里，同样能完成下面的提示词练习。具体入口名称与引用方式以企业租户当前开放的功能为准。
+    </li>
+    <li>
+      <strong>粘贴提示词并补充资料：</strong>使用下方提示词，把「星桥项目」资料替换成你的脱敏资料。先只给资料，等它输出一版，再让它按你的意见修改。
+    </li>
+    <li>
+      <strong>逐条核对来源：</strong>随便挑 3 条进展回查原文。找不到来源、或资料没写却被补出负责人和日期的，直接删掉或标为「待确认」。
+    </li>
+    <li>
+      <strong>人工确认后发送：</strong>Copilot 只产出草稿，不替任何人发送邮件、创建任务或更改日程。</li>
+  </ol>
+
+  <h2>可复制提示词</h2>
+  <div class="tut-prompt">
+    <div class="tut-prompt-head">
+      <strong>项目周报 · 可复制提示词</strong>
+      <button type="button" class="tut-copy" data-copy-prompt="tutPrompt">复制提示词</button>
+    </div>
+    <pre id="tutPrompt">{c.prompt}</pre>
+  </div>
+
+  <h2>怎么核对结果</h2>
+  <div class="tut-verify">
+    <ul>
+      <li><strong>来源可回查：</strong>每条进展都能对上邮件主题与日期，或会议名称与日期。对不上就删掉或标注待确认。</li>
+      <li><strong>缺失不补全：</strong>资料没写的负责人、截止日期和进度应显示「未提及」，而不是被自动填成看起来合理的值。</li>
+      <li><strong>矛盾并列：</strong>如果邮件与纪要说法不一致，应并列呈现并注明版本或日期，而不是只保留其中一条。</li>
+      <li><strong>不做越权动作：</strong>输出只是一份周报草稿，不包含已发送邮件、已创建任务等承诺。</li>
+    </ul>
+  </div>
+
+  <h2>需要什么许可证？入口没开怎么办</h2>
+  <div class="tut-lic">
+    <h3>需要什么许可证</h3>
+    <ul>
+      <li><strong>在 Outlook、Teams 等应用内使用 Copilot</strong>（引用邮件、会议回顾、任务）：需要 Microsoft 365 Copilot 许可，并由企业管理员启用相应功能；可引用的资料范围还取决于账号本身的邮件、会议与文件权限。</li>
+      <li><strong>跨应用自动汇总本周工作</strong>（例如 Work IQ 类工作周报能力）：属于较新的 Copilot 能力，对许可、租户配置和部署进度有要求，请以微软当前方案与企业实际租户为准，不要默认全员已开通。</li>
+      <li><strong>Copilot Chat：</strong>符合条件的 Microsoft 365 商业或企业订阅通常提供工作版 Copilot Chat，具体可用范围与数据保护以企业租户和微软当前方案为准。</li>
+    </ul>
+    <h3>入口没开或没有许可怎么办</h3>
+    <ul>
+      <li><strong>用 Copilot Chat 的文本路径：</strong>把邮件正文、会议纪要、任务清单复制进对话，使用同一条提示词；成果一致，只是需要你手动提供资料。不要在工作账号之外的消费者工具里粘贴企业敏感资料。</li>
+      <li><strong>先固定模板：</strong>用一页固定周报模板手填，把「来源」列作为必填项；等许可到位后，再把模板直接交给 Copilot 执行。</li>
+      <li><strong>企业培训怎么安排：</strong>如果团队许可不统一，可先做 <a href="/courses/microsoft-365-copilot/">Microsoft 365 Copilot 企业内训</a> 的「只有 Copilot Chat」起点课，先把提示词与核对习惯练起来；有许可后再补 Outlook、Teams 的岗位实战。</li>
+    </ul>
+  </div>
+
+  <h2>回到技能树继续查</h2>
+  <div class="art-link-grid">
+    <a href="/copilot-skill-tree/#skill-1-3">
+      <strong>技能树节点：Work IQ 工作周报</strong>
+      <span>课堂进阶 · 查看适用场景与权限条件</span>
+    </a>
+    <a href="/copilot-skill-tree/#case-weekly">
+      <strong>在技能树中体验做周报案例</strong>
+      <span>按任务状态筛选的虚构样例与可复制提示词</span>
+    </a>
+    <a href="/courses/microsoft-365-copilot/">
+      <strong>Microsoft 365 Copilot 企业内训</strong>
+      <span>按岗位准备脱敏材料，现场练提示词与核对方法</span>
+    </a>
+    <a href="/copilot-skill-tree/tutorials/supplier-quote-comparison/">
+      <strong>下一篇：Copilot 做供应商报价对比</strong>
+      <span>别把缺失运费当成零，逐项算清总价与缺失项</span>
+    </a>
+  </div>
+
+  <div class="tut-team">
+    <div>
+      <h3>给团队做一场同类实训</h3>
+      <p>把周报任务换成贵司的脱敏邮件、会议纪要与任务清单，在半天或 1 天内让学员做出可复用的 Copilot 工作流。</p>
+    </div>
+    <div class="tut-team-actions">
+      <a class="tut-team-btn" href="/?course=microsoft-365-copilot&from=tutorial-weekly#contact">获取企业内训方案</a>
+      <a class="tut-team-link" href="/courses/microsoft-365-copilot/">查看对应课程 →</a>
+    </div>
+  </div>
+</ArticlePage>
+
+<TutorialExtras />

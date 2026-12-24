@@ -1,0 +1,647 @@
+---
+import courses from '../data/courses.json';
+
+const flagshipOptions = [
+  { value: 'microsoft-365-copilot', label: 'Microsoft 365 Copilot 企业内训' },
+  { value: 'copilot-studio', label: 'Copilot Studio 企业智能体培训' },
+  { value: 'procurement-ai', label: '制造业采购 AI 培训' },
+];
+const flagshipValues = new Set(flagshipOptions.map((o) => o.value));
+const courseOptions = [
+  ...flagshipOptions,
+  ...courses.filter((c) => !flagshipValues.has(c.slug)).map((c) => ({ value: c.slug, label: c.title })),
+];
+
+const contacts = [
+  { type: 'wechat', label: '微信', value: '133-4581-8119', copy: '13345818119', color: '#07c160' },
+  { type: 'phone', label: '手机', value: '133 4581 8119', href: 'tel:13345818119', color: '#0a66c2' },
+  { type: 'mail', label: '邮箱', value: 'zhudongjer@hotmail.com', href: 'mailto:zhudongjer@hotmail.com', color: '#0a66c2' },
+  { type: 'linkedin', label: 'LinkedIn', value: 'jeffzhudong', href: 'https://cn.linkedin.com/in/jeffzhudong/zh-cn', color: '#0a66c2' },
+  { type: 'github', label: 'GitHub', value: 'jixiexiaoge', href: 'https://github.com/jixiexiaoge', color: '#1f2937' },
+  { type: 'bilibili', label: 'Bilibili', value: '机械小鸽', href: 'https://space.bilibili.com/40097653', color: '#fb7299' },
+  { type: 'youtube', label: 'YouTube', value: '机械小鸽频道', href: 'https://www.youtube.com/@%E6%9C%BA%E6%A2%B0%E5%B0%8F%E9%B8%BD', color: '#ff0033' },
+  { type: 'video', label: '公开试听', value: 'Bilibili 免费课', href: 'https://www.bilibili.com/cheese/play/ep263324', color: '#fb7299' },
+];
+---
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">联系与咨询</span>
+      <h2 class="section-title">提交<span class="grad">企业内训需求</span></h2>
+      <p class="section-desc">
+        只填 3 项必填：公司、联系方式、想解决的问题；人数与期望日期选填。
+        提交后会生成一封需求邮件，也可以复制内容通过微信发送。常驻苏州，支持线上 / 线下 / 混合式交付。
+      </p>
+      <p class="contact-channel-note">在线咨询采用邮件方式：提交后生成需求邮件，请在邮箱中确认发送；急事可直接拨打 / 微信 133 4581 8119（朱栋）。</p>
+    </div>
+
+    <div class="inquiry-grid">
+      <form class="inquiry-form reveal" id="inquiryForm" novalidate>
+        <div class="field">
+          <label for="q-company">公司名称 <span class="req" aria-hidden="true">*</span></label>
+          <input id="q-company" name="company" type="text" autocomplete="organization" required placeholder="例如：某制造业企业（上海）" />
+        </div>
+        <div class="field">
+          <label for="q-contact">联系方式 <span class="req" aria-hidden="true">*</span></label>
+          <input id="q-contact" name="contact" type="text" autocomplete="tel" required placeholder="手机 / 微信 / 邮箱，任选其一" />
+        </div>
+        <div class="field field-full">
+          <label for="q-course">意向课程（选填，页面会自动带入）</label>
+          <select id="q-course" name="course">
+            <option value="">不确定，帮我推荐</option>
+            {courseOptions.map((o) => (
+              <option value={o.value}>{o.label}</option>
+            ))}
+          </select>
+          <p class="prefill-note" id="coursePrefill" hidden></p>
+        </div>
+        <div class="field field-full">
+          <label for="q-need">想解决的问题 <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="q-need" name="need" rows="4" required placeholder="例如：约 200 人制造企业，已有 Microsoft 365 许可，想让采购和财务用 Copilot 做报价对比与报表分析，希望安排 1 天内训"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="q-size">人数（选填）</label>
+            <input id="q-size" name="size" type="text" inputmode="numeric" placeholder="例如：25 人" />
+          </div>
+          <div class="field">
+            <label for="q-date">期望日期（选填）</label>
+            <input id="q-date" name="date" type="text" placeholder="例如：2027 年 3 月，或暂不确定" />
+          </div>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden>请先填写公司名称、联系方式和想解决的问题。</p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            生成邮件草稿
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2" />
+              <path d="M4 7.5l8 5.5 8-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <span class="form-hint">点击后会打开邮件草稿，还需要在邮箱里确认发送；如果没弹出邮箱，可在下方一键复制需求内容，通过微信发送。</span>
+        </div>
+      </form>
+
+      <aside class="inquiry-side reveal d-1">
+        <div class="side-card">
+          <h3 class="side-title">也可以直接联系</h3>
+          <div class="side-contacts">
+            {contacts.map((c) => (
+              c.copy ? (
+                <button type="button" class="contact-row" data-copy={c.copy}>
+                  <span class="contact-dot" style={`--c:${c.color}`} aria-hidden="true">{c.type === 'wechat' ? '微' : c.type.slice(0, 1).toUpperCase()}</span>
+                  <span class="contact-info">
+                    <span class="contact-label">{c.label}</span>
+                    <span class="contact-value">{c.value}</span>
+                  </span>
+                  <span class="contact-hint">点击复制</span>
+                </button>
+              ) : (
+                <a class="contact-row" href={c.href} target={c.href.startsWith('mailto:') || c.href.startsWith('tel:') ? undefined : '_blank'} rel={c.href.startsWith('mailto:') || c.href.startsWith('tel:') ? undefined : 'noopener'}>
+                  <span class="contact-dot" style={`--c:${c.color}`} aria-hidden="true">{c.type === 'mail' ? '@' : c.type === 'phone' ? 'T' : c.type === 'video' ? '▶' : c.label.slice(0, 1)}</span>
+                  <span class="contact-info">
+                    <span class="contact-label">{c.label}</span>
+                    <span class="contact-value">{c.value}</span>
+                  </span>
+                  <span class="contact-hint" aria-hidden="true">↗</span>
+                </a>
+              )
+            ))}
+          </div>
+          <p class="side-note">微信同手机号。邮箱与电话是主要备用通道；工作日会尽快回复。</p>
+        </div>
+      </aside>
+    </div>
+
+    <p class="noscript-note">
+      如果表单无法使用，请直接发邮件至
+      <a href="mailto:zhudongjer@hotmail.com">zhudongjer@hotmail.com</a>
+      或致电 / 微信 <a href="tel:13345818119">133 4581 8119</a>。
+    </p>
+
+    <div class="inquiry-result" id="inquiryResult" hidden>
+      <div class="result-head">
+        <span class="result-badge">已生成需求邮件</span>
+        <p class="result-desc">已尝试打开您的邮件客户端。若没有弹出，可复制下方内容，通过微信或手机发给我。</p>
+      </div>
+      <pre class="result-text" id="resultText"></pre>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copyInquiry">复制需求内容</button>
+        <a class="btn btn-ghost" id="mailtoLink" href="mailto:zhudongjer@hotmail.com">重新打开邮件</a>
+        <button type="button" class="btn btn-ghost" data-copy="13345818119">复制微信号</button>
+        <a class="btn btn-ghost" href="tel:13345818119">拨打 133 4581 8119</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+  #contact {
+    scroll-margin-top: 84px;
+  }
+  .inquiry-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: 20px;
+    max-width: 1040px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .inquiry-form,
+  .side-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .inquiry-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: clamp(20px, 3vw, 28px);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+  .field-full,
+  .field-row,
+  .form-actions,
+  .form-error {
+    grid-column: 1 / -1;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+  .req {
+    color: #d64545;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-1);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 112px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-4);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--brand-1);
+    box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.14);
+  }
+  .contact-channel-note {
+    max-width: 760px;
+    margin: 12px auto 0;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-2);
+    background: #f2f8ff;
+    border: 1px solid #cfe2f5;
+    border-radius: 12px;
+  }
+  .prefill-note {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #0a66c2;
+  }
+  .form-error {
+    margin: 0;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #b42318;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+    border-radius: var(--r-sm);
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .form-hint {
+    flex: 1;
+    min-width: 200px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-3);
+  }
+
+  .inquiry-side {
+    position: sticky;
+    top: 88px;
+  }
+  .side-card {
+    padding: clamp(18px, 2.6vw, 24px);
+  }
+  .side-title {
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-1);
+  }
+  .side-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 9px 10px;
+    text-align: left;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  a.contact-row:hover,
+  button.contact-row:hover {
+    background: #fff;
+    border-color: color-mix(in srgb, var(--brand-1) 30%, #fff);
+    transform: translateY(-1px);
+  }
+  .contact-dot {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 11%, #fff);
+  }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .contact-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+  .contact-value {
+    font-size: 12px;
+    color: var(--text-3);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .contact-hint {
+    margin-left: auto;
+    flex: none;
+    font-size: 11px;
+    color: var(--text-4);
+    white-space: nowrap;
+  }
+  .side-note {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-4);
+  }
+
+  .noscript-note {
+    max-width: 1040px;
+    margin: 14px auto 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-3);
+    text-align: center;
+  }
+  .noscript-note a {
+    color: var(--brand-1);
+    text-decoration: underline;
+  }
+
+  .inquiry-result {
+    max-width: 1040px;
+    margin: 20px auto 0;
+    padding: clamp(18px, 2.6vw, 24px);
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--brand-1) 35%, #fff);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .result-badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-1);
+    background: var(--brand-grad-soft);
+  }
+  .result-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-3);
+  }
+  .result-text {
+    max-height: 240px;
+    overflow: auto;
+    margin: 0 0 14px;
+    padding: 14px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--text-2);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+  }
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #16192c;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    z-index: 300;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    .inquiry-grid {
+      grid-template-columns: 1fr;
+    }
+    .inquiry-side {
+      position: static;
+    }
+    .side-contacts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .inquiry-form {
+      grid-template-columns: 1fr;
+    }
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+    .side-contacts {
+      grid-template-columns: 1fr;
+    }
+    .result-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  const toast = document.getElementById('toast');
+  let toastTimer: number | undefined;
+  let lastInquiryBody = '';
+  const isEn = () => {
+    const api = (window as any).siteI18n;
+    return Boolean(api && api.lang === 'en');
+  };
+
+  function showToast(msg: string) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+  }
+
+  const form = document.getElementById('inquiryForm') as HTMLFormElement | null;
+  const result = document.getElementById('inquiryResult');
+  const resultText = document.getElementById('resultText');
+  const mailtoLink = document.getElementById('mailtoLink') as HTMLAnchorElement | null;
+  const formError = document.getElementById('formError');
+  const courseSelect = document.getElementById('q-course') as HTMLSelectElement | null;
+  const coursePrefill = document.getElementById('coursePrefill');
+
+  // 从课程页 / 教程页 / 首页入口带入的课程与来源（白名单映射）
+  const FROM_LABELS: Record<string, [string, string]> = {
+    hero: ['首页首屏', 'Home hero'],
+    'hero-card': ['首页选课卡', 'Home course card'],
+    nav: ['顶部导航', 'Top navigation'],
+    home: ['首页', 'Home page'],
+    footer: ['页脚', 'Footer'],
+    courses: ['课程体系', 'Courses'],
+    'course-index': ['课程总览', 'Courses overview'],
+    'role-hr': ['课程总览 · HR / L&D', 'Courses · HR / L&D'],
+    'role-procurement': ['课程总览 · 采购 / 财务', 'Courses · Procurement / Finance'],
+    'role-business': ['课程总览 · 业务负责人', 'Courses · Business leaders'],
+    'role-it': ['课程总览 · IT / 研发', 'Courses · IT / R&D'],
+    'course-microsoft-365-copilot': ['Microsoft 365 Copilot 课程页', 'Microsoft 365 Copilot course page'],
+    'course-copilot-studio': ['Copilot Studio 课程页', 'Copilot Studio course page'],
+    'course-procurement-ai': ['制造业采购 AI 课程页', 'Procurement AI course page'],
+    'tutorial-weekly': ['周报教程页', 'Weekly report tutorial'],
+    'tutorial-quote': ['采购比价教程页', 'Supplier quote tutorial'],
+    'tutorial-sales': ['销售看板教程页', 'Sales dashboard tutorial'],
+    tutorials: ['教程页', 'Tutorial page'],
+    'skill-tree': ['Copilot 技能树', 'Copilot Skill Tree'],
+    cases: ['案例库', 'Case library'],
+    partners: ['机构合作页', 'Partners page'],
+    resources: ['资源中心', 'Resources page'],
+    insights: ['文章页', 'Article page'],
+    about: ['讲师介绍页', 'About page'],
+  };
+  const query = new URLSearchParams(window.location.search);
+  const fromKey = query.get('from') || '';
+  const fromEntry =
+    FROM_LABELS[fromKey] ||
+    (location.pathname === '/' ? ['首页', 'Home page'] : location.pathname.startsWith('/courses/') ? ['课程体系', 'Courses'] : null);
+  const paramCourse = query.get('course') || '';
+  if (courseSelect && paramCourse) {
+    const opt = Array.from(courseSelect.options).find((o) => o.value === paramCourse);
+    if (opt && opt.value) {
+      courseSelect.value = paramCourse;
+      if (coursePrefill) {
+        coursePrefill.textContent = isEn()
+          ? `Pre-filled from page: ${opt.textContent}. You can change it if needed.`
+          : `已从页面带入：${opt.textContent}，可直接修改。`;
+        coursePrefill.hidden = false;
+      }
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy || '';
+      const ok = await copyText(text);
+      const short = text.length < 30;
+      showToast(
+        ok
+          ? short
+            ? (isEn() ? 'Copied: ' : '已复制：') + text
+            : isEn()
+              ? 'Inquiry copied. Paste it into WeChat to send.'
+              : '需求内容已复制，可粘贴到微信发送'
+          : (isEn() ? 'Please copy manually: ' : '请手动复制：') + text
+      );
+    });
+  });
+
+  const copyInquiryBtn = document.getElementById('copyInquiry');
+  if (copyInquiryBtn) {
+    copyInquiryBtn.addEventListener('click', async () => {
+      const ok = await copyText(lastInquiryBody);
+      showToast(
+        ok
+          ? isEn()
+            ? 'Inquiry copied. Paste it into WeChat to send.'
+            : '需求内容已复制，可粘贴到微信发送'
+          : isEn()
+            ? 'Copy failed. Please select and copy the text above manually.'
+            : '复制失败，请长按上方文本框手动复制'
+      );
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const company = String(data.get('company') || '').trim();
+      const contact = String(data.get('contact') || '').trim();
+      const need = String(data.get('need') || '').trim();
+      const size = String(data.get('size') || '').trim();
+      const date = String(data.get('date') || '').trim();
+      const courseCode = courseSelect ? courseSelect.value : '';
+      const courseText = courseCode && courseSelect?.selectedOptions[0]
+        ? (courseSelect.selectedOptions[0].textContent || '').trim()
+        : '';
+      const fromZh = fromEntry ? fromEntry[0] : '';
+      const fromEn = fromEntry ? fromEntry[1] : '';
+
+      if (!company || !contact || !need) {
+        if (formError) {
+          formError.hidden = false;
+          formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+      if (formError) formError.hidden = true;
+
+      const en = isEn();
+      const lines = en
+        ? [
+            'Enterprise Training Inquiry',
+            'Company: ' + company,
+            'Contact: ' + contact,
+            courseText ? 'Preferred course: ' + courseText : '',
+            'Questions / goals: ' + need,
+            size ? 'Expected attendees: ' + size : '',
+            date ? 'Preferred date: ' + date : '',
+            fromEn ? 'Source page: ' + fromEn : '',
+            '',
+            '(Submitted from the training inquiry form on powerautomate.top)',
+          ].filter(Boolean)
+        : [
+            '企业内训需求',
+            '公司名称：' + company,
+            '联系方式：' + contact,
+            courseText ? '意向课程：' + courseText : '',
+            '想解决的问题：' + need,
+            size ? '预计人数：' + size : '',
+            date ? '期望日期：' + date : '',
+            fromZh ? '来源页面：' + fromZh : '',
+            '',
+            '（来自 powerautomate.top 内训需求表单）',
+          ].filter(Boolean);
+      const body = lines.join('\n');
+      const subjectBase = en ? 'Training Inquiry | ' + company : '企业内训需求咨询｜' + company;
+      const subject = subjectBase + (courseText ? (en ? ' | ' : '｜') + courseText : '');
+      const mailto = 'mailto:zhudongjer@hotmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+      lastInquiryBody = body;
+      if (resultText) resultText.textContent = body;
+      if (mailtoLink) mailtoLink.href = mailto;
+      if (result) {
+        result.hidden = false;
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      window.location.href = mailto;
+    });
+  }
+</script>

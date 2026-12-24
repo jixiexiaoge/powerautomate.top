@@ -1,0 +1,175 @@
+---
+const services = [
+  {
+    icon: 'training',
+    title: '企业培训',
+    desc: '从全员 AI 入门、岗位实战到企业智能体与流程自动化，9 大系列 23 门课程按岗位与业务场景组合定制。',
+    tags: ['企业内训', '定制培训', '高管专题', '实战工作坊'],
+    accent: '#0a66c2',
+    link: { href: '/courses/', label: '看课程体系与选课指南' },
+  },
+  {
+    icon: 'consulting',
+    title: '顾问咨询与 PoC',
+    desc: '从 AI 场景梳理、需求调研到方案设计与 PoC 验证，帮助企业把课堂练习推进为可验证的业务方案。',
+    tags: ['AI 场景梳理', '需求调研', 'PoC 验证', '实施辅导'],
+    accent: '#0a66c2',
+    link: { href: '#contact', label: '聊一次需求' },
+  },
+  {
+    icon: 'development',
+    title: '项目开发',
+    desc: 'Power Apps / Power Automate / Copilot Studio 端到端项目交付；可评估 ERP／SAP 对接，范围以接口、权限和验证结果为准。',
+    tags: ['Power Apps', 'Power Automate', 'Copilot Studio', 'API 集成'],
+    accent: '#0a66c2',
+    link: { href: '/aboutjeff/#projects', label: '看交付场景' },
+  },
+];
+---
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">服务能力</span>
+      <h2 class="section-title">三条业务线，<span class="grad">一站式覆盖</span></h2>
+      <p class="section-desc">培训、咨询、开发并行推进，从能力建设到项目落地的全链路数字化服务</p>
+    </div>
+
+    <div class="service-grid">
+      {services.map((s, i) => (
+        <div class={`service reveal d-${i + 1}`} style={`--accent:${s.accent}`}>
+          <div class="service-top">
+            <span class="service-icon" aria-hidden="true">
+              {s.icon === 'training' && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" stroke="currentColor" stroke-width="1.7"/><path d="M3 8h18M8 3v5M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              )}
+              {s.icon === 'consulting' && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M5 4a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H9l-4 4V4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7h6M9 10.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              )}
+              {s.icon === 'development' && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              )}
+            </span>
+            <span class="service-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <h3 class="service-title">{s.title}</h3>
+          <p class="service-desc">{s.desc}</p>
+          <div class="service-tags">
+            {s.tags.map((t) => <span class="service-tag">{t}</span>)}
+          </div>
+          <a class="service-link" href={s.link.href}>
+            {s.link.label}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .service {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .service:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-2);
+  }
+
+  .service-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, #fff);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, #fff);
+  }
+  .service-num {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-4);
+    font-variant-numeric: tabular-nums;
+  }
+  .service-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .service-title {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+    margin-bottom: 10px;
+  }
+  .service-desc {
+    font-size: 16px;
+    color: var(--text-2);
+    line-height: 1.7;
+    min-height: 5.1em;
+    margin-bottom: 18px;
+  }
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .service-tag {
+    display: inline-flex;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--brand-1);
+    transition: gap 0.25s var(--ease), color 0.25s var(--ease);
+  }
+  .service-link:hover {
+    gap: 10px;
+    color: #0958a8;
+  }
+
+  @media (max-width: 900px) {
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

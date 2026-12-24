@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copilot Studio｜企业智能体公开演示场景与课堂实践</title>
+  <meta name="description" content="10 个脱敏改编的 Copilot Studio 企业智能体公开演示场景（用于课堂讲解与方法说明），涵盖知识问答、数据查询、交互式录单、合同审查、公共邮箱自动处理与主动异常预警，附 39 张课程知识卡。" />
+  <link rel="canonical" href="https://powerautomate.top/cases/copilot-studio/" />
+  <meta name="theme-color" content="#0077b5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="机械小鸽 · 朱栋" />
+  <meta property="og:title" content="Copilot Studio｜企业智能体公开演示场景与课堂实践" />
+  <meta property="og:description" content="10 个脱敏改编的 Copilot Studio 企业智能体公开演示场景（用于课堂讲解与方法说明），涵盖知识问答、数据查询、交互式录单、合同审查、公共邮箱自动处理与主动异常预警，附 39 张课程知识卡。" />
+  <meta property="og:url" content="https://powerautomate.top/cases/copilot-studio/" />
+  <meta property="og:image" content="https://powerautomate.top/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./shared/showcase.css" />
+  <script>try{if(localStorage.getItem('jeffSiteLang')==='en'||/[?&]lang=en(?:&|$)/.test(location.search))document.documentElement.classList.add('i18n-pending')}catch(e){}</script>
+  <style>html.i18n-pending body{visibility:hidden}</style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="grid-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Sticky Top Bar with Subpage Navigation -->
+    <header class="topbar">
+      <a class="back-home" href="/aboutjeff/" title="返回机械小鸽 · 讲师主页">
+        <span class="back-arrow" aria-hidden="true">←</span><span class="back-text">机械小鸽</span>
+      </a>
+      <a class="brand" href="./index.html">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+          </svg>
+        </div>
+        <span>Copilot Studio</span>
+      </a>
+
+      <nav class="subpage-nav" aria-label="专题子页面导航">
+        <a class="subpage-link active" href="./index.html">🏢 外企落地案例 (10)</a>
+        <a class="subpage-link" href="./M365-Copilot-Agents/index.html">🤖 M365 内置 Agents (10)</a>
+        <a class="subpage-link" href="./Power-Platform-Cards/index.html">⚡ Power Platform 知识卡 (10)</a>
+        <a class="subpage-link" href="./M365-Copilot-Cards/index.html">💼 M365 Copilot 办公卡 (9)</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-pill lang-pill" type="button" data-lang-switch translate="no" data-no-i18n aria-label="Switch to English" title="Switch to English">EN</button>
+        <a class="btn-pill" href="/courses/copilot-studio/" title="查看 Copilot Studio 企业智能体培训课程">🎓 对应课程</a>
+        <button class="btn-pill" id="btnThemeToggle" title="切换课堂亮色 / 深色影院背景">🌙 深色模式</button>
+        <button class="btn-pill" id="btnRandomCase" title="课堂随机抽取一个案例进行全屏讲解">🎲 随机抽签</button>
+        <button class="btn-pill primary" id="btnFullscreenPage">⛶ 全屏演示</button>
+      </div>
+    </header>
+
+    <div class="demo-classify-note" role="note">
+      <strong>内容分类：公开演示 · 课堂练习场景</strong>
+      <span>本页为脱敏改编的公开演示与课堂讨论材料，用于说明方法与课堂讲解，不代表任何具体客户的真实部署结果或成效承诺。</span>
+      <span>相关课程：<a href="/courses/copilot-studio/">Copilot Studio 企业智能体培训</a> · <a href="/?course=copilot-studio&from=cases#contact">获取同类内训方案</a></span>
+    </div>
+
+    <!-- Hero Welcome Section -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        MICROSOFT COPILOT STUDIO · ENTERPRISE DEPLOYMENTS
+      </div>
+      <h1>
+        外企场景脱敏改编的<br />
+        <span class="gradient-text">企业级智能体演示矩阵</span>
+      </h1>
+      <p class="hero-desc">
+        基于跨国企业与外企常见业务流程脱敏改编，用于公开演示与课堂讲解。从基础的知识问答起步，逐步演进至业务数据查询、交互式录单、文档合规审查、公共邮箱自动处理与主动异常监控——点击下方任意场景方块进入全屏预览，或通过顶部导航切换至「M365 内置 Agents」与「知识卡片」专题子页面。
+      </p>
+
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <div class="metric-val">10+1</div>
+          <div class="metric-label">典型企业落地场景（含 MCP 扩展）</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">39 张</div>
+          <div class="metric-label">全套课程可视化架构与知识卡片</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">4 大专题</div>
+          <div class="metric-label">落地案例 · 内置 Agent · 底座 · 办公</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">公开演示</div>
+          <div class="metric-label">脱敏改编场景，用于课堂讲解与方法说明</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Interaction Controls -->
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">全部场景 (10)</button>
+        <button class="filter-tab" data-filter="qa">知识问答类 (3)</button>
+        <button class="filter-tab" data-filter="data">数据查询与业务办理 (3)</button>
+        <button class="filter-tab" data-filter="doc">文档分析类 (2)</button>
+        <button class="filter-tab" data-filter="proactive">主动执行类 (2)</button>
+      </div>
+      <div class="hint-text">
+        <span>点击卡片进入全屏预览</span>
+        <span>·</span>
+        <span><span class="kbd">ESC</span> 回退主页</span>
+        <span>·</span>
+        <span><span class="kbd">←</span> <span class="kbd">→</span> 切换案例</span>
+      </div>
+    </div>
+
+    <!-- 10 Case Bento Grid -->
+    <main class="cases-grid" id="casesGrid"></main>
+
+    <!-- Subpage Hub Section -->
+    <section class="section-block" id="subpagesSection">
+      <div class="section-head">
+        <div>
+          <h2>📚 课堂专题子页面导航</h2>
+          <p>已将新增资料按主题归类至独立子文件夹与子页面，点击即可切换进入对应专题进行全屏演示与分类讲解。</p>
+        </div>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" href="./M365-Copilot-Agents/index.html">
+          <div class="hub-icon">🤖</div>
+          <h3>M365 Copilot 内置 Agents（10 个）</h3>
+          <p>涵盖 Researcher 研究助手、Analyst 分析助手、写作/提示词/创意教练、会议与项目管理、视觉创作、实时同传与学习助手。</p>
+          <span class="hub-cta">进入子页面 →</span>
+        </a>
+        <a class="hub-card" href="./Power-Platform-Cards/index.html">
+          <div class="hub-icon">⚡</div>
+          <h3>Power Platform 技术底座知识卡（10 张）</h3>
+          <p>一图看懂全球版与 21V 世纪互联版、Power Apps / Automate / BI / Pages / Copilot Studio 五大组件、AI Builder、Dataverse 与连接器。</p>
+          <span class="hub-cta">进入子页面 →</span>
+        </a>
+        <a class="hub-card" href="./M365-Copilot-Cards/index.html">
+          <div class="hub-icon">💼</div>
+          <h3>M365 Copilot 办公协同知识卡（9 张）</h3>
+          <p>深入 Excel、PowerPoint、Outlook、Teams、Word 五大日常办公应用，并附企业能力全景图、Basic 版外企指南与高级 AI 点数全景图。</p>
+          <span class="hub-cta">进入子页面 →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Roadmap & Tech Stack Section -->
+    <section class="section-block" id="roadmapSection">
+      <div class="section-head">
+        <div>
+          <h2>企业智能体 5 阶段演进路线与微软生态协同</h2>
+          <p>企业级智能体落地并非一蹴而就，建议从高频低风险的知识问答切入，逐步走向跨系统协同（含文档中的场景十一：MCP 企业数据查询助手）。</p>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="roadmap-step">
+          <span class="step-badge">STAGE 01 · 知识问答</span>
+          <h3>先解决重复答疑</h3>
+          <p>覆盖产品资料、设备 SOP、HR 政策、IT 常识，打通 SharePoint / 文档库，快速建立员工与客户信任。</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="step-badge">STAGE 02 · 数据查询</span>
+          <h3>连接实时业务数据</h3>
+          <p>对接财务发票、个人休假余额、订单与工单状态，让员工通过自然语言安全查数。</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="step-badge">STAGE 03 · 流程办理</span>
+          <h3>对话即业务表单</h3>
+          <p>在对话中弹出交互式卡片，自动校验并创建工单、提交订单、发起审批，替代轻量级表单应用。</p>
+        </div>
+        <div class="roadmap-step">
+          <span class="step-badge">STAGE 04 · 主动处理</span>
+          <h3>从被动响应到主动预警</h3>
+          <p>结合 Power Automate 监控公共邮箱与数据源，实现自动分流、异常预警、指派责任人与持续跟进。</p>
+        </div>
+        <div class="roadmap-step highlight">
+          <span class="step-badge">STAGE 05 · 场景十一 MCP</span>
+          <h3>跨系统协同与标准工具化</h3>
+          <p>通过 MCP 封装企业数据库与 API，由 Copilot Studio 按用户身份权限统一调度工具并留存审计日志。</p>
+        </div>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-item">
+          <strong>Copilot Studio</strong>
+          <span>智能体对话编排、知识问答、多智能体与工具调用中枢</span>
+        </div>
+        <div class="stack-item">
+          <strong>Power Automate</strong>
+          <span>公共邮箱监控、审批流、消息通知与跨系统自动化执行</span>
+        </div>
+        <div class="stack-item">
+          <strong>Teams &amp; Outlook</strong>
+          <span>企业员工日常统一入口与公共邮箱自动化触达渠道</span>
+        </div>
+        <div class="stack-item">
+          <strong>SharePoint &amp; Dataverse</strong>
+          <span>企业非结构化知识库、结构化业务数据与精细权限底座</span>
+        </div>
+        <div class="stack-item">
+          <strong>Power BI</strong>
+          <span>经营指标可视化与异常数据源监控联动</span>
+        </div>
+        <div class="stack-item">
+          <strong>MCP / 企业 API</strong>
+          <span>标准化封装企业数据库与第三方 ERP/CRM 系统连接</span>
+        </div>
+        <div class="stack-item">
+          <strong>Human-in-the-Loop</strong>
+          <span>高风险场景（合同法务、客户邮件、财务）保留人工复核边界</span>
+        </div>
+        <div class="stack-item">
+          <strong>项目选型四原则</strong>
+          <span>高重复度 · 规则明确 · 来源清晰 · 效率可量化衡量</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="hudCaseTitle">
+    <div class="lightbox-hud">
+      <div class="hud-left">
+        <button class="btn-back" id="btnBackHome" title="返回主页 (ESC)">← 返回主页</button>
+        <div class="hud-title-wrap">
+          <div class="hud-case-meta" id="hudCaseMeta">CASE 01 · 知识问答类</div>
+          <div class="hud-case-title" id="hudCaseTitle">产品知识问答助手</div>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button class="hud-btn active" id="btnInfoToggle" title="显示/隐藏讲解要点 (I)">💡 讲解要点</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <button class="nav-arrow prev" id="btnPrevCase" title="上一个案例 (←)">‹</button>
+      <div class="lightbox-img-container" id="imgContainer">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      </div>
+      <button class="nav-arrow next" id="btnNextCase" title="下一个案例 (→)">›</button>
+
+      <aside class="info-drawer visible" id="infoDrawer">
+        <div class="drawer-block highlight-scene">
+          <div class="drawer-label" id="drawerSceneLabel">🎯 业务场景与痛点</div>
+          <div class="drawer-text" id="drawerNeed"></div>
+        </div>
+        <div class="drawer-block">
+          <div class="drawer-label" id="drawerImplLabel">⚙️ 实现方式</div>
+          <div class="drawer-text" id="drawerImpl"></div>
+        </div>
+        <div class="drawer-block">
+          <div class="drawer-label" id="drawerCapsLabel">🧩 主要能力</div>
+          <ul class="drawer-list" id="drawerCaps"></ul>
+        </div>
+        <div class="drawer-block highlight-value">
+          <div class="drawer-label" id="drawerValueLabel">✦ 核心业务价值</div>
+          <div class="drawer-text" id="drawerValue"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./shared/showcase.js"></script>
+  <script>
+    const CASES = [
+      {
+        id: 1,
+        code: "CASE 01",
+        title: "产品知识问答助手",
+        category: "qa",
+        categoryLabel: "知识问答类",
+        stage: "阶段一 · 知识问答",
+        image: "./cases/Case 01 - 产品知识问答助手.webp",
+        need: "企业产品型号多、技术资料分散，客户和销售人员查询产品参数时，需要频繁咨询技术支持人员。",
+        impl: "将产品手册、参数资料和常见问题整理为知识库，通过 Copilot Studio 提供自然语言查询入口。",
+        caps: ["产品参数与使用说明查询", "常见问题解答", "产品资料快速定位", "无法回答时转技术支持"],
+        value: "降低重复咨询，提高客户和销售人员的自助查询效率。",
+        tags: ["Copilot Studio", "SharePoint", "知识库问答", "转人工"]
+      },
+      {
+        id: 2,
+        code: "CASE 02",
+        title: "设备维修知识助手",
+        category: "qa",
+        categoryLabel: "知识问答类",
+        stage: "阶段一 · 知识问答",
+        image: "./cases/Case 02 - 设备维修知识助手.webp",
+        need: "设备维修经验分散在历史记录和资深工程师个人经验中，新员工遇到故障时难以快速找到解决方案。",
+        impl: "将设备手册、SOP 和历史维修记录形成知识库，通过 Teams 提供移动端查询。",
+        caps: ["根据故障现象查询历史案例", "推荐可能原因和处理步骤", "提供安全提示", "无法解决时转维修人员"],
+        value: "沉淀维修经验，缩短故障排查时间，降低对个人经验的依赖。",
+        tags: ["Copilot Studio", "Teams 移动端", "SOP 知识库", "现场维保"]
+      },
+      {
+        id: 3,
+        code: "CASE 03",
+        title: "HR 员工自助助手",
+        category: "qa",
+        categoryLabel: "知识问答类",
+        stage: "阶段一/二 · 问答+查数",
+        image: "./cases/Case 03 - HR 员工自助助手.webp",
+        need: "HR 部门需要重复回答休假、报销、福利和员工制度等问题，同时还需要处理个人休假余额等数据查询。",
+        impl: "通过 Copilot Studio 连接 HR 制度知识库，并调用 HR 系统或业务数据源查询员工个人信息。",
+        caps: ["HR 制度与员工手册问答", "个人休假余额查询", "报销和差旅政策说明", "复杂问题转 HR 人员"],
+        value: "减少 HR 重复答疑，为员工提供统一的自助服务入口。",
+        tags: ["Copilot Studio", "Teams", "HR 系统对接", "权限隔离"]
+      },
+      {
+        id: 4,
+        code: "CASE 04",
+        title: "财务发票查询助手",
+        category: "data",
+        categoryLabel: "数据查询与业务办理",
+        stage: "阶段二 · 数据查询",
+        image: "./cases/Case 04 - 财务发票查询助手.webp",
+        need: "业务人员经常向财务查询发票金额、开票日期、处理状态和付款情况。",
+        impl: "通过 Copilot Studio 连接财务数据库或业务系统，用户输入发票号码后自动返回查询结果。",
+        caps: ["发票信息查询", "处理状态查询", "供应商和采购信息关联", "异常情况转财务处理"],
+        value: "减少财务人员重复查询，提高业务人员获取信息的效率。",
+        tags: ["Copilot Studio", "Dataverse / DB", "ERP 对接", "财务自助"]
+      },
+      {
+        id: 5,
+        code: "CASE 05",
+        title: "IT 服务台与工单分流助手",
+        category: "data",
+        categoryLabel: "数据查询与业务办理",
+        stage: "阶段三 · 流程办理",
+        image: "./cases/Case 05 - IT 服务台与工单分流助手.webp",
+        need: "IT 服务台每天需要处理大量账号、软件、网络和设备问题，其中很多问题可以通过知识库解决。",
+        impl: "智能体优先查询 IT 知识库，无法解决时自动收集问题信息并创建工单。",
+        caps: ["IT 常见问题解答", "问题分类与优先级判断", "自动创建工单", "自动指派支持人员", "工单进度查询"],
+        value: "提高自助解决率，减少 IT 人员重复答疑和人工录单工作。",
+        tags: ["Copilot Studio", "Power Automate", "ITSM 工单", "Teams"]
+      },
+      {
+        id: 6,
+        code: "CASE 06",
+        title: "交互式订单录入与查询助手",
+        category: "data",
+        categoryLabel: "数据查询与业务办理",
+        stage: "阶段三 · 流程办理",
+        image: "./cases/Case 06 - 交互式订单录入与查询助手.webp",
+        need: "企业希望降低传统业务应用的使用门槛，让用户通过对话完成订单录入和查询。",
+        impl: "用户与智能体交互后，系统弹出交互式表单，引导用户填写订单信息，并写入业务系统。",
+        caps: ["自然语言收集订单信息", "弹出交互式表单", "订单信息校验", "创建订单", "查询订单状态"],
+        value: "适合轻量级录单、查询和流程发起场景，可替代部分简单 Power Apps 表单应用。",
+        tags: ["Adaptive Cards", "交互式表单", "Dataverse", "订单流程"]
+      },
+      {
+        id: 7,
+        code: "CASE 07",
+        title: "简历匹配与招聘辅助助手",
+        category: "doc",
+        categoryLabel: "文档分析类",
+        stage: "阶段三/四 · 文档智能",
+        image: "./cases/Case 07 - 简历匹配与招聘辅助助手.webp",
+        need: "招聘人员需要批量阅读简历，并根据岗位要求对候选人进行筛选。",
+        impl: "智能体读取职位说明和候选人简历，提取关键信息并按照预设规则进行匹配和评分。",
+        caps: ["简历信息提取", "岗位匹配", "候选人评分和排序", "优势与不足分析", "面试问题生成"],
+        value: "提高简历初筛效率，为招聘人员提供结构化参考。",
+        tags: ["文档解析", "智能评分", "SharePoint", "HR 招聘"]
+      },
+      {
+        id: 8,
+        code: "CASE 08",
+        title: "合同风险与合规审查助手",
+        category: "doc",
+        categoryLabel: "文档分析类",
+        stage: "阶段三/四 · 文档智能",
+        image: "./cases/Case 08 - 合同风险与合规审查助手.webp",
+        need: "法务人员需要审查大量合同，逐项检查付款、违约、保密和知识产权等条款。",
+        impl: "智能体读取合同内容，并结合企业审查规则识别风险条款和异常内容。",
+        caps: ["合同关键信息提取", "风险条款识别", "风险等级判断", "修改建议生成", "高风险内容转法务复核"],
+        value: "提高合同初审效率，统一审查标准（高风险结论保留法务人工确认）。",
+        tags: ["合同审查", "风险定级", "人机协同", "法务合规"]
+      },
+      {
+        id: 9,
+        code: "CASE 09",
+        title: "售后公共邮箱自动处理助手",
+        category: "proactive",
+        categoryLabel: "主动执行类",
+        stage: "阶段四 · 主动处理",
+        image: "./cases/Case 09 - 售后公共邮箱自动处理助手.webp",
+        need: "企业通过公共邮箱接收客户售后问题，人工需要逐封阅读、查询答案、回复客户并创建工单。",
+        impl: "通过 Power Automate 监控公共邮箱，由智能体分析邮件内容并查询售后知识库（初期建议草稿人工审核）。",
+        caps: ["自动识别客户问题", "自动分类与紧急程度判断", "简单问题生成首次回复", "复杂问题自动建单并指派", "向客户发送受理通知"],
+        value: "缩短客户首次响应时间，减少售后人员阅读邮件和录入工单的工作量。",
+        tags: ["Outlook", "Power Automate", "售后闭环", "草稿复核"]
+      },
+      {
+        id: 10,
+        code: "CASE 10",
+        title: "业务数据主动监控与异常预警助手",
+        category: "proactive",
+        categoryLabel: "主动执行类",
+        stage: "阶段四/五 · 主动监控",
+        image: "./cases/Case 10 - 业务数据主动监控与异常预警助手.webp",
+        need: "企业原先通过 Power BI 查看业务异常，但受到数据刷新周期影响，问题发现不够及时。",
+        impl: "智能体直接监控 Power BI 背后的数据源，根据业务规则识别异常，并自动通知责任人。",
+        caps: ["定时或事件触发检查数据", "识别异常指标和超期任务", "问题分类定级并推送责任人", "自动创建跟进任务", "未处理事项持续提醒"],
+        value: "从“查看报表”升级为“主动发现和处理业务风险”，提高问题处理的及时性。",
+        tags: ["Power BI", "主动触发", "Teams 预警", "MCP / API"]
+      }
+    ];
+
+    window.initShowcase(CASES);
+  </script>
+  <script src="/i18n/i18n.js" defer></script>
+  <!-- Cloudflare Web Analytics（免费版，无 Cookie） -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"4a715ecc98d34f489d691b141aa191dc"}'></script>
+</body>
+</html>
+
+

@@ -1,0 +1,483 @@
+---
+import catalog from '../data/catalog.json';
+
+const iconByKey: Record<string, string> = {
+  'copilot-chat': 'ai',
+  'm365-copilot': 'ai',
+  'agents': 'agent',
+  'pa-cloud': 'rpa',
+  'pad': 'rpa',
+  'power-platform': 'lowcode',
+  'ai-dev': 'code',
+  'github': 'code',
+  'collab-cloud': 'cloud',
+};
+
+const categories = catalog.series.map((s) => ({
+  icon: iconByKey[s.key] || 'ai',
+  name: s.name,
+  tagline: s.tagline,
+  badge: `${s.courses.length} 门`,
+  slug: s.slug,
+  courses: s.courses.map((c) => ({
+    title: c.name,
+    desc: c.summary,
+    level: c.level,
+  })),
+}));
+
+// 2027 版培训设计与项目交付三阶段
+const stages = [
+  {
+    title: '课前定制',
+    note: '对齐培训目标、学员岗位与技术基础，确认租户、许可、数据权限与安全策略，再确定课堂案例范围。',
+  },
+  {
+    title: '课堂实操',
+    note: '讲解—演示—学员操练—现场辅导—成果复盘；管理层看应用判断，业务看岗位模板，技术看开发与治理。',
+  },
+  {
+    title: '课后应用',
+    note: '交付课件、案例与操练资料，并可按需开展需求梳理、PoC、流程优化与实施辅导。',
+  },
+];
+
+// 每门课随课交付的配套物料
+const deliverables = [
+  { icon: 'data', name: '模拟数据包', note: '按真实业务口径准备的练习数据' },
+  { icon: 'prompt', name: '岗位提示词卡', note: '按部门整理的即用模板库' },
+  { icon: 'script', name: '现场演示脚本', note: '零素材也能跑通的演练步骤' },
+  { icon: 'review', name: '落地迁移清单', note: '课后带回团队的行动项与复盘表' },
+];
+---
+
+<section class="section" id="courses">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">2027 课程体系</span>
+      <h2 class="section-title">9 大系列 <span class="grad">23 门课程</span></h2>
+      <p class="section-desc">
+        从 Copilot Chat 全员入门、Microsoft 365 Copilot 岗位实战，到 Copilot Studio 企业智能体、
+        Power Automate / Power Apps / Power BI 与 GitHub Copilot —— 每一门都按部门业务语言重新组装
+      </p>
+      <div class="courses-jump">
+        <a class="btn btn-primary" href="/courses/">
+          查看课程体系 · 选课指南与完整目录
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a class="courses-jump-link" href="/courses/#guide">6 条选课路径 →</a>
+      </div>
+    </div>
+
+    <div class="courses-grid">
+      {categories.map((cat) => (
+        <div class="course-cat reveal">
+          <div class="course-cat-head">
+            <span class="course-cat-icon" aria-hidden="true">
+              {cat.icon === 'ai' && (
+                <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 5V2.5M12 21.5V19M5 12H2.5M21.5 12H19M7 7l-1.8-1.8M18.8 18.8L17 17M18.8 5.2L17 7M7 17l-1.8 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              )}
+              {cat.icon === 'rpa' && (
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              )}
+              {cat.icon === 'lowcode' && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              )}
+              {cat.icon === 'agent' && (
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7" width="17" height="12" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="13" r="1.35" fill="currentColor"/><circle cx="15" cy="13" r="1.35" fill="currentColor"/></svg>
+              )}
+              {cat.icon === 'code' && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M8.5 6.5L3 12l5.5 5.5M15.5 6.5L21 12l-5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 4l-3 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              )}
+              {cat.icon === 'cloud' && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 18.5h10a4 4 0 00.6-7.95A6 6 0 006.1 9.6 4.5 4.5 0 007 18.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              )}
+            </span>
+            <div class="course-cat-titling">
+              <h3 class="course-cat-name">{cat.name}</h3>
+              <span class="course-cat-badge">{cat.badge}</span>
+            </div>
+          </div>
+          <p class="course-cat-tagline">{cat.tagline}</p>
+          <ul class="course-list">
+            {cat.courses.map((c) => (
+              <li class="course-item">
+                <strong class="course-title">{c.title}</strong>
+                <span class="course-desc">{c.desc}</span>
+              </li>
+            ))}
+          </ul>
+          <a class="course-cat-link" href={`/courses/#${cat.slug}`}>
+            看核心课程与交付记录
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <div class="teaching reveal d-2">
+      <h3 class="teaching-title">从课前定制到课后应用，确保「培训有成效，投入见回报」</h3>
+      <div class="stages">
+        {stages.map((s, i) => (
+          <div class="stage">
+            <span class="stage-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="stage-title">{s.title}</span>
+            <span class="stage-note">{s.note}</span>
+          </div>
+        ))}
+      </div>
+      <ul class="teaching-tags">
+        <li>理论 + 实践结合</li>
+        <li>企业定制化授课</li>
+        <li>项目制实战教学</li>
+        <li>线上 / 线下 / 混合交付</li>
+        <li>常驻苏州 · 中文授课</li>
+      </ul>
+    </div>
+
+    <div class="deliver reveal d-3">
+      <div class="deliver-head">
+        <h3 class="deliver-title">每门课随课交付的四件套</h3>
+        <p class="deliver-sub">不是讲完就散场 —— 学员带回岗位就能直接复用的物料</p>
+      </div>
+      <div class="deliver-grid">
+        {deliverables.map((d) => (
+          <div class="deliver-item">
+            <span class="deliver-icon" aria-hidden="true">
+              {d.icon === 'data' && (
+                <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" stroke="currentColor" stroke-width="1.7"/></svg>
+              )}
+              {d.icon === 'prompt' && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 11h10M4 16h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="19" cy="11" r="1.6" fill="currentColor"/></svg>
+              )}
+              {d.icon === 'script' && (
+                <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              )}
+              {d.icon === 'review' && (
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.2l2.8 2.8L16.4 9.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              )}
+            </span>
+            <div class="deliver-body">
+              <span class="deliver-name">{d.name}</span>
+              <span class="deliver-note">{d.note}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .courses-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 18px;
+    margin-top: 18px;
+  }
+  .courses-jump-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brand-1);
+    transition: color 0.2s var(--ease);
+  }
+  .courses-jump-link:hover {
+    color: var(--brand-2);
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .course-cat {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .course-cat:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--brand-2);
+  }
+  .course-cat-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .course-cat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: var(--brand-1);
+    background: var(--brand-grad-soft);
+    flex: none;
+  }
+  .course-cat-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .course-cat-titling {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .course-cat-name {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-1);
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+  .course-cat-badge {
+    align-self: flex-start;
+    padding: 1px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand-1);
+    background: var(--brand-grad-soft);
+    border: 1px solid color-mix(in srgb, var(--brand-1) 20%, #fff);
+  }
+  .course-cat-tagline {
+    margin-top: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brand-1);
+    line-height: 1.5;
+  }
+  .course-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+    flex: 1;
+  }
+  .course-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+    padding-left: 14px;
+  }
+  .course-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--brand-grad);
+  }
+  .course-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-1);
+    line-height: 1.45;
+  }
+  .course-desc {
+    font-size: 12.5px;
+    color: var(--text-3);
+    line-height: 1.55;
+  }
+  .course-cat-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brand-1);
+    transition: gap 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .course-cat-link:hover {
+    gap: 8px;
+    color: var(--brand-2);
+  }
+
+  .teaching {
+    margin-top: 36px;
+    padding: 34px 30px;
+    background: var(--brand-grad-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+  .teaching-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-1);
+    margin-bottom: 24px;
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-sm);
+  }
+  .stage-num {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--brand-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .stage-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-1);
+  }
+  .stage-note {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+  .teaching-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .teaching-tags li {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-2);
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  /* 随课交付四件套 */
+  .deliver {
+    margin-top: 20px;
+    padding: 30px clamp(20px, 3vw, 32px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .deliver-head {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .deliver-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+  .deliver-sub {
+    margin-top: 5px;
+    font-size: 13.5px;
+    color: var(--text-3);
+  }
+  .deliver-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .deliver-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 15px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    transition: all 0.26s var(--ease);
+  }
+  .deliver-item:hover {
+    border-color: var(--brand-2);
+    box-shadow: 0 10px 26px rgba(10, 102, 194, 0.12);
+    transform: translateY(-3px);
+  }
+  .deliver-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: var(--brand-1);
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--brand-1) 16%, #fff);
+  }
+  .deliver-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .deliver-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .deliver-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+  .deliver-note {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--text-3);
+  }
+
+  @media (max-width: 1000px) {
+    .courses-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .stages {
+      grid-template-columns: 1fr;
+    }
+    .deliver-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .courses-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .deliver-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

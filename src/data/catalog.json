@@ -1,0 +1,490 @@
+{
+  "updated": "2027 版",
+  "totalCourses": 23,
+  "seriesCount": 9,
+  "series": [
+    {
+      "key": "copilot-chat",
+      "name": "Copilot Chat",
+      "tagline": "全员 AI 入门，不要求技术背景",
+      "slug": "copilot-chat",
+      "courses": [
+        {
+          "name": "Copilot Chat 企业全员入门",
+          "summary": "围绕企业日常任务练习提问、资料整理、内容起草与结果核验。",
+          "audience": "企业全员、知识工作者",
+          "outcome": "一组可复用的岗位提示词",
+          "env": "确认组织账号可访问 Copilot Chat 及资料使用规范",
+          "level": "入门",
+          "duration": "半天",
+          "core": "copilot-chat"
+        }
+      ]
+    },
+    {
+      "key": "m365-copilot",
+      "name": "Microsoft 365 Copilot",
+      "tagline": "Word、Excel、PPT、Outlook、Teams 岗位实战",
+      "slug": "copilot-office",
+      "courses": [
+        {
+          "name": "Microsoft 365 Copilot 智能办公与协作实战",
+          "summary": "围绕提示词、企业资料引用及 Word、Excel、PowerPoint、Outlook、Teams 场景，练习文档写作、数据分析、演示制作、邮件与会议协作。",
+          "audience": "业务人员、职能部门、管理层",
+          "outcome": "邮件草稿、会议纪要与分析摘要",
+          "env": "按企业许可核对可用应用与数据访问权限",
+          "level": "实战",
+          "duration": "1 天，可定制 2 天",
+          "core": "copilot-office"
+        },
+        {
+          "name": "Microsoft 365 Copilot 进阶与部门场景工作坊",
+          "summary": "围绕项目资料、跨文档分析与部门协作，结合采购、财务、法务等业务场景设计提示词和实操任务，强调结果核验。",
+          "audience": "业务骨干、职能部门",
+          "outcome": "一套岗位提示词和可复用交付模板",
+          "env": "确认岗位案例、资料使用范围和可用功能",
+          "level": "进阶",
+          "duration": "1 天，可定制 2 天",
+          "core": "copilot-office"
+        },
+        {
+          "name": "Microsoft 365 Copilot 管理层 AI 效能工作坊",
+          "summary": "结合管理者的会议、邮件、报告与决策支持场景，探索信息整合、沟通和工作规划，并讨论数据安全与使用边界。",
+          "audience": "管理层、部门负责人",
+          "outcome": "部门 AI 场景清单与推进优先级",
+          "env": "可结合企业现有条件安排演示",
+          "level": "管理层",
+          "duration": "半天至 1 天",
+          "core": "copilot-office"
+        }
+      ]
+    },
+    {
+      "key": "agents",
+      "name": "Copilot 与智能体",
+      "tagline": "从 Agent Builder 到 Copilot Studio 企业智能体",
+      "slug": "copilot-studio",
+      "courses": [
+        {
+          "name": "Microsoft 365 Copilot 智能体构建与企业知识库实战",
+          "summary": "从业务问题出发，学习使用 Agent Builder 配置指令、知识来源和测试问题，构建面向企业知识问答的智能体。",
+          "audience": "业务骨干、知识管理人员、IT",
+          "outcome": "基于企业知识的问答智能体原型",
+          "env": "确认 Agent Builder 入口、创建权限及知识源访问权限",
+          "level": "入门",
+          "duration": "1 天",
+          "core": "copilot-studio"
+        },
+        {
+          "name": "Copilot Studio 企业智能体构建实战",
+          "summary": "学习智能体设计、指令、知识源、主题、测试与发布，构建可回答企业业务问题的智能体。",
+          "audience": "业务骨干、IT、数字化团队",
+          "outcome": "带测试问题的知识问答智能体原型",
+          "env": "确认 Copilot Studio 环境、许可与发布权限",
+          "level": "实战",
+          "duration": "1 天，可定制 2 天",
+          "core": "copilot-studio"
+        },
+        {
+          "name": "Copilot Studio 智能体与业务流程集成进阶",
+          "summary": "结合连接器、流程与业务数据，探索智能体调用工具和工作流，设计测试、异常处理及权限治理。",
+          "audience": "IT、数字化团队、有基础的业务骨干",
+          "outcome": "调用流程或工具的智能体原型",
+          "env": "确认连接器、DLP、系统权限及点数预算",
+          "level": "进阶",
+          "duration": "1–2 天",
+          "core": "copilot-studio"
+        },
+        {
+          "name": "企业智能体与 AI 工作流定制工作坊",
+          "summary": "围绕学员真实重复性任务，梳理知识、动作与人工审核环节，制作并展示智能体或自动化流程原型。",
+          "audience": "跨部门业务团队、IT",
+          "outcome": "任务流程图、人工审核点及原型",
+          "env": "先确认系统接口、数据范围及实操环境",
+          "level": "工作坊",
+          "duration": "1–2 天",
+          "core": "copilot-studio"
+        }
+      ]
+    },
+    {
+      "key": "pa-cloud",
+      "name": "Power Automate 云端",
+      "tagline": "审批、通知、数据同步与跨系统流程",
+      "slug": "power-automate-cloud",
+      "courses": [
+        {
+          "name": "Power Automate 云端流基础与办公自动化",
+          "summary": "学习自动、即时和计划云端流，掌握触发器、操作、条件、循环及常用连接器，完成通知、文件处理和数据同步案例。",
+          "audience": "业务人员、职能部门、IT",
+          "outcome": "通知、文件处理或同步云端流",
+          "env": "确认开发环境与连接器权限",
+          "level": "入门",
+          "duration": "1 天",
+          "core": "power-automate-cloud"
+        },
+        {
+          "name": "Power Automate 审批与跨部门协作实战",
+          "summary": "结合 Forms、SharePoint、Teams、Outlook 等，设计申请、审批、通知与结果记录流程，练习运行监控和常见错误排查。",
+          "audience": "业务骨干、流程负责人、IT",
+          "outcome": "带审批、通知和结果记录的流程",
+          "env": "确认审批、Forms、SharePoint 等服务可用性",
+          "level": "实战",
+          "duration": "1 天",
+          "core": "power-automate-cloud"
+        },
+        {
+          "name": "Power Automate 数据处理与流程进阶",
+          "summary": "围绕 Excel 和 SharePoint 数据筛选、循环、表达式及异常处理，构建可维护的报表处理和通知流程。",
+          "audience": "有基础的业务人员、IT",
+          "outcome": "具备日志与异常分支的数据处理流程",
+          "env": "准备可用的 Excel 表格或 SharePoint 清单",
+          "level": "进阶",
+          "duration": "1 天",
+          "core": "power-automate-cloud"
+        }
+      ]
+    },
+    {
+      "key": "pad",
+      "name": "Power Automate 桌面",
+      "tagline": "桌面流、网页与 SAP GUI 自动化",
+      "slug": "power-automate-desktop",
+      "courses": [
+        {
+          "name": "Power Automate Desktop 桌面自动化基础",
+          "summary": "学习桌面流录制、变量、条件和循环，操作文件、文件夹、Excel 和网页，完成重复性办公任务自动化。",
+          "audience": "业务人员、财务、运营、IT",
+          "outcome": "批量处理文件或表格的桌面流",
+          "env": "准备 Windows 设备和可运行的 PAD 环境",
+          "level": "入门",
+          "duration": "1 天",
+          "core": "power-automate-desktop"
+        },
+        {
+          "name": "Power Automate Desktop 网页与业务系统自动化",
+          "summary": "围绕 Excel 数据读取、网页查询、填报与导出，练习界面元素、等待和异常处理；可结合模拟系统或客户授权环境。",
+          "audience": "业务骨干、RPA 开发人员",
+          "outcome": "带等待与异常处理的网页自动化流程",
+          "env": "确认浏览器组件及业务系统操作授权",
+          "level": "实战",
+          "duration": "1 天",
+          "core": "power-automate-desktop"
+        },
+        {
+          "name": "Power Automate Desktop 与 SAP GUI 自动化实战",
+          "summary": "以获授权的 SAP GUI 或模拟场景为基础，练习数据读取、界面操作、批量录入和异常处理，具体内容依客户环境调整。",
+          "audience": "IT、ERP 关键用户、RPA 团队",
+          "outcome": "SAP 数据录入和异常记录的桌面流",
+          "env": "使用获授权的 SAP GUI 或课堂替代环境",
+          "level": "进阶",
+          "duration": "1–2 天",
+          "core": "power-automate-desktop"
+        }
+      ]
+    },
+    {
+      "key": "power-platform",
+      "name": "Power Platform",
+      "tagline": "低代码应用、数据分析与端到端组合",
+      "slug": "power-apps",
+      "courses": [
+        {
+          "name": "Power Apps 低代码业务应用开发",
+          "summary": "学习画布应用、数据源、表单和基础公式，结合业务台账或申请场景制作应用原型。",
+          "audience": "业务骨干、IT、数字化团队",
+          "outcome": "可提交和查询记录的画布应用",
+          "env": "确认环境、数据源及共享权限",
+          "level": "实战",
+          "duration": "1–2 天",
+          "core": "power-apps"
+        },
+        {
+          "name": "Power BI 数据分析与可视化实战",
+          "summary": "从数据整理、建模到可视化报表，结合业务数据构建交互式看板，练习指标分析与成果分享。",
+          "audience": "数据分析人员、业务骨干、管理层",
+          "outcome": "包含数据建模与指标的交互报表",
+          "env": "确认 Power BI Desktop 和所需发布权限",
+          "level": "实战",
+          "duration": "1–2 天",
+          "core": "power-bi"
+        },
+        {
+          "name": "Power Platform 综合应用与业务场景定制",
+          "summary": "结合 Power Apps、Power Automate 和 Power BI，设计数据采集、流程处理与可视化的端到端案例。",
+          "audience": "IT、数字化团队、业务骨干",
+          "outcome": "串联应用、流程与看板的项目原型",
+          "env": "确认各工具、数据源与共享授权",
+          "level": "项目实战",
+          "duration": "2–3 天",
+          "core": "power-apps"
+        },
+        {
+          "name": "Power Apps 与 Dataverse 业务应用进阶",
+          "summary": "以业务台账为例，练习数据建模、表单、角色权限与流程联动。",
+          "audience": "业务骨干、IT 与数字化团队",
+          "outcome": "带表单、权限和流程的应用原型",
+          "env": "确认 Dataverse 环境、许可、角色及数据权限",
+          "level": "进阶",
+          "duration": "1–2 天",
+          "core": "power-apps"
+        }
+      ]
+    },
+    {
+      "key": "ai-dev",
+      "name": "AI 与开发",
+      "tagline": "Copilot 辅助流程开发与通用 AI 工具",
+      "slug": "power-automate-cloud",
+      "courses": [
+        {
+          "name": "Copilot 辅助 Power Automate 流程开发",
+          "summary": "探索使用 Copilot 辅助理解需求、生成或优化流程及排查问题，并通过人工验证完善云端流或桌面流。",
+          "audience": "自动化开发人员、IT",
+          "outcome": "经人工核验的流程设计和调试记录",
+          "env": "确认所用环境中的 Copilot 能力",
+          "level": "进阶",
+          "duration": "半天至 1 天",
+          "core": "power-automate-cloud"
+        },
+        {
+          "name": "通用 AI 工具与企业办公应用",
+          "summary": "结合企业可用 AI 工具，练习信息整理、文档生成与辅助分析，讨论隐私、事实核验及工具适用边界。",
+          "audience": "企业全员、知识工作者",
+          "outcome": "资料整理与内容起草模板",
+          "env": "使用企业允许的 AI 工具及可用资料",
+          "level": "通识",
+          "duration": "半天至 1 天",
+          "core": "copilot-chat"
+        }
+      ]
+    },
+    {
+      "key": "github",
+      "name": "GitHub Copilot",
+      "tagline": "研发全流程 AI 结对编程",
+      "slug": "github-copilot",
+      "courses": [
+        {
+          "name": "GitHub Copilot 软件开发全流程实战",
+          "summary": "以一个项目串联需求分析、设计、编码、测试、代码评审和上线验收演练。",
+          "audience": "研发工程师、技术负责人、IT 团队",
+          "outcome": "可运行的项目功能、测试与评审记录",
+          "env": "准备 GitHub Copilot 授权、IDE 及练习仓库",
+          "level": "实战",
+          "duration": "1 天",
+          "core": "github-copilot"
+        }
+      ]
+    },
+    {
+      "key": "collab-cloud",
+      "name": "协作与云",
+      "tagline": "Microsoft 365、SharePoint、Teams 与 Azure",
+      "slug": "copilot-office",
+      "courses": [
+        {
+          "name": "Microsoft 365、SharePoint 与 Teams 协作应用",
+          "summary": "围绕文件共享、团队协作和知识管理，结合 OneDrive、SharePoint、Teams、Forms 等设计办公协作场景。",
+          "audience": "企业全员、业务骨干、IT",
+          "outcome": "团队文件协作与共享方案",
+          "env": "确认站点、团队与文档访问权限",
+          "level": "实战",
+          "duration": "1 天",
+          "core": "copilot-office"
+        },
+        {
+          "name": "Azure 云与 AI 应用专题",
+          "summary": "介绍 Azure 云服务及 AI 集成的基础思路，结合企业现有环境探讨应用方案；具体技术深度按需求定制。",
+          "audience": "IT 人员、架构师",
+          "outcome": "AI 应用集成草图与实施准备清单",
+          "env": "实操前确认 Azure 订阅、权限与预算",
+          "level": "专题",
+          "duration": "半天至 1 天",
+          "core": "copilot-studio"
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "goal": "全员 AI 入门",
+      "target": "企业全员",
+      "duration": "半天",
+      "combo": "Copilot Chat 企业全员入门",
+      "note": "不要求技术背景，先建立使用习惯、提示词方法与数据合规意识。",
+      "links": [
+        {
+          "slug": "copilot-chat",
+          "label": "Copilot Chat 企业全员入门"
+        }
+      ]
+    },
+    {
+      "goal": "部门办公提效",
+      "target": "业务与职能团队",
+      "duration": "1 天，可定制 2 天",
+      "combo": "Microsoft 365 Copilot 智能办公与协作实战，可加入财务、采购或法务案例",
+      "note": "按岗位准备真实材料，带走可直接复用的提示词模板与交付物。",
+      "links": [
+        {
+          "slug": "copilot-office",
+          "label": "Microsoft 365 Copilot 智能办公与协作实战"
+        }
+      ]
+    },
+    {
+      "goal": "知识问答与流程联动",
+      "target": "业务骨干、IT",
+      "duration": "1 天，可定制 2 天",
+      "combo": "Copilot Studio 企业智能体构建实战，按需加入 Power Automate 流程集成",
+      "note": "从企业知识问答起步，进阶到连接器、工具调用与业务流程集成。",
+      "links": [
+        {
+          "slug": "copilot-studio",
+          "label": "Copilot Studio 企业智能体构建实战"
+        },
+        {
+          "slug": "power-automate-cloud",
+          "label": "Power Automate 云端自动化"
+        }
+      ]
+    },
+    {
+      "goal": "研发提效",
+      "target": "研发、技术负责人",
+      "duration": "通常 1 天",
+      "combo": "GitHub Copilot 软件开发全流程实战",
+      "note": "以一个真实项目串联需求、设计、编码、测试、评审与上线验收。",
+      "links": [
+        {
+          "slug": "github-copilot",
+          "label": "GitHub Copilot 软件开发全流程实战"
+        }
+      ]
+    },
+    {
+      "goal": "制造与后台自动化",
+      "target": "制造、财务、供应链、IT",
+      "duration": "按专题组合",
+      "combo": "Power Automate 云端审批、PAD 网页或 SAP 专题，可组合 Power Apps 与 Power BI",
+      "note": "把 SOP、台账、ERP/SAP 周边操作与审批通知串成可运行的自动化流程。",
+      "links": [
+        {
+          "slug": "power-automate-cloud",
+          "label": "Power Automate 云端自动化"
+        },
+        {
+          "slug": "power-automate-desktop",
+          "label": "Power Automate Desktop 桌面自动化"
+        },
+        {
+          "slug": "power-apps",
+          "label": "Power Apps 低代码业务应用开发"
+        },
+        {
+          "slug": "power-bi",
+          "label": "Power BI 数据分析与可视化实战"
+        }
+      ]
+    },
+    {
+      "goal": "AI 管理与试点",
+      "target": "管理层、部门负责人",
+      "duration": "半天至 1 天",
+      "combo": "管理层 AI 效能工作坊，梳理典型场景和试点优先级",
+      "note": "结合会议、邮件、报告与决策场景，形成部门 AI 场景清单与推进优先级。",
+      "links": [
+        {
+          "slug": "copilot-office",
+          "label": "Microsoft 365 Copilot 管理层 AI 效能工作坊"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "财务与经营分析",
+      "task": "围绕费用明细、月度报表或经营数据，练习指标拆解、差异分析与结果核验，形成分析摘要、管理汇报或交互看板。",
+      "slugs": [
+        "copilot-office",
+        "power-bi"
+      ]
+    },
+    {
+      "name": "法务与合规",
+      "task": "围绕合同模板、条款清单和企业制度，练习条款比对、风险提示与制度问答，形成审阅清单或知识助手原型，并设置人工复核环节。",
+      "slugs": [
+        "copilot-office",
+        "copilot-studio"
+      ]
+    },
+    {
+      "name": "制造、质量与供应链",
+      "task": "将 SOP、作业指导书或质量处理规范整理为可检索知识，搭建问答助手；也可围绕采购申请、供应商资料或质量问题跟踪设计审批与通知流程。",
+      "slugs": [
+        "copilot-studio",
+        "power-automate-cloud",
+        "power-automate-desktop"
+      ]
+    },
+    {
+      "name": "共享服务与业务自动化",
+      "task": "结合邮件附件、Excel 台账、审批、报表分发及 ERP／SAP 周边操作，搭建云端流程或桌面自动化，练习异常处理和运行记录。",
+      "slugs": [
+        "power-automate-cloud",
+        "power-automate-desktop",
+        "power-apps"
+      ]
+    },
+    {
+      "name": "IT 与数字化团队",
+      "task": "以内部服务台、制度知识库或业务申请为例，设计智能体与工作流，验证知识检索、工具调用、权限配置和业务处理过程。",
+      "slugs": [
+        "copilot-studio",
+        "power-apps"
+      ]
+    }
+  ],
+  "delivery": {
+    "stages": [
+      {
+        "title": "课前定制",
+        "desc": "与企业项目负责人或合作机构对齐培训目标、学员岗位和技术基础，了解企业租户、软件许可、数据权限和安全策略。根据环境确定课堂演示、学员实操和企业案例的范围。"
+      },
+      {
+        "title": "课堂实操",
+        "desc": "采用「讲解—演示—学员操练—现场辅导—成果复盘」的方式。管理层课程关注应用判断与推进路径，业务课程关注岗位任务与可复用模板，技术课程关注开发、集成、验证与维护。"
+      },
+      {
+        "title": "课后应用",
+        "desc": "按项目约定提供课件、案例、操练资料及答疑。对于具备推进条件的场景，可进一步开展需求梳理、PoC、流程优化和实施辅导，帮助企业把课堂练习转化为可验证的业务方案。"
+      }
+    ],
+    "formats": [
+      "线下面授",
+      "线上培训",
+      "混合式交付",
+      "企业内训",
+      "高管专题",
+      "部门工作坊",
+      "多天训练营",
+      "系列化能力建设"
+    ],
+    "notes": [
+      {
+        "label": "定制与交付",
+        "text": "按行业、岗位、基础和业务场景定制，支持企业内训、线上课程及项目工作坊。"
+      },
+      {
+        "label": "课前确认",
+        "text": "确认学员账号、软件许可、权限、DLP、数据源、连接器及所需点数。按租户可用能力敲定操练内容。"
+      },
+      {
+        "label": "建议时长",
+        "text": "按课前基础、案例复杂度、演示与实操比例调整。具体课程条件见课程目录。"
+      }
+    ],
+    "base": "常驻苏州，以中文授课，可按项目需要配合英文课件。"
+  }
+}

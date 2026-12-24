@@ -1,0 +1,138 @@
+---
+const achievements = [
+  { tag: '全球首套', text: '中文 Power Platform 系列课程主讲人' },
+  { tag: '全网销量第一', text: 'Power Platform 中文视频教程' },
+  { tag: '垂直领域第一', text: 'Power Automate 中文内容播放量' },
+  { tag: '星球排名第一', text: 'Power Platform 知识星球细分领域' },
+];
+
+const contributions = [
+  '中国区 Power Automate 黑客松大赛发起人',
+  '开源项目 iFreeFlow 发起人',
+  '全球首堂 PVA 中文课发起人',
+  '全球首套中文 PAD 课主讲人',
+  '微软线上公开课常驻嘉宾',
+  '微软中文社区讲师团成员',
+  '苏州 / 无锡 / 上海微软技术社区分享嘉宾',
+  'Microsoft Reactor 主讲 Power Virtual Agents 实战课程',
+  '「MVP 聚技站」AI 工具与 Power Automate 结合应用分享嘉宾',
+  'Power Platform 中文技术社区长期分享者',
+];
+---
+
+<section class="section" id="achievements">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">影响力与成就</span>
+      <h2 class="section-title">用多个「第一」<span class="grad">定义影响力</span></h2>
+      <p class="section-desc">不止是讲师，更是中文 Power Platform 社区的推动者</p>
+    </div>
+
+    <div class="achieve-grid">
+      {achievements.map((a) => (
+        <div class="achieve-card reveal">
+          <span class="achieve-tag">{a.tag}</span>
+          <p class="achieve-text">{a.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="contrib reveal d-2">
+      <h3 class="contrib-title">社区贡献</h3>
+      <div class="contrib-wall">
+        {contributions.map((c) => (
+          <span class="contrib-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {c}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .achieve-card {
+    padding: 28px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .achieve-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--brand-2);
+  }
+  .achieve-tag {
+    display: inline-block;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: var(--brand-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .achieve-text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  .contrib {
+    margin-top: 36px;
+    padding: 32px;
+    background: var(--brand-grad-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+  }
+  .contrib-title {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-1);
+    margin-bottom: 20px;
+  }
+  .contrib-wall {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .contrib-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-1);
+    background: var(--surface);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+  }
+  .contrib-chip svg {
+    color: var(--brand-1);
+  }
+
+  @media (max-width: 860px) {
+    .achieve-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 520px) {
+    .achieve-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

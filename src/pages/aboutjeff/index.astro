@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import AboutPoster from '../../components/AboutPoster.astro';
+import Skills from '../../components/Skills.astro';
+import Certifications from '../../components/Certifications.astro';
+import Courses from '../../components/Courses.astro';
+import Projects from '../../components/Projects.astro';
+import Gallery from '../../components/Gallery.astro';
+import Clients from '../../components/Clients.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Achievements from '../../components/Achievements.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout
+  title="讲师介绍｜朱栋（Jeff）机械小鸽 · 微软 MVP、上海交大、Danfoss"
+  description="朱栋（Jeff Zhu，机械小鸽），企业 AI 培训与实施顾问，连续五年 Microsoft MVP、LinkedIn Learning 与 Udemy 认证讲师。上海交通大学毕业，曾任 Danfoss 数字化工厂负责人；服务微软、西门子能源、索尼、宜家等 150+ 家企业及组织，累计培训 10,000+ 人次。"
+  keywords="朱栋,Jeff Zhu,机械小鸽,微软MVP,企业AI培训讲师,上海交通大学,Danfoss,Flowserve,LinkedIn Learning讲师,Udemy认证讲师,Power Platform讲师,Copilot Studio培训"
+>
+  <Navbar />
+  <main id="main">
+    <Hero />
+    <About />
+    <AboutPoster />
+    <Skills />
+    <Certifications />
+    <Courses />
+    <Projects />
+    <Gallery />
+    <Clients />
+    <Testimonials />
+    <Achievements />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

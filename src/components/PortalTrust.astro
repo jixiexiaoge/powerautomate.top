@@ -1,0 +1,437 @@
+---
+import learners from '../data/learners.json';
+
+// 学员代表企业（首页展示 8 家，统一以中英文名称字标呈现，避免 Logo 与字标混排）
+const clients = [
+  { name: '索尼', en: 'SONY' },
+  { name: '花王', en: 'Kao' },
+  { name: '理光', en: 'RICOH' },
+  { name: '宜家', en: 'IKEA' },
+  { name: '太古', en: 'SWIRE' },
+  { name: '米其林', en: 'MICHELIN' },
+  { name: '伊顿', en: 'EATON' },
+  { name: '可口可乐', en: 'Coca-Cola' },
+];
+
+// 行业领域按企业数降序（未标注行业归入「其他」，不在首页展示）
+const domains = [...learners.domains]
+  .filter((d) => d.name !== '其他')
+  .sort((a, b) => b.count - a.count);
+
+const stats = [
+  { value: '150+', label: '服务企业及组织' },
+  { value: learners.displayTotal, label: '家学员所在企业' },
+  { value: learners.displaySessionCount, label: '场培训交付' },
+  { value: String(learners.countryCount), label: '个国家与地区' },
+];
+---
+
+<section class="trust" id="trust">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">学员来源</span>
+      <h2 class="section-title">我的学员来自<span class="grad">这些企业</span></h2>
+      <p class="section-desc">「把复杂的技术，讲成人人能用的生产力」</p>
+    </div>
+
+    <div class="trust-wall reveal d-1">
+      {clients.map((c) => (
+        <div class="trust-card" title={`${c.name} (${c.en})`}>
+          <div class="trust-wordmark">
+            <span class="trust-en">{c.en}</span>
+            <span class="trust-zh">{c.name}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="trust-note reveal">以上为部分学员所在或已交付企业（排名不分先后，含直接签约与机构合作交付）</p>
+
+    <div class="trust-bar reveal d-2">
+      {stats.map((t) => (
+        <div class="trust-item">
+          <div class="trust-value" data-trust-count={t.value}>{t.value}</div>
+          <div class="trust-label">{t.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="domain-block reveal d-2">
+      <div class="domain-head">
+        <h3 class="domain-title">学员所在行业与领域</h3>
+        <span class="domain-sub">共 {learners.displayTotal} 家学员所在企业</span>
+      </div>
+      <div class="domain-grid">
+        {domains.map((d) => (
+          <div class="domain-card">
+            <span class="domain-count">{d.count}</span>
+            <span class="domain-name">{d.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <details class="trust-def-box reveal d-3">
+      <summary>数据统计说明</summary>
+      <div class="trust-def-body">
+        <p>
+          数据口径与统计日期（截至 2026 年 12 月）：150+ 为直接签约与培训机构合作累计服务的企业及组织数；{learners.displayTotal} 为已登记学员所在企业数，不等同于付费客户数；{learners.displaySessionCount} 为累计培训交付场次；{learners.countryCount} 为学员所在国家与地区数。
+        </p>
+      </div>
+    </details>
+
+    <div class="trust-cta reveal d-3">
+      <p class="trust-cta-text">看看他们都在上什么课 —— 8 门核心课程、23 门课程目录与 6 条选课路径</p>
+      <div class="trust-cta-actions">
+        <a href="/courses/" class="btn btn-primary">
+          查看课程体系与选课指南
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">提交企业内训需求</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust {
+    position: relative;
+    padding: clamp(60px, 9vw, 114px) 0;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  /* ---------- 企业字标墙 ---------- */
+  .trust-wall {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .trust-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 86px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+    cursor: default;
+    user-select: none;
+  }
+  .trust-card:hover {
+    border-color: color-mix(in srgb, var(--brand-2) 45%, #fff);
+    background: #fbfdff;
+  }
+  .trust-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    text-align: center;
+  }
+  .trust-en {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #33465c;
+    line-height: 1.2;
+    transition: color 0.25s var(--ease);
+  }
+  .trust-zh {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-3);
+    letter-spacing: 0.08em;
+  }
+  .trust-card:hover .trust-en {
+    color: var(--brand-1);
+  }
+  /* 英文模式下只保留英文品牌名，避免重复 */
+  :global(html.lang-en) .trust-zh {
+    display: none;
+  }
+
+  .trust-note {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: var(--text-3);
+  }
+
+  /* ---------- 四项核心数据（单条数据带，减少卡片重复） ---------- */
+  .trust-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 920px;
+    margin: clamp(32px, 4.6vw, 44px) auto 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .trust-item {
+    position: relative;
+    padding: 24px 14px;
+    text-align: center;
+  }
+  .trust-item + .trust-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 24%;
+    bottom: 24%;
+    width: 1px;
+    background: var(--border);
+  }
+  .trust-value {
+    font-size: clamp(26px, 3.6vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--brand-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .trust-label {
+    margin-top: 5px;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  /* ---------- 行业领域分布 ---------- */
+  .domain-block {
+    max-width: 920px;
+    margin: clamp(36px, 5vw, 52px) auto 0;
+  }
+  .domain-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 0 2px;
+  }
+  .domain-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+  .domain-sub {
+    font-size: 14px;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .domain-card {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    transition: background 0.24s var(--ease), border-color 0.24s var(--ease);
+  }
+  .domain-card:hover {
+    background: #fff;
+    border-color: color-mix(in srgb, var(--brand-1) 26%, #fff);
+  }
+  .domain-count {
+    flex: none;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--brand-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .domain-name {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-2);
+    line-height: 1.4;
+  }
+
+  /* ---------- 可展开的数据统计说明 ---------- */
+  .trust-def-box {
+    max-width: 920px;
+    margin: 16px auto 0;
+    text-align: center;
+  }
+  .trust-def-box summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 15px;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-3);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.22s var(--ease), border-color 0.22s var(--ease), background 0.22s var(--ease);
+  }
+  .trust-def-box summary::-webkit-details-marker {
+    display: none;
+  }
+  .trust-def-box summary::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-right: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.22s var(--ease);
+  }
+  .trust-def-box summary:hover {
+    color: var(--brand-1);
+    border-color: color-mix(in srgb, var(--brand-1) 38%, #fff);
+    background: #f8fbff;
+  }
+  .trust-def-box[open] summary {
+    color: var(--brand-1);
+    border-color: color-mix(in srgb, var(--brand-1) 38%, #fff);
+  }
+  .trust-def-box[open] summary::after {
+    margin-top: 3px;
+    transform: rotate(-135deg);
+  }
+  .trust-def-body {
+    margin-top: 10px;
+    padding: 15px 18px;
+    text-align: left;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--text-3);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+  }
+
+  /* ---------- 底部 CTA ---------- */
+  .trust-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-top: clamp(34px, 5vw, 48px);
+    text-align: center;
+  }
+  .trust-cta-text {
+    font-size: clamp(16px, 2vw, 18px);
+    font-weight: 500;
+    color: var(--text-1);
+  }
+  .trust-cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .trust-wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .trust-card {
+      min-height: 74px;
+      padding: 12px 10px;
+    }
+    .trust-en {
+      font-size: 18px;
+    }
+    .trust-zh {
+      font-size: 12px;
+    }
+    .trust-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .trust-item {
+      padding: 18px 10px;
+    }
+    .trust-item:nth-child(3)::before {
+      display: none;
+    }
+    .trust-item:nth-child(n + 3) {
+      border-top: 1px solid var(--border);
+    }
+    .domain-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .domain-card {
+      padding: 12px;
+      gap: 8px;
+    }
+    .domain-count {
+      font-size: 19px;
+    }
+    .domain-name {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 420px) {
+    .trust-wall {
+      gap: 8px;
+    }
+    .trust-en {
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  // 数据条数字滚动（保留 + / % 等后缀，无 JS 时回落到服务端渲染的真实值）
+  const cells = document.querySelectorAll<HTMLElement>('[data-trust-count]');
+  if (cells.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+    const animate = (el: HTMLElement) => {
+      const raw = el.dataset.trustCount || '';
+      const matched = raw.match(/^(\d+)(.*)$/);
+      if (!matched) return;
+      const target = Number(matched[1]);
+      const suffix = matched[2];
+      const dur = 700;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = String(Math.round(target * easeOutCubic(p))) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            animate(e.target as HTMLElement);
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    cells.forEach((el) => io.observe(el));
+  }
+</script>

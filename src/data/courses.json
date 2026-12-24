@@ -1,0 +1,756 @@
+[
+  {
+    "no": "01",
+    "slug": "copilot-chat",
+    "title": "Copilot Chat 企业全员入门",
+    "tagline": "全员 AI 入门第一课",
+    "category": "M365 Copilot · 全员通识",
+    "duration": "半天（3 小时）",
+    "cover": "/images/courses/01-copilot-chat.webp",
+    "desc": "面向全体员工的 AI 入门第一课，不要求任何技术背景。课程先讲清生成式 AI 能做什么、边界在哪里，再带大家熟悉 Copilot Chat 的入口与对话方式，掌握「角色 + 任务 + 背景 + 格式」的提示词结构。随后用邮件撰写、文档摘要、会议纪要、表格分析等高频场景做当堂演练，让每位学员都能在自己岗位上跑通一个真实任务。最后划出数据安全与结果核对的合规红线，做到回去敢用、会用、用得放心。",
+    "points": [
+      "提示词四要素：把需求说清楚，一次拿到可用结果",
+      "邮件、文档、会议、表格等高频办公场景演示",
+      "数据合规红线与结果核对习惯"
+    ],
+    "sessions": 6,
+    "clientCount": 6,
+    "clients": [
+      {
+        "name": "惠普贸易",
+        "sessions": 1,
+        "topics": [
+          "Copilot 入门到进阶"
+        ]
+      },
+      {
+        "name": "安进",
+        "sessions": 1,
+        "topics": [
+          "Copilot 培训（半天）"
+        ]
+      },
+      {
+        "name": "亨斯迈广州",
+        "sessions": 1,
+        "topics": [
+          "微软 Copilot 通识"
+        ]
+      },
+      {
+        "name": "西门子能源",
+        "sessions": 1,
+        "topics": [
+          "Microsoft 365 Copilot 试讲"
+        ]
+      },
+      {
+        "name": "微软",
+        "sessions": 1,
+        "topics": [
+          "Copilot 宣讲"
+        ]
+      },
+      {
+        "name": "塞拉尼斯",
+        "sessions": 1,
+        "topics": [
+          "Copilot"
+        ]
+      }
+    ],
+    "delivered": [
+      "Copilot 入门到进阶",
+      "Copilot 培训（半天）",
+      "微软 Copilot 通识",
+      "Microsoft 365 Copilot 试讲",
+      "Copilot 宣讲",
+      "Copilot"
+    ],
+    "audience": "企业全员、知识工作者",
+    "outcome": "一组可复用的岗位提示词",
+    "env": "确认组织账号可访问 Copilot Chat 及资料使用规范",
+    "variants": [
+      "Copilot Chat 企业全员入门"
+    ]
+  },
+  {
+    "no": "02",
+    "slug": "copilot-office",
+    "title": "Microsoft 365 Copilot 智能办公与协作实战",
+    "tagline": "按岗位定制的全场景实战",
+    "category": "M365 Copilot · 岗位实战",
+    "duration": "1 天，可定制 2 天",
+    "cover": "/images/courses/02-copilot-office.webp",
+    "desc": "按部门与岗位定制的 M365 Copilot 实战课，覆盖 Word、Excel、PowerPoint、Outlook、Teams、SharePoint 全场景。课前收集学员的真实业务材料，课上直接拿来练：财务做报表分析与对账，法务审合同，采购做比价，项目管理排期与复盘，HR 写 JD 与员工沟通。每个岗位都能带走一套可直接复用的提示词模板。课程同步讲解结果核对、引用溯源与文件权限，让 AI 协作既提效也不出错。",
+    "points": [
+      "Word / Excel / PPT / 邮件 / 会议全场景实操",
+      "按岗位沉淀专属提示词模板",
+      "引用核对与文件权限安全"
+    ],
+    "sessions": 22,
+    "clientCount": 10,
+    "clients": [
+      {
+        "name": "安拓",
+        "sessions": 4,
+        "topics": [
+          "法务 Copilot 培训",
+          "AI赋能法务实操工作坊"
+        ]
+      },
+      {
+        "name": "安费诺",
+        "sessions": 2,
+        "topics": [
+          "Microsoft 365 Copilot 财务实战培训"
+        ]
+      },
+      {
+        "name": "施耐德电气",
+        "sessions": 2,
+        "topics": [
+          "项目经理AI赋能与通义千问场景实战培训",
+          "项目经理 AI 赋能与 Copilot 实战"
+        ]
+      },
+      {
+        "name": "惠普贸易",
+        "sessions": 1,
+        "topics": [
+          "Microsoft 365 Copilot 场景实战"
+        ]
+      },
+      {
+        "name": "爱科",
+        "sessions": 1,
+        "topics": [
+          "Microsoft 365 Copilot 全场景应用实战（一天）"
+        ]
+      },
+      {
+        "name": "纽威品牌",
+        "sessions": 1,
+        "topics": [
+          "Microsoft Copilot 全面提升智能办公效能"
+        ]
+      },
+      {
+        "name": "亨斯迈广州",
+        "sessions": 1,
+        "topics": [
+          "Copilot 定制培训"
+        ]
+      },
+      {
+        "name": "电气硝子",
+        "sessions": 1,
+        "topics": [
+          "Microsoft 365 Copilot 全场景应用实战"
+        ]
+      },
+      {
+        "name": "福建奔驰",
+        "sessions": 1,
+        "topics": [
+          "Copilot 采购专题培训"
+        ]
+      },
+      {
+        "name": "米其林轮胎",
+        "sessions": 1,
+        "topics": [
+          "上海 法务copilot"
+        ]
+      }
+    ],
+    "delivered": [
+      "Microsoft 365 Copilot 财务实战培训",
+      "Microsoft 365 Copilot 场景实战",
+      "项目经理AI赋能与通义千问场景实战培训",
+      "项目经理 AI 赋能与 Copilot 实战",
+      "法务 Copilot 培训",
+      "Microsoft 365 Copilot 全场景应用实战（一天）"
+    ],
+    "audience": "业务人员、职能部门、管理层",
+    "outcome": "邮件草稿、会议纪要与分析摘要",
+    "env": "按企业许可核对可用应用与数据访问权限",
+    "variants": [
+      "Microsoft 365 Copilot 智能办公与协作实战",
+      "Microsoft 365 Copilot 进阶与部门场景工作坊",
+      "Microsoft 365 Copilot 管理层 AI 效能工作坊"
+    ]
+  },
+  {
+    "no": "03",
+    "slug": "copilot-studio",
+    "title": "Copilot Studio 企业智能体构建实战",
+    "tagline": "从 0 搭出企业智能体",
+    "category": "Copilot Studio · 智能体开发",
+    "duration": "1 天，可定制 2 天",
+    "cover": "/images/courses/03-copilot-studio.webp",
+    "desc": "从 0 到 1 搭建企业级智能体的实战课。学员将在自己的环境里，用自然语言完成智能体的主题设计、指令编写与知识库接入，再用工具与工作流把查询、审批、写入等动作串起来；最后把智能体发布到 Teams 或网站，配上权限与发布治理，形成一个可运营的「数字同事」。课程覆盖连接器、MCP、API 集成与多智能体协作等进阶玩法，并带学员按企业真实业务流程做出一个可演示的原型。",
+    "points": [
+      "指令、知识库、工具、工作流四件套",
+      "发布到 Teams / 网站并配置权限",
+      "当堂做出可演示的智能体原型"
+    ],
+    "sessions": 30,
+    "clientCount": 14,
+    "clients": [
+      {
+        "name": "捷普电子",
+        "sessions": 4,
+        "topics": [
+          "Microsoft Copilot 智能体开发与培训"
+        ]
+      },
+      {
+        "name": "惠普贸易",
+        "sessions": 3,
+        "topics": [
+          "Copilot 办公提效与智能体",
+          "Power Platform 企业自动化与智能体实战培训"
+        ]
+      },
+      {
+        "name": "丹佛斯",
+        "sessions": 3,
+        "topics": [
+          "Microsoft Copilot 企业智能体应用与 Copilot Studio 实战培训",
+          "Microsoft 365 Copilot 与企业智能体应用基础",
+          "微软Copilot Studio 企业智能体搭建指南"
+        ]
+      },
+      {
+        "name": "楼氏电子",
+        "sessions": 3,
+        "topics": [
+          "Copilot 智能体定制培训"
+        ]
+      },
+      {
+        "name": "福建奔驰",
+        "sessions": 3,
+        "topics": [
+          "Microsoft 365 Copilot 与知识库智能体实战",
+          "Copilot Studio 智能体培训（预留）"
+        ]
+      },
+      {
+        "name": "阿特拉斯·科普柯",
+        "sessions": 2,
+        "topics": [
+          "Microsoft Copilot Studio企业智能体设计与业务落地实战培训"
+        ]
+      },
+      {
+        "name": "西门子能源",
+        "sessions": 2,
+        "topics": [
+          "Copilot Studio 企业智能体"
+        ]
+      },
+      {
+        "name": "安靠",
+        "sessions": 2,
+        "topics": [
+          "Copilot Studio 企业智能体实战训练营（2天实战定制版）"
+        ]
+      },
+      {
+        "name": "艾默生",
+        "sessions": 1,
+        "topics": [
+          "Copilot Studio 高阶定制培训"
+        ]
+      },
+      {
+        "name": "爱科",
+        "sessions": 1,
+        "topics": [
+          "Copilot Studio 企业级智能体实战培训（1天版）"
+        ]
+      },
+      {
+        "name": "西交利物浦",
+        "sessions": 1,
+        "topics": [
+          "MCP 技术活动"
+        ]
+      },
+      {
+        "name": "精博电子",
+        "sessions": 1,
+        "topics": [
+          "Copilot Studio 培训"
+        ]
+      },
+      {
+        "name": "德莎",
+        "sessions": 1,
+        "topics": [
+          "Copilot Studio 企业级智能体实战训练营"
+        ]
+      },
+      {
+        "name": "泰克",
+        "sessions": 1,
+        "topics": [
+          "Copilot 智能体定制分享"
+        ]
+      }
+    ],
+    "delivered": [
+      "Microsoft Copilot Studio企业智能体设计与业务落地实战培训",
+      "Copilot Studio 高阶定制培训",
+      "Copilot 办公提效与智能体",
+      "Copilot Studio 企业智能体",
+      "Copilot Studio 企业级智能体实战培训（1天版）",
+      "Microsoft Copilot 企业智能体应用与 Copilot Studio 实战培训"
+    ],
+    "audience": "业务骨干、IT、数字化团队",
+    "outcome": "带测试问题的知识问答智能体原型",
+    "env": "确认 Copilot Studio 环境、许可与发布权限",
+    "variants": [
+      "Copilot Studio 企业智能体构建实战",
+      "Copilot Studio 智能体与业务流程集成进阶",
+      "Microsoft 365 Copilot 智能体构建与企业知识库实战",
+      "企业智能体与 AI 工作流定制工作坊"
+    ]
+  },
+  {
+    "no": "04",
+    "slug": "power-apps",
+    "title": "Power Apps 低代码业务应用开发",
+    "tagline": "用低代码搭业务系统",
+    "category": "Power Platform · 低代码",
+    "duration": "1–2 天",
+    "cover": "/images/courses/04-power-apps.webp",
+    "desc": "面向业务人员与 IT 的 Power Apps 实战课。从画布应用与 Power Fx 公式讲起，练习列表、表单、审批、查询、移动端扫码等常见页面，再把 SharePoint、Excel、Dataverse 等数据源接进来。课程强调业务闭环：应用建好后用 Power Automate 触发审批与通知，最后完成发布、权限与版本管理。学员可以带着自己部门的流程来，当场做出一个能用的业务小应用。",
+    "points": [
+      "画布应用 + Power Fx 从零上手",
+      "接入 SharePoint / Dataverse 数据源",
+      "与 Power Automate 打通审批与通知"
+    ],
+    "sessions": 15,
+    "clientCount": 4,
+    "clients": [
+      {
+        "name": "阿法拉伐",
+        "sessions": 5,
+        "topics": [
+          "Power Apps 课后答疑",
+          "Power Apps 定制培训"
+        ]
+      },
+      {
+        "name": "云南移动",
+        "sessions": 3,
+        "topics": [
+          "低代码培训"
+        ]
+      },
+      {
+        "name": "联想",
+        "sessions": 3,
+        "topics": [
+          "Power Apps 与 Power Automate Desktop 定制培训"
+        ]
+      },
+      {
+        "name": "蒂森克虏伯",
+        "sessions": 1,
+        "topics": [
+          "Power Apps"
+        ]
+      }
+    ],
+    "delivered": [
+      "低代码培训",
+      "Power Apps",
+      "Power Apps 与 Power Automate Desktop 定制培训",
+      "Power Apps 课后答疑",
+      "Power Apps 定制培训"
+    ],
+    "audience": "业务骨干、IT、数字化团队",
+    "outcome": "可提交和查询记录的画布应用",
+    "env": "确认环境、数据源及共享权限",
+    "variants": [
+      "Power Apps 低代码业务应用开发",
+      "Power Apps 与 Dataverse 业务应用进阶"
+    ]
+  },
+  {
+    "no": "05",
+    "slug": "github-copilot",
+    "title": "GitHub Copilot 软件开发全流程实战",
+    "tagline": "研发提效四端全覆盖",
+    "category": "GitHub Copilot · 研发效能",
+    "duration": "1 天",
+    "cover": "/images/courses/05-github-copilot.webp",
+    "desc": "面向研发团队的 GitHub Copilot 实战课，覆盖终端 CLI、IDE 插件、桌面 App 与云端 Agents 四端。课程沿着真实研发流程展开：从需求拆解、代码生成与补全，到单元测试、重构、代码评审与 PR 摘要，再到团队规范与安全治理。除了「怎么用」，更讲清上下文工程与提示技巧——怎么给对上下文、怎么判断和审视结果。课堂配套工程效率工作坊，学员带着自家代码库现场演练。",
+    "points": [
+      "CLI / IDE / 桌面 / 云端四端协同",
+      "从需求到 PR 的全流程演练",
+      "上下文工程与代码安全治理"
+    ],
+    "sessions": 2,
+    "clientCount": 1,
+    "clients": [
+      {
+        "name": "微软",
+        "sessions": 2,
+        "topics": [
+          "GitHub Copilot CLI 工程效率与 AI 自动化实战工作坊",
+          "Copilot × Power Platform × GitHub Copilot 的企业级智能化实践"
+        ]
+      }
+    ],
+    "delivered": [
+      "GitHub Copilot CLI 工程效率与 AI 自动化实战工作坊",
+      "Copilot × Power Platform × GitHub Copilot 的企业级智能化实践"
+    ],
+    "audience": "研发工程师、技术负责人、IT 团队",
+    "outcome": "可运行的项目功能、测试与评审记录",
+    "env": "准备 GitHub Copilot 授权、IDE 及练习仓库",
+    "variants": [
+      "GitHub Copilot 软件开发全流程实战"
+    ]
+  },
+  {
+    "no": "06",
+    "slug": "power-automate-cloud",
+    "title": "Power Automate 云端自动化",
+    "tagline": "跨系统流程自动化",
+    "category": "Power Automate · 云端流",
+    "duration": "1–2 天",
+    "cover": "/images/courses/06-power-automate-cloud.webp",
+    "desc": "把重复流程交给云端。从触发器、条件与循环等基础用法讲起，逐步练习审批流、定时任务、表单收集、邮件通知与跨系统同步等典型场景，打通 500+ 连接器。课程还会演示如何用 Copilot 辅助生成与修复流程、如何桥接桌面流，以及出错时怎么重试、怎么记录与监控。学员带着自己岗位的重复工作来，课上就能把一个真实流程搭出来并跑通。",
+    "points": [
+      "触发器、审批、定时任务全场景",
+      "500+ 连接器打通业务系统",
+      "错误处理与运行监控"
+    ],
+    "sessions": 87,
+    "clientCount": 26,
+    "clients": [
+      {
+        "name": "阿克苏诺贝尔",
+        "sessions": 9,
+        "topics": [
+          "GIVE六月效率专场 | 自动化与办公提效指南",
+          "Power Automate 技术宣讲",
+          "Power Automate 技术培训",
+          "Power Automate 技术培训与指导"
+        ]
+      },
+      {
+        "name": "泛林半导体",
+        "sessions": 8,
+        "topics": [
+          "Power Automate 专家实战培训",
+          "Power Automate 专题培训",
+          "Power Automate Training from External Professional Expert-session"
+        ]
+      },
+      {
+        "name": "阿法拉伐",
+        "sessions": 7,
+        "topics": [
+          "Power Automate 线上答疑",
+          "Power Automate 专题培训",
+          "Power Automate 现场答疑"
+        ]
+      },
+      {
+        "name": "惠普贸易",
+        "sessions": 5,
+        "topics": [
+          "从计划到复盘：Microsoft 365 Copilot 项目管理全流程实战",
+          "惠普出货流程智能自动化实战培训",
+          "Copilot 与自动化定制培训"
+        ]
+      },
+      {
+        "name": "美普森包装",
+        "sessions": 5,
+        "topics": [
+          "Power Automate 入门分享",
+          "Power Automate",
+          "自动化与驱动数据培训2.0/Automation and Drive Data Training2.0"
+        ]
+      },
+      {
+        "name": "联想",
+        "sessions": 4,
+        "topics": [
+          "PP 线上答疑",
+          "Power Platform 定制培训",
+          "Power Platform 一对一答疑"
+        ]
+      },
+      {
+        "name": "阿尔卑斯",
+        "sessions": 4,
+        "topics": [
+          "Power Automate 高阶培训"
+        ]
+      },
+      {
+        "name": "斯必克上海流体",
+        "sessions": 4,
+        "topics": [
+          "Power Automate 系列定制培训"
+        ]
+      },
+      {
+        "name": "诺和诺德",
+        "sessions": 3,
+        "topics": [
+          "Power Automate 与 AI 实战"
+        ]
+      },
+      {
+        "name": "伊顿库伯",
+        "sessions": 2,
+        "topics": [
+          "Power Automate 定制培训"
+        ]
+      },
+      {
+        "name": "维实洛克",
+        "sessions": 2,
+        "topics": [
+          "维实洛克 Power Automate 定制培训"
+        ]
+      },
+      {
+        "name": "派安盈",
+        "sessions": 2,
+        "topics": [
+          "派安盈 Power Automate 定制培训"
+        ]
+      },
+      {
+        "name": "龙杰",
+        "sessions": 2,
+        "topics": [
+          "21V Power Platform 定制培训"
+        ]
+      },
+      {
+        "name": "宜家物流",
+        "sessions": 2,
+        "topics": [
+          "Power Automate 企业流程自动化实战培训"
+        ]
+      },
+      {
+        "name": "雅培",
+        "sessions": 1,
+        "topics": [
+          "Microsoft 365 Copilot 与 Power Automate"
+        ]
+      },
+      {
+        "name": "丹纳赫",
+        "sessions": 1,
+        "topics": [
+          "Microsoft 365 Copilot 与 Power Automate 财务自动化实战培训"
+        ]
+      },
+      {
+        "name": "博世",
+        "sessions": 1,
+        "topics": [
+          "n8n 工作流开发"
+        ]
+      },
+      {
+        "name": "海拉 佛瑞亚",
+        "sessions": 1,
+        "topics": [
+          "微软 Power Platform 技术分享｜从基础自动化到 AI 驱动的业务流程闭环"
+        ]
+      },
+      {
+        "name": "奥的斯电梯",
+        "sessions": 1,
+        "topics": [
+          "Power Platform 入门普及"
+        ]
+      },
+      {
+        "name": "太古-鹰联",
+        "sessions": 1,
+        "topics": [
+          "Power Automate 专题定制培训"
+        ]
+      },
+      {
+        "name": "太古-三里屯",
+        "sessions": 1,
+        "topics": [
+          "Power Automate 专题定制培训"
+        ]
+      },
+      {
+        "name": "太古-投资",
+        "sessions": 1,
+        "topics": [
+          "Power Automate 专题定制培训"
+        ]
+      },
+      {
+        "name": "太古浩耀",
+        "sessions": 1,
+        "topics": [
+          "Power Automate 培训（一天）"
+        ]
+      },
+      {
+        "name": "太古三亚",
+        "sessions": 1,
+        "topics": [
+          "Power Automate 云端 定制"
+        ]
+      },
+      {
+        "name": "太古广州",
+        "sessions": 1,
+        "topics": [
+          "Power Automate 定制"
+        ]
+      },
+      {
+        "name": "太古西安",
+        "sessions": 1,
+        "topics": [
+          "Power Automate 定制"
+        ]
+      }
+    ],
+    "delivered": [
+      "Power Automate 线上答疑",
+      "PP 线上答疑",
+      "从计划到复盘：Microsoft 365 Copilot 项目管理全流程实战",
+      "惠普出货流程智能自动化实战培训",
+      "Microsoft 365 Copilot 与 Power Automate",
+      "Power Automate 专家实战培训"
+    ],
+    "audience": "业务人员、职能部门、IT",
+    "outcome": "通知、文件处理、审批或同步云端流",
+    "env": "确认开发环境、连接器权限及所用服务可用性",
+    "variants": [
+      "Power Automate 云端流基础与办公自动化",
+      "Power Automate 审批与跨部门协作实战",
+      "Power Automate 数据处理与流程进阶",
+      "Copilot 辅助 Power Automate 流程开发"
+    ]
+  },
+  {
+    "no": "07",
+    "slug": "power-bi",
+    "title": "Power BI 数据分析与可视化实战",
+    "tagline": "从数据到管理看板",
+    "category": "Power BI · 数据分析",
+    "duration": "1–2 天",
+    "cover": "/images/courses/07-power-bi.webp",
+    "desc": "从数据到看板的完整链路：接入 Excel、SharePoint、Dataverse 等业务数据，用 Power Query 完成清洗与合并，建立数据模型与日期表，掌握 DAX 核心度量值写法，再搭建可交互的可视化报表。课程结合产线、销售、财务等真实业务口径，讲清指标定义与图表选型；同时演示 Copilot 辅助生成报表与自然语言问数的用法。学完可以独立交付一份可分享、可定时刷新的管理看板。",
+    "points": [
+      "Power Query 清洗与数据建模",
+      "DAX 度量值与可视化设计",
+      "发布共享与定时刷新"
+    ],
+    "sessions": 3,
+    "clientCount": 2,
+    "clients": [
+      {
+        "name": "阿尔卑斯",
+        "sessions": 2,
+        "topics": [
+          "Power BI 数据分析与可视化实战培训"
+        ]
+      },
+      {
+        "name": "安拓",
+        "sessions": 1,
+        "topics": [
+          "安拓 Power BI 定制培训"
+        ]
+      }
+    ],
+    "delivered": [
+      "安拓 Power BI 定制培训",
+      "Power BI 数据分析与可视化实战培训"
+    ],
+    "audience": "数据分析人员、业务骨干、管理层",
+    "outcome": "包含数据建模与指标的交互报表",
+    "env": "确认 Power BI Desktop 和所需发布权限",
+    "variants": [
+      "Power BI 数据分析与可视化实战"
+    ]
+  },
+  {
+    "no": "08",
+    "slug": "power-automate-desktop",
+    "title": "Power Automate Desktop 桌面自动化",
+    "tagline": "桌面任务无人化",
+    "category": "Power Automate · 桌面流",
+    "duration": "1–2 天",
+    "cover": "/images/courses/08-power-automate-desktop.webp",
+    "desc": "把桌面端的重复劳动自动化。从 Power Automate Desktop 的界面与录制功能开始，练习 Excel、PDF、邮件、文件夹与浏览器等常用操作的桌面流，再处理桌面 Web 与客户端应用的 UI 自动化。课程讲解变量、条件、循环与异常处理，以及桌面流与云端流的配合方式，实现无人值守的定时执行。适合每天被报表汇总、数据导出、文件归档困住的岗位。",
+    "points": [
+      "录制与编排桌面流",
+      "Excel / PDF / 邮件 / 浏览器自动化",
+      "与云端流配合实现无人值守"
+    ],
+    "sessions": 6,
+    "clientCount": 4,
+    "clients": [
+      {
+        "name": "利乐",
+        "sessions": 2,
+        "topics": [
+          "Power Automate Desktop 项目落地"
+        ]
+      },
+      {
+        "name": "伊顿万迪",
+        "sessions": 2,
+        "topics": [
+          "Power Automate Desktop 专题培训"
+        ]
+      },
+      {
+        "name": "豪梅特航空机件",
+        "sessions": 1,
+        "topics": [
+          "Power Automate Desktop 企业桌面自动化实战培训"
+        ]
+      },
+      {
+        "name": "太古三亚",
+        "sessions": 1,
+        "topics": [
+          "Power Automate 桌面 定制"
+        ]
+      }
+    ],
+    "delivered": [
+      "Power Automate Desktop 企业桌面自动化实战培训",
+      "Power Automate Desktop 项目落地",
+      "Power Automate Desktop 专题培训",
+      "Power Automate 桌面 定制"
+    ],
+    "audience": "业务人员、财务、运营、IT",
+    "outcome": "批量处理文件、表格或业务系统的桌面流",
+    "env": "准备 Windows 设备与 PAD 环境；SAP 场景需获授权",
+    "variants": [
+      "Power Automate Desktop 桌面自动化基础",
+      "Power Automate Desktop 网页与业务系统自动化",
+      "Power Automate Desktop 与 SAP GUI 自动化实战"
+    ]
+  }
+]

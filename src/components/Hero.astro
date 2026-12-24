@@ -1,0 +1,369 @@
+---
+const badges = ['Microsoft MVP · 连续五年', 'LinkedIn Learning 课程讲师', 'Udemy 认证讲师', '上海交通大学', '小鸽智能科技创办人'];
+
+// 数据口径：2027 版讲师海报与官方介绍
+const stats = [
+  { value: '150', unit: '+', label: '服务企业及组织', display: '150+' },
+  { value: '10000', unit: '+', label: '累计培训人次', display: '10,000+' },
+  { value: '200', unit: ' 万+', label: '课程视频累计播放', display: '200 万+' },
+  { value: '2.5', unit: ' 万+', label: '全网粉丝', display: '2.5 万+', decimals: 1 },
+];
+---
+
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+    <span class="dot dot-1"></span>
+    <span class="dot dot-2"></span>
+    <span class="dot dot-3"></span>
+    <span class="dot dot-4"></span>
+    <span class="dot dot-5"></span>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-avatar reveal">
+      <div class="avatar-ring">
+        <img src="/images/jeff.webp" alt="朱栋（Jeff）机械小鸽" width="152" height="152" loading="eager" fetchpriority="high" decoding="async" />
+        <span class="mvp-badge" aria-hidden="true">MVP</span>
+      </div>
+    </div>
+
+    <h1 class="hero-name reveal d-1">
+      朱栋<span class="sep">（Jeff）</span><span class="grad">· 机械小鸽</span>
+    </h1>
+
+    <p class="hero-role reveal d-2">
+      企业 AI 培训与实施顾问｜Microsoft MVP（连续五年）
+    </p>
+    <p class="hero-tagline reveal d-2">朱栋（Jeff Zhu）｜为制造业与跨国团队提供 Microsoft 365 Copilot、Copilot Studio 和 Power Platform 企业实训</p>
+
+    <div class="hero-badges reveal d-3">
+      {badges.map((b) => (
+        <span class="pill">{b}</span>
+      ))}
+    </div>
+
+    <div class="hero-cta reveal d-4">
+      <a href="#contact" class="btn btn-primary">
+        提交企业内训需求
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="/courses/" class="btn btn-ghost">查看课程体系与选课指南</a>
+    </div>
+
+    <div class="hero-stats reveal d-5">
+      {stats.map((s) => (
+        <div class="stat">
+          <div class="stat-value" data-count={s.value} data-unit={s.unit} data-decimals={s.decimals || 0}>{s.display}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+    <p class="hero-stats-note reveal d-5">数据统计截至 2026 年 12 月 · 口径说明见「学员与客户」区</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding: clamp(140px, 20vh, 200px) 0 clamp(60px, 9vw, 90px);
+    background: linear-gradient(135deg, #0a66c2 0%, #0a66c2 50%, #0a2540 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    animation: float 18s infinite ease-in-out;
+  }
+  .shape-1 {
+    width: 340px;
+    height: 340px;
+    top: -80px;
+    left: -80px;
+  }
+  .shape-2 {
+    width: 240px;
+    height: 240px;
+    top: 30%;
+    right: -60px;
+    animation-delay: 6s;
+  }
+  .shape-3 {
+    width: 180px;
+    height: 180px;
+    bottom: -40px;
+    left: 42%;
+    animation-delay: 12s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -24px); }
+  }
+
+  /* 光点粒子 */
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+    animation: twinkle 4.5s infinite ease-in-out;
+  }
+  .dot-1 { width: 6px; height: 6px; top: 24%; left: 12%; animation-delay: 0s; }
+  .dot-2 { width: 4px; height: 4px; top: 42%; left: 80%; animation-delay: 1.2s; }
+  .dot-3 { width: 5px; height: 5px; top: 70%; left: 20%; animation-delay: 0.6s; }
+  .dot-4 { width: 4px; height: 4px; top: 16%; left: 56%; animation-delay: 2.1s; }
+  .dot-5 { width: 6px; height: 6px; top: 78%; left: 86%; animation-delay: 1.7s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50% { opacity: 0.9; transform: scale(1.35); }
+  }
+
+  .hero-inner {
+    position: relative;
+    text-align: center;
+  }
+
+  .hero-avatar {
+    margin-bottom: 30px;
+  }
+  .avatar-ring {
+    position: relative;
+    display: inline-block;
+    padding: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 34, 85, 0.45);
+  }
+  .avatar-ring img {
+    width: 152px;
+    height: 152px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+  }
+  /* MVP 金色权威角标 */
+  .mvp-badge {
+    position: absolute;
+    right: -8px;
+    bottom: 6px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd75e 0%, #f5a623 60%, #e8871a 100%);
+    color: #6b3d00;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 26px rgba(0, 34, 85, 0.45);
+    animation: mvp-pulse 3s infinite ease-in-out;
+  }
+  @keyframes mvp-pulse {
+    0%, 100% { box-shadow: 0 10px 26px rgba(0, 34, 85, 0.45), 0 0 0 0 rgba(255, 215, 94, 0.55); }
+    50% { box-shadow: 0 10px 26px rgba(0, 34, 85, 0.45), 0 0 0 12px rgba(255, 215, 94, 0); }
+  }
+
+  .hero-name {
+    font-size: clamp(30px, 6vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: #fff;
+  }
+  .hero-name .sep {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .hero-name .grad {
+    position: relative;
+    display: inline-block;
+    color: #fff;
+  }
+  /* 荧光笔高亮：随字号缩放、两端淡出，避免缩略图下像一块硬色块 */
+  .hero-name .grad::after {
+    content: '';
+    position: absolute;
+    left: -0.04em;
+    right: -0.04em;
+    bottom: 0.06em;
+    height: 0.3em;
+    border-radius: 0.15em;
+    background: linear-gradient(
+      90deg,
+      rgba(126, 205, 255, 0) 0%,
+      rgba(126, 205, 255, 0.5) 10%,
+      rgba(126, 205, 255, 0.5) 90%,
+      rgba(126, 205, 255, 0) 100%
+    );
+    z-index: -1;
+  }
+
+  .hero-role {
+    margin-top: 18px;
+    font-size: clamp(16px, 2.4vw, 20px);
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 500;
+  }
+  .hero-tagline {
+    margin-top: 8px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .hero .pill {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .hero .pill:hover {
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 8px 20px rgba(0, 34, 85, 0.25);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 36px;
+  }
+  .hero .btn-primary {
+    background: #fff;
+    color: #0a66c2;
+    box-shadow: 0 16px 40px rgba(0, 34, 85, 0.35);
+  }
+  .hero .btn-primary:hover {
+    background: #f0f6fb;
+    box-shadow: 0 22px 50px rgba(0, 34, 85, 0.45);
+  }
+  .hero .btn-ghost {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+  }
+  .hero .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(0, 34, 85, 0.3);
+  }
+
+  .hero-stats-note {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 860px;
+    margin: clamp(44px, 7vw, 64px) auto 0;
+  }
+  .stat {
+    padding: 24px 12px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--r-md);
+    transition: transform 0.28s var(--ease), background 0.28s var(--ease);
+  }
+  .stat:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .stat-value {
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label {
+    margin-top: 4px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  @media (max-width: 720px) {
+    .hero-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .avatar-ring img {
+      width: 124px;
+      height: 124px;
+    }
+    .mvp-badge {
+      width: 46px;
+      height: 46px;
+      font-size: 11px;
+    }
+  }
+</style>
+
+<script>
+  // 数字滚动计数（IntersectionObserver + rAF，零依赖）
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.count || '0');
+    const unit = el.dataset.unit || '';
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const dur = 1200;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+      const current = target * eased;
+      let text;
+      if (decimals > 0) {
+        text = current.toFixed(decimals);
+      } else {
+        text = Math.round(current).toLocaleString('en-US');
+      }
+      el.textContent = text + unit;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // 用户开启「减少动效」时直接保留 SSR 输出的真实数值，不启动计数动画
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            animateCount(e.target);
+            counterObserver.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+
+    document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
+  }
+</script>

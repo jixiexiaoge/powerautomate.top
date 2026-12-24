@@ -1,0 +1,589 @@
+---
+// showLang=false 时隐藏语言切换按钮（用于仅中文的技能树页面，避免半翻译）
+const { showLang = true } = Astro.props;
+
+// 锚点链接只在首页有效：在子页面（如 /courses/）自动前缀 / 回到首页定位
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const fixHref = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);
+
+// 主导航精简为 5 项；技术能力 / 培训现场 / 常见问题 收进「企业服务」下拉
+const navItems = [
+  { href: '/courses/', label: '课程' },
+  { href: '/cases/copilot-studio/', label: '案例库' },
+  { href: '/copilot-skill-tree/', label: '技能树' },
+  {
+    href: '#services',
+    label: '企业服务',
+    children: [
+      { href: '#services', label: '服务能力' },
+      { href: '#stack', label: '技术能力' },
+      { href: '#gallery', label: '培训现场' },
+      { href: '/resources/', label: '资源中心' },
+      { href: '/partners/', label: '机构合作' },
+      { href: '#faq', label: '常见问题' },
+    ],
+  },
+  { href: '/aboutjeff/', label: '讲师介绍' },
+  { href: 'https://class.powerautomate.top/', label: '课间大屏', external: true },
+].map((item: any) => ({
+  ...item,
+  href: item.external ? item.href : fixHref(item.href),
+  children: item.children?.map((c: any) => ({ ...c, href: fixHref(c.href) })),
+}));
+---
+
+<header class="nav" id="siteNav">
+  <div class="container nav-inner">
+    <a href="/" class="brand" aria-label="机械小鸽首页">
+      <img
+        class="brand-mark"
+        src="/images/jeff-logo.webp"
+        alt=""
+        width="38"
+        height="38"
+        decoding="async"
+        fetchpriority="high"
+        aria-hidden="true"
+      />
+      <span class="brand-name">机械小鸽</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      {navItems.map((item) => (
+        item.children ? (
+          <div class="nav-item has-children">
+            <button type="button" class="nav-link nav-parent" aria-expanded="false" aria-haspopup="true">
+              {item.label}
+              <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav-sub" role="menu">
+              {item.children.map((c) => (
+                <a href={c.href} class="nav-sub-link" role="menuitem">{c.label}</a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a
+            href={item.href}
+            class="nav-link"
+            {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            {item.label}
+          </a>
+        )
+      ))}
+    </nav>
+
+    <div class="nav-right">
+      {showLang && (
+        <button type="button" class="lang-btn" data-lang-switch translate="no" data-no-i18n aria-label="Switch to English" title="Switch to English">EN</button>
+      )}
+      <a href="/?from=nav#contact" class="btn nav-cta">获取企业内训方案</a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-mobile" id="navMobile">
+    {navItems.map((item) => (
+      item.children ? (
+        <div class="nav-mobile-group">
+          <a href={item.href} class="nav-mobile-link nav-mobile-parent">{item.label}</a>
+          <div class="nav-mobile-sub">
+            {item.children.filter((c) => c.href !== item.href).map((c) => (
+              <a href={c.href} class="nav-mobile-link nav-mobile-sublink">{c.label}</a>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <a
+          href={item.href}
+          class="nav-mobile-link"
+          {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
+        >
+          {item.label}
+        </a>
+      )
+    ))}
+    <a href="/?from=nav#contact" class="btn nav-mobile-cta">获取企业内训方案</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+
+  .nav.scrolled {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom-color: var(--border);
+    box-shadow: 0 4px 20px rgba(22, 25, 44, 0.06);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 20px;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .lang-btn {
+    flex: 0 0 auto;
+    height: 36px;
+    padding: 0 13px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .lang-btn:hover {
+    color: #0a66c2;
+    background: #fff;
+    border-color: #fff;
+    transform: translateY(-1px);
+  }
+  .nav.scrolled .lang-btn {
+    color: var(--text-2);
+    background: transparent;
+    border-color: var(--border-strong);
+  }
+  .nav.scrolled .lang-btn:hover {
+    color: var(--brand-1);
+    background: #fff;
+    border-color: var(--brand-1);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    color: #fff;
+    transition: color 0.3s var(--ease);
+  }
+
+  /* 头像 logo：圆形裁切 + 白色光环，深浅两种背景下都清晰 */
+  .brand-mark {
+    display: block;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e8ded2;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 6px 18px rgba(0, 30, 70, 0.32);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .brand:hover .brand-mark {
+    transform: scale(1.07) rotate(-2deg);
+    box-shadow: 0 0 0 2px #fff, 0 8px 22px rgba(0, 30, 70, 0.42);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .nav-link {
+    position: relative;
+    padding: 8px 15px;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.86);
+    border-radius: 9px;
+    transition: color 0.2s var(--ease);
+    white-space: nowrap;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s var(--ease);
+  }
+
+  .nav-link:hover {
+    color: #fff;
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* ---------- 企业服务下拉 ---------- */
+  .nav-item {
+    position: relative;
+    display: inline-flex;
+  }
+  .nav-parent {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .nav-caret {
+    transition: transform 0.25s var(--ease);
+    opacity: 0.85;
+  }
+  .nav-item.open .nav-caret {
+    transform: rotate(180deg);
+  }
+  .nav-sub {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    min-width: 172px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    box-shadow: 0 18px 44px rgba(10, 37, 64, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -6px);
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s;
+  }
+  /* 悬停桥：菜单与按钮之间的空隙也响应指针，慢慢移动时不会意外关闭 */
+  .nav-sub::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+  }
+  .nav-item.open .nav-sub {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  .nav-sub-link {
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-2);
+    white-space: nowrap;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+  .nav-sub-link:hover {
+    color: var(--brand-1);
+    background: var(--surface-2);
+  }
+
+  .nav-cta {
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #0a66c2;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(0, 34, 85, 0.28);
+    white-space: nowrap;
+  }
+  .nav-cta:hover {
+    background: #f0f6fb;
+    transform: translateY(-2px);
+  }
+
+  /* 滚动后：白底深字 */
+  .nav.scrolled .brand {
+    color: var(--text-1);
+  }
+  .nav.scrolled .brand-mark {
+    box-shadow: 0 0 0 1px rgba(10, 102, 194, 0.26), 0 4px 12px rgba(22, 25, 44, 0.14);
+  }
+  .nav.scrolled .brand:hover .brand-mark {
+    box-shadow: 0 0 0 1px rgba(10, 102, 194, 0.42), 0 6px 16px rgba(22, 25, 44, 0.2);
+  }
+  .nav.scrolled .nav-link {
+    color: var(--text-2);
+  }
+  .nav.scrolled .nav-link:hover {
+    color: var(--text-1);
+  }
+  .nav.scrolled .nav-link::after {
+    background: var(--brand-grad);
+  }
+  .nav.scrolled .nav-parent {
+    color: var(--text-2);
+  }
+  .nav.scrolled .nav-cta {
+    color: #fff;
+    background: var(--brand-grad);
+    box-shadow: var(--shadow-brand);
+  }
+  .nav.scrolled .nav-cta:hover {
+    background: var(--brand-grad);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s var(--ease), opacity 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .nav.scrolled .nav-toggle span {
+    background: var(--text-1);
+  }
+  .nav-toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav-mobile {
+    display: none;
+    flex-direction: column;
+    padding: 8px var(--gutter) 24px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+  }
+  .nav-mobile.open {
+    display: flex;
+  }
+  .nav-mobile-link {
+    padding: 14px 6px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-1);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-mobile-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 6px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-mobile-sublink {
+    padding: 6px 12px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  .nav-mobile-cta {
+    margin-top: 16px;
+    width: 100%;
+    color: #fff;
+    background: var(--brand-grad);
+    box-shadow: var(--shadow-brand);
+  }
+
+  /* 921–1120px：为英文导航的较长标签预留空间 */
+  @media (min-width: 921px) and (max-width: 1120px) {
+    .nav-inner {
+      gap: 12px;
+    }
+    .nav-links {
+      gap: 0;
+    }
+    .nav-link {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    .nav-link::after {
+      left: 10px;
+      right: 10px;
+    }
+    .nav-parent {
+      font-size: 14px;
+    }
+    .nav-cta {
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .brand {
+      gap: 8px;
+      font-size: 16px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+    }
+    .nav-right {
+      gap: 8px;
+    }
+    .lang-btn {
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .nav-links,
+    .nav-cta {
+      display: none;
+    }
+    .nav-toggle {
+      display: flex;
+    }
+    .nav-right {
+      gap: 8px;
+    }
+    .lang-btn {
+      height: 34px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('siteNav');
+  const toggle = document.getElementById('navToggle');
+  const mobile = document.getElementById('navMobile');
+
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? '打开菜单' : '关闭菜单');
+    mobile.classList.toggle('open', !open);
+  });
+
+  // 下拉菜单：单一状态源（.open + aria-expanded）
+  // - 鼠标：悬停打开 / 离开延迟关闭，菜单与按钮之间留有空隙桥接
+  // - 触屏：点按切换（pointerType === 'touch' 不触发悬停逻辑，避免一点就关）
+  // - 键盘：Enter/Space 切换、↓ 打开并聚焦首项、Esc 关闭并回到按钮
+  const dropdownItems = Array.from(document.querySelectorAll<HTMLElement>('.nav-item.has-children'));
+  const closeDropdowns = (except?: HTMLElement | null) => {
+    dropdownItems.forEach((item) => {
+      if (item === except) return;
+      item.classList.remove('open');
+      item.querySelector('.nav-parent')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+  const setDropdown = (item: HTMLElement, open: boolean) => {
+    item.classList.toggle('open', open);
+    item.querySelector('.nav-parent')?.setAttribute('aria-expanded', String(open));
+  };
+  let hoverCloseTimer: number | undefined;
+
+  dropdownItems.forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('.nav-parent');
+    if (!btn) return;
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !item.classList.contains('open');
+      closeDropdowns(item);
+      setDropdown(item, willOpen);
+    });
+
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (hoverCloseTimer) window.clearTimeout(hoverCloseTimer);
+      closeDropdowns(item);
+      setDropdown(item, true);
+    });
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (hoverCloseTimer) window.clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = window.setTimeout(() => setDropdown(item, false), 180);
+    });
+
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node | null)) setDropdown(item, false);
+    });
+
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' && !item.classList.contains('open')) {
+        e.preventDefault();
+        setDropdown(item, true);
+        item.querySelector<HTMLAnchorElement>('.nav-sub-link')?.focus();
+      } else if (e.key === 'Escape' && item.classList.contains('open')) {
+        e.stopPropagation();
+        setDropdown(item, false);
+        btn.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    if (!target || !target.closest('.nav-item.has-children')) closeDropdowns();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeDropdowns();
+  });
+
+  mobile.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      mobile.classList.remove('open');
+    })
+  );
+</script>

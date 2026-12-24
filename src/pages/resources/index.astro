@@ -1,0 +1,529 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortalNavbar from '../../components/PortalNavbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const groups = [
+  {
+    id: 'procurement',
+    eyebrow: '采购与财务',
+    title: '采购比价、核价与财务分析',
+    desc: '把多家报价拉到同一口径，找出缺项与异常，再进入核价与澄清；也可延伸到费用分析与经营看板。',
+    items: [
+      {
+        type: '教程',
+        title: 'Copilot 做供应商报价对比：别把缺失运费当成零',
+        desc: '含虚构报价样例、可复制提示词、逐项核对方法与许可说明；拖动运费滑块就能看结论怎么变。',
+        href: '/copilot-skill-tree/tutorials/supplier-quote-comparison/',
+        cta: '看教程',
+      },
+      {
+        type: '课程',
+        title: '制造业采购 AI 培训',
+        desc: '半天 / 1 天工作坊：报价口径统一、异常识别、核价拆解、定点前询价与澄清清单。',
+        href: '/courses/procurement-ai/',
+        cta: '看课程',
+      },
+      {
+        type: '互动体验',
+        title: '采购比价在线样例',
+        desc: '在技能树里直接体验：拖动甲方运费滑块，看总价排名与缺失项如何变化。',
+        href: '/copilot-skill-tree/#case-quote',
+        cta: '打开体验',
+      },
+    ],
+  },
+  {
+    id: 'office',
+    eyebrow: '通用办公',
+    title: '周报、邮件、会议与 Excel 看板',
+    desc: '面向全员和职能部门的日常任务：从零散邮件和纪要整理一页周报，或把明细表变成可交互看板。',
+    items: [
+      {
+        type: '教程',
+        title: '用 Copilot 从邮件和会议纪要整理项目周报',
+        desc: '按「结论、已完成、进行中、风险逾期、下周计划」输出，每条信息可追溯，缺失内容标「未提及」。',
+        href: '/copilot-skill-tree/tutorials/weekly-report/',
+        cta: '看教程',
+      },
+      {
+        type: '教程',
+        title: '用 Excel Copilot 做可交互销售看板',
+        desc: '区域筛选、达成率口径与合计核对；给出可复制提示词、虚构样例与结果验证方法。',
+        href: '/copilot-skill-tree/tutorials/excel-sales-dashboard/',
+        cta: '看教程',
+      },
+      {
+        type: '课程',
+        title: 'Microsoft 365 Copilot 企业内训',
+        desc: '按「只有 Copilot Chat / 已有 Microsoft 365 Copilot 许可」两条起点选课，覆盖全员通识与部门实战。',
+        href: '/courses/microsoft-365-copilot/',
+        cta: '看课程',
+      },
+      {
+        type: '文章',
+        title: 'Copilot Chat 企业培训：全员入门怎么安排',
+        desc: '讲清 Copilot Chat 与 Microsoft 365 Copilot 的差别、课程目标、练习设计与课前准备。',
+        href: '/insights/copilot-chat-training/',
+        cta: '读文章',
+      },
+    ],
+  },
+  {
+    id: 'agents',
+    eyebrow: '企业智能体',
+    title: 'Copilot Studio、知识问答与智能体治理',
+    desc: '从知识问答原型到工具调用、发布与权限治理；业务与 IT 怎么分工，课堂能带走什么。',
+    items: [
+      {
+        type: '课程',
+        title: 'Copilot Studio 企业智能体培训',
+        desc: '业务与 IT 同班分层或分班、知识问答原型、测试问题集、连接器集成与发布权限要求。',
+        href: '/courses/copilot-studio/',
+        cta: '看课程',
+      },
+      {
+        type: '互动地图',
+        title: 'Copilot 技能树：24 个工具、100 项场景',
+        desc: '一张思维导图看懂 M365 Copilot 与 Copilot Studio 能做什么，按任务搜索、按模块浏览。',
+        href: '/copilot-skill-tree/',
+        cta: '打开技能树',
+      },
+      {
+        type: '公开演示',
+        title: 'Copilot Studio 案例库',
+        desc: '知识问答、数据查询、交互式录单、合同审查与公共邮箱处理等公开演示场景，含对应课程入口。',
+        href: '/cases/copilot-studio/',
+        cta: '看案例',
+      },
+      {
+        type: '文章',
+        title: 'Copilot Studio 企业培训：业务与 IT 怎么学',
+        desc: '课程分层、分班建议、许可与发布权限、课堂产出与常见问题。',
+        href: '/insights/copilot-studio-training/',
+        cta: '读文章',
+      },
+    ],
+  },
+  {
+    id: 'automation',
+    eyebrow: '流程自动化与低代码',
+    title: 'Power Automate、Power Apps 与 Power BI',
+    desc: '把重复审批、通知和报表做成流程或应用；先按岗位与现有许可确认从哪门课开始。',
+    items: [
+      {
+        type: '课程目录',
+        title: '23 门完整课程目录',
+        desc: 'Power Automate 云端与桌面、Power Apps、Power BI、GitHub Copilot 等 9 大系列，可按岗位组合。',
+        href: '/courses/#catalog',
+        cta: '看课程目录',
+      },
+      {
+        type: '选课指南',
+        title: '按目标选课：6 条路径直接抄',
+        desc: '全员入门、部门办公提效、知识问答与流程联动、研发提效、制造与后台自动化、AI 管理与试点。',
+        href: '/courses/#guide',
+        cta: '看选课路径',
+      },
+    ],
+  },
+];
+
+const videos = [
+  {
+    label: 'B 站投稿页',
+    desc: '查看机械小鸽的 B 站视频与投稿列表',
+    href: 'https://space.bilibili.com/40097653/upload/video',
+  },
+  {
+    label: '免费试听',
+    desc: 'B 站课堂公开试听课程',
+    href: 'https://www.bilibili.com/cheese/play/ep263324',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '资源中心', item: 'https://powerautomate.top/resources/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '资源中心｜Copilot 教程、案例与课程',
+    description: '机械小鸽公开资源：Copilot 技能树、3 篇实战教程、案例库、课程页面与视频入口。',
+    url: 'https://powerautomate.top/resources/',
+    isPartOf: { '@type': 'WebSite', name: '机械小鸽', url: 'https://powerautomate.top/' },
+  },
+];
+---
+
+<Layout
+  title="资源中心｜Copilot 教程、案例与课程 · 机械小鸽"
+  description="按采购财务、通用办公、企业智能体与流程自动化分组的公开资源：Copilot 技能树、3 篇可照做的实战教程、公开演示案例、课程详情与视频入口。"
+  ogImage="/images/skill-tree/og-skill-tree.jpg"
+  i18n={false}
+  jsonLd={jsonLd}
+>
+  <PortalNavbar showLang={false} />
+  <main id="main">
+    <section class="res-hero">
+      <div class="container">
+        <nav class="res-crumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <span>资源中心</span>
+        </nav>
+        <span class="res-eyebrow">公开资源 · 按主题查找</span>
+        <h1>资源中心：<span class="res-grad">先把任务做出来</span></h1>
+        <p class="res-lead">
+          把站内教程、公开演示案例、课程页和视频入口放进一个页面，按采购财务、通用办公、企业智能体和流程自动化分组。
+          每个入口只指向一个最相关的下一步；想要结合团队材料做一遍，可随时获取内训方案。
+        </p>
+        <div class="res-hero-actions">
+          <a class="res-btn res-btn-primary" href="/?from=resources#contact">获取企业内训方案</a>
+          <a class="res-btn res-btn-ghost" href="/copilot-skill-tree/">打开 Copilot 技能树 →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container res-body">
+      <nav class="res-quick" aria-label="资源分组">
+        {groups.map((g) => (
+          <a href={`#${g.id}`}>{g.eyebrow}</a>
+        ))}
+        <a href="#videos">视频</a>
+      </nav>
+
+      {groups.map((g) => (
+        <section class="res-group" id={g.id}>
+          <div class="res-group-head">
+            <div>
+              <span class="res-group-eyebrow">{g.eyebrow}</span>
+              <h2>{g.title}</h2>
+              <p>{g.desc}</p>
+            </div>
+          </div>
+          <div class="res-grid">
+            {g.items.map((it) => (
+              <a class="res-card" href={it.href}>
+                <span class="res-type">{it.type}</span>
+                <h3>{it.title}</h3>
+                <p>{it.desc}</p>
+                <span class="res-go">{it.cta} →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section class="res-group" id="videos">
+        <div class="res-group-head">
+          <div>
+            <span class="res-group-eyebrow">视频</span>
+            <h2>视频与公开试听</h2>
+            <p>视频持续更新在 B 站；当前按公开主页与投稿页跳转，不在这里写死未核实的单个视频链接。</p>
+          </div>
+        </div>
+        <div class="res-video-grid">
+          {videos.map((v) => (
+            <a class="res-video" href={v.href} target="_blank" rel="noopener">
+              <strong>{v.label} ↗</strong>
+              <span>{v.desc}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <div class="res-cta">
+        <div>
+          <h2>想把这些资源变成团队的一天实训？</h2>
+          <p>把岗位、人数、现有许可和想解决的问题告诉我，我会帮你选课、配课纲，支持线上、线下与定制工作坊。</p>
+        </div>
+        <div class="res-cta-actions">
+          <a class="res-btn res-btn-primary" href="/?from=resources#contact">获取企业内训方案</a>
+          <a class="res-cta-link" href="/partners/">机构合作 →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .res-hero {
+    padding: clamp(110px, 14vh, 148px) 0 clamp(36px, 5vw, 54px);
+    color: #fff;
+    background:
+      radial-gradient(48% 70% at 82% 20%, rgba(76, 170, 255, 0.28) 0%, rgba(10, 37, 64, 0) 70%),
+      linear-gradient(150deg, #0a2540 0%, #103b60 62%, #0f4c81 100%);
+  }
+  .res-crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: rgba(220, 234, 247, 0.72);
+  }
+  .res-crumb a {
+    color: #dceaf7;
+    text-decoration: none;
+  }
+  .res-crumb a:hover {
+    text-decoration: underline;
+  }
+  .res-eyebrow {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #bfe0ff;
+    background: rgba(156, 201, 242, 0.14);
+    border: 1px solid rgba(156, 201, 242, 0.28);
+    border-radius: 999px;
+  }
+  .res-hero h1 {
+    margin: 16px 0 0;
+    max-width: 860px;
+    font-size: clamp(30px, 4.4vw, 48px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+  .res-grad {
+    color: #9ed2ff;
+  }
+  .res-lead {
+    max-width: 860px;
+    margin: 16px 0 0;
+    font-size: clamp(14.5px, 1.5vw, 16.5px);
+    line-height: 1.85;
+    color: #c6dcf0;
+  }
+  .res-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .res-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .res-btn-primary {
+    color: #0a4f9e;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(0, 18, 40, 0.28);
+  }
+  .res-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 18, 40, 0.34);
+  }
+  .res-btn-ghost {
+    color: #dceaf7;
+    border: 1.5px solid rgba(220, 234, 247, 0.4);
+  }
+  .res-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #dceaf7;
+  }
+
+  .res-body {
+    padding-top: clamp(28px, 4vw, 48px);
+    padding-bottom: clamp(50px, 7vw, 86px);
+  }
+  .res-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-bottom: clamp(26px, 4vw, 42px);
+  }
+  .res-quick a {
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .res-quick a:hover {
+    color: #0a4f9e;
+    background: #f0f7ff;
+    border-color: #bcd4ec;
+  }
+  .res-group {
+    padding: clamp(22px, 3vw, 34px) 0;
+    border-top: 1px solid var(--border);
+  }
+  .res-group:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .res-group-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #0a66c2;
+  }
+  .res-group-head h2 {
+    margin: 6px 0 0;
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text-1);
+  }
+  .res-group-head p {
+    max-width: 760px;
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-2);
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .res-card {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+    color: inherit;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .res-card:hover {
+    transform: translateY(-2px);
+    border-color: #bcd4ec;
+    box-shadow: 0 14px 30px rgba(10, 37, 64, 0.1);
+  }
+  .res-type {
+    align-self: flex-start;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0a4f9e;
+    background: #eaf3fd;
+    border-radius: 999px;
+  }
+  .res-card h3 {
+    margin: 10px 0 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--text-1);
+  }
+  .res-card p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-2);
+  }
+  .res-go {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0a66c2;
+  }
+  .res-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .res-video {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    color: var(--text-1);
+    text-decoration: none;
+    background: #f6f9fc;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .res-video:hover {
+    background: #eef6ff;
+    border-color: #bcd4ec;
+  }
+  .res-video strong {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0a4f9e;
+  }
+  .res-video span {
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .res-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: clamp(30px, 4vw, 46px);
+    padding: clamp(22px, 3vw, 32px);
+    color: #fff;
+    background: linear-gradient(135deg, #0a2540 0%, #0f4c81 100%);
+    border-radius: 20px;
+  }
+  .res-cta h2 {
+    margin: 0;
+    font-size: clamp(20px, 2.6vw, 26px);
+    font-weight: 800;
+  }
+  .res-cta p {
+    max-width: 620px;
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #c6dcf0;
+  }
+  .res-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .res-cta-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #dceaf7;
+    text-decoration: none;
+  }
+  .res-cta-link:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .res-grid,
+    .res-video-grid {
+      grid-template-columns: 1fr;
+    }
+    .res-cta .res-btn {
+      width: 100%;
+    }
+  }
+</style>

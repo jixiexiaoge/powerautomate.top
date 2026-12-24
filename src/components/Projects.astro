@@ -1,0 +1,166 @@
+---
+const projects = [
+  {
+    icon: 'building',
+    title: '行政 & 运营场景解决方案',
+    desc: '为企业提供完整的行政管理自动化，包括用车申请、访客管理、会议室预约等系统，大幅提升行政效率。',
+    tags: ['Power Apps', 'Power Automate', 'SharePoint', 'Teams 集成'],
+  },
+  {
+    icon: 'factory',
+    title: '生产制造场景解决方案',
+    desc: '专为制造业设计的数字化方案，涵盖安灯系统、问题反馈平台、库存盘点，实现生产流程全面自动化。',
+    tags: ['Power Platform', 'IoT 集成', '实时监控', '数据分析'],
+  },
+  {
+    icon: 'flow',
+    title: '企业流程自动化平台',
+    desc: '采购申请、供应商门户、电子签章等核心业务流程的自动化；第三方系统对接范围以接口、权限和验证结果为准。',
+    tags: ['Power Automate', '电子签章', '供应商管理', 'API 集成'],
+  },
+  {
+    icon: 'bot',
+    title: '智能知识库机器人',
+    desc: '基于 Copilot Studio 构建的企业知识问答助手，可作为课堂示例或 PoC 起点；实际可用性与回答边界以知识库质量、权限配置和测试结果为准。',
+    tags: ['Copilot Studio', 'AI 对话', '知识管理', '多渠道部署'],
+  },
+  {
+    icon: 'form',
+    title: '小鸽表单',
+    desc: '永久免费的企业级表单工具，比 Microsoft Forms 更强大、比 Google Forms 更安全，支持私有化部署。',
+    tags: ['Power Apps', '数据安全', '私有化部署', '永久免费'],
+  },
+  {
+    icon: 'edu',
+    title: '企业培训体系',
+    desc: '2027 版 9 大系列 23 门课程，从全员 AI 入门、Copilot Studio 智能体到 Power Platform 全栈，含选课指南、实战项目与后期辅导。',
+    tags: ['在线课程', '实战项目', '认证指导', '后期辅导'],
+  },
+];
+---
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">精选项目</span>
+      <h2 class="section-title">让自动化<span class="grad">真正落地</span>的案例</h2>
+      <p class="section-desc">覆盖行政、制造、流程、AI 等多个场景的企业级解决方案</p>
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((p) => (
+        <article class="project-card reveal">
+          <span class="project-icon" aria-hidden="true">
+            {p.icon === 'building' && (
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V5a1 1 0 011-1h8a1 1 0 011 1v16M9 8h3M9 12h3M9 16h3M15 9h4a1 1 0 011 1v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            )}
+            {p.icon === 'factory' && (
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 21V9l6 4V9l6 4V5h6v16H3z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 16h2M12 16h2M17 16h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            )}
+            {p.icon === 'flow' && (
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="15" y="15" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/><path d="M9 6h4a4 4 0 014 4v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            )}
+            {p.icon === 'bot' && (
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v4M8 12h.01M16 12h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            )}
+            {p.icon === 'form' && (
+              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            )}
+            {p.icon === 'edu' && (
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 4L2 9l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            )}
+          </span>
+          <h3 class="project-title">{p.title}</h3>
+          <p class="project-desc">{p.desc}</p>
+          <div class="project-tags">
+            {p.tags.map((t) => (
+              <span class="project-tag">{t}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--brand-2);
+  }
+
+  .project-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    color: var(--brand-1);
+    background: var(--brand-grad-soft);
+    margin-bottom: 20px;
+  }
+  .project-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .project-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-1);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .project-desc {
+    font-size: 14px;
+    color: var(--text-3);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .project-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  @media (max-width: 1024px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 620px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

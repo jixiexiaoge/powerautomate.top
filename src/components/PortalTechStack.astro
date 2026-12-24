@@ -1,0 +1,621 @@
+---
+// 技术能力图谱 —— 把 165 个功能点 / 15 大模块的真实交付能力可视化
+// 深色科技风区块，与前后浅色段落形成视觉节奏
+
+const stats = [
+  { value: 165, suffix: '', label: '功能点全拆解' },
+  { value: 15, suffix: '', label: '大技术模块' },
+  { value: 46, suffix: '', label: '前沿新增能力' },
+  { value: 21, suffix: '', label: '场景操练目录' },
+];
+
+const domains = [
+  {
+    key: 'm365',
+    icon: 'grid',
+    img: '/images/icons/m365-copilot.png',
+    name: 'M365 Copilot',
+    sub: 'Microsoft 365 Copilot',
+    desc: '在你每天都在用的 Office 里调用 AI，Word、Excel、PPT、Outlook、Teams 全场景落地',
+    badge: '13 大模块',
+    accent: '#9cc9f2',
+    items: [
+      'Copilot Chat 与内置智能体',
+      'Agent Builder 自建智能体',
+      'Word 智能写作与合同审查',
+      'Excel 数据洞察与建模',
+      'PowerPoint 一键成稿与美化',
+      'Outlook 邮件与日程自动化',
+      'Teams 会议纪要与行动项',
+      'SharePoint / OneDrive 知识检索',
+    ],
+  },
+  {
+    key: 'studio',
+    icon: 'agent',
+    img: '/images/icons/copilot-studio.png',
+    name: 'Copilot Studio',
+    sub: 'Custom Agents',
+    desc: '从零搭建企业级智能体 —— 引擎、知识库、工作流、工具与治理的完整闭环',
+    badge: '6 大能力域',
+    accent: '#9cc9f2',
+    items: [
+      '三种引擎 Harness 架构',
+      '指令与知识库精细配置',
+      'Workflow / Agent Flow 编排',
+      'Tools：连接器 · MCP · API · Prompt',
+      'Skills 与新版 Workflow',
+      '发布、监控与治理',
+    ],
+  },
+  {
+    key: 'power',
+    icon: 'bolt',
+    img: '/images/icons/power-platform.png',
+    name: 'Power Platform',
+    sub: 'Low-code Automation',
+    desc: '低代码自动化全栈 —— 云端流、桌面 RPA、应用、报表、门户五件套打通',
+    badge: '5 大产品线',
+    accent: '#9cc9f2',
+    items: [
+      'Power Automate 云端流 + Copilot',
+      'Power Automate Desktop RPA',
+      'Power Apps：Vibe Coding 与 Power Fx',
+      'Power BI + Copilot 数据洞察',
+      'Power Pages + Copilot 门户',
+      '500+ 连接器系统集成',
+    ],
+  },
+  {
+    key: 'dev',
+    icon: 'code',
+    name: 'GitHub Copilot & Skills',
+    sub: 'Developer & Reusable Skills',
+    desc: '开发者侧的 AI 结对编程，以及把标准流程固化成可复用技能的进阶能力',
+    badge: '4 端 + 7 场景',
+    accent: '#9cc9f2',
+    items: [
+      'GitHub Copilot CLI 命令行',
+      'GitHub Copilot 桌面端 App',
+      'VS Code 插件智能补全',
+      '云端 Agents 自主编码',
+      'Skills 技能体系（Word/Excel/PPT/SP）',
+      'Skill Builder 与 Skill Recorder',
+    ],
+  },
+];
+
+const departments = [
+  '通用办公', '管理层', '财务', '人力行政', '销售与市场',
+  '采购与供应链', '生产制造', '质量', '法务', 'IT', '客服',
+];
+
+const labKit = [
+  { icon: 'data', label: '模拟数据包', note: '真实业务口径的练习数据' },
+  { icon: 'prompt', label: '提示词卡', note: '岗位级可直接复用的模板' },
+  { icon: 'script', label: '演示脚本', note: '零素材也能现场跑通' },
+  { icon: 'review', label: '落地复盘', note: '课后带回团队的迁移清单' },
+];
+---
+
+<section class="stack" id="stack">
+  <div class="container stack-inner">
+    <div class="section-head reveal">
+      <span class="section-eyebrow light">技术能力图谱</span>
+      <h2 class="section-title light">
+        把 <span class="grad-light">165 个功能点</span> 拆成你能上手的场景
+      </h2>
+      <p class="section-desc light">
+        从 M365 Copilot 到 Copilot Studio、Power Platform、GitHub Copilot ——
+        每一个功能点都配好了演示脚本、提示词卡与操练素材，讲完就能用
+      </p>
+    </div>
+
+    <div class="stack-stats reveal d-1">
+      {stats.map((s) => (
+        <div class="stat-cell">
+          <div class="stat-num">
+            <span data-ts-count={s.value}>{s.value}</span><span class="stat-suffix">{s.suffix}</span>
+          </div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="domain-grid">
+      {domains.map((d, i) => (
+        <article class={`domain reveal d-${(i % 4) + 1}`} style={`--accent:${d.accent}`}>
+          <header class="domain-head">
+            <span class={`domain-icon${d.img ? ' has-img' : ''}`} aria-hidden="true">
+              {d.img ? (
+                <img src={d.img} alt="" width="32" height="32" loading="lazy" decoding="async" />
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508h-.016Zm.016-3.567a2.921 2.921 0 0 1-.549 1.36c.51.42 1.238.657 2.407.657 1.5 0 2.27-.42 2.646-1.047a2.921 2.921 0 0 1-.549-1.36zm-1.5-.4c0 .504-.404.912-.9.912-.497 0-.9-.408-.9-.912 0-.503.403-.911.9-.911.496 0 .9.408.9.911Zm1.874-.911c.496 0 .9.408.9.911 0 .504-.404.912-.9.912-.497 0-.9-.408-.9-.912 0-.503.403-.911.9-.911Z" fill="currentColor"/></svg>
+              )}
+            </span>
+            <div class="domain-titling">
+              <h3 class="domain-name">{d.name}</h3>
+              <span class="domain-sub">{d.sub}</span>
+            </div>
+            <span class="domain-badge">{d.badge}</span>
+          </header>
+
+          <p class="domain-desc">{d.desc}</p>
+
+          <ul class="domain-list">
+            {d.items.map((it) => (
+              <li><span class="dot" aria-hidden="true"></span>{it}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="dept-band reveal">
+      <div class="dept-label">
+        <span class="dept-label-main">11 类部门岗位场景库</span>
+        <span class="dept-label-sub">同一套功能，按部门换成他们自己的业务语言讲</span>
+      </div>
+      <div class="dept-pills">
+        {departments.map((d) => (
+          <span class="dept-pill">{d}</span>
+        ))}
+      </div>
+    </div>
+
+    <div class="lab reveal">
+      <div class="lab-head">
+        <h3 class="lab-title">不是讲 PPT —— 每个模块都带你自己动手</h3>
+        <p class="lab-sub">配套操练素材随课程交付，学员回到岗位就能照着跑</p>
+      </div>
+      <div class="lab-grid">
+        {labKit.map((k) => (
+          <div class="lab-item">
+            <span class="lab-icon" aria-hidden="true">
+              {k.icon === 'data' && (
+                <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" stroke="currentColor" stroke-width="1.7"/></svg>
+              )}
+              {k.icon === 'prompt' && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 11h10M4 16h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="19" cy="11" r="1.6" fill="currentColor"/></svg>
+              )}
+              {k.icon === 'script' && (
+                <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              )}
+              {k.icon === 'review' && (
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.2l2.8 2.8L16.4 9.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              )}
+            </span>
+            <div class="lab-body">
+              <span class="lab-name">{k.label}</span>
+              <span class="lab-note">{k.note}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="stack-cta reveal">
+      <a href="#contact" class="btn btn-light">
+        提交企业内训需求
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <span class="stack-cta-note">9 大系列 23 门课程 · 按岗位与业务场景组合 · 可索取课程大纲</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack {
+    position: relative;
+    padding: clamp(64px, 10vw, 116px) 0;
+    background: #0a2540;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .stack-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 深色区块内的标题体系 */
+  .section-eyebrow.light {
+    color: #dceaf7;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .section-title.light {
+    color: #ffffff;
+  }
+  .section-desc.light {
+    color: #c6dcef;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  .grad-light {
+    color: #9cc9f2;
+  }
+
+  /* ---------- 数据总览 ---------- */
+  .stack-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(10px, 1.6vw, 18px);
+    max-width: 900px;
+    margin: clamp(34px, 5vw, 52px) auto 0;
+  }
+  .stat-cell {
+    position: relative;
+    padding: 22px 12px;
+    text-align: center;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+  }
+  .stat-cell:hover {
+    border-color: rgba(156, 201, 242, 0.45);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .stat-num {
+    font-size: clamp(28px, 4.2vw, 40px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+  .stat-suffix {
+    font-size: 0.62em;
+    font-weight: 700;
+  }
+  .stat-label {
+    margin-top: 5px;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    color: #c6dcef;
+  }
+
+  /* ---------- 四大技术域 ---------- */
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(16px, 2.2vw, 24px);
+    margin-top: clamp(38px, 5.5vw, 60px);
+  }
+
+  .domain {
+    position: relative;
+    padding: 26px 24px 24px;
+    border-radius: var(--r-lg);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
+  }
+  .domain:hover {
+    transform: translateY(-3px);
+    border-color: rgba(156, 201, 242, 0.45);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .domain-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 14px;
+  }
+  .domain-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    color: #111827;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    transition: transform 0.28s var(--ease);
+  }
+  .domain:hover .domain-icon {
+    transform: translateY(-1px);
+  }
+  .domain-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+  }
+  .domain-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .domain-titling {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .domain-name {
+    font-size: 18.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f0f9ff;
+    line-height: 1.3;
+  }
+  .domain-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a9cbe8;
+  }
+  .domain-badge {
+    margin-left: auto;
+    flex: none;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: #d6e9fb;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .domain-desc {
+    position: relative;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #c6dcef;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .domain-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    list-style: none;
+  }
+  .domain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #dce9f5;
+    transition: color 0.2s var(--ease);
+  }
+  .domain-list li:hover {
+    color: #ffffff;
+  }
+  .dot {
+    flex: none;
+    width: 5px;
+    height: 5px;
+    margin-top: 9px;
+    border-radius: 50%;
+    background: #9cc9f2;
+  }
+
+  /* ---------- 部门覆盖带 ---------- */
+  .dept-band {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3vw, 34px);
+    margin-top: clamp(34px, 5vw, 52px);
+    padding: 22px clamp(20px, 3vw, 30px);
+    border-radius: var(--r-lg);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    flex-wrap: wrap;
+  }
+  .dept-label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: none;
+  }
+  .dept-label-main {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.005em;
+  }
+  .dept-label-sub {
+    font-size: 14px;
+    color: #a9c4dd;
+  }
+  .dept-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dept-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #dce9f5;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    cursor: default;
+  }
+  .dept-pill:hover {
+    color: #0a2540;
+    background: #9cc9f2;
+    border-color: #9cc9f2;
+  }
+
+  /* ---------- 操练配套 ---------- */
+  .lab {
+    margin-top: clamp(34px, 5vw, 52px);
+    padding: clamp(26px, 3.6vw, 36px) clamp(22px, 3vw, 32px);
+    border-radius: var(--r-lg);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .lab-head {
+    text-align: center;
+    margin-bottom: clamp(20px, 3vw, 30px);
+  }
+  .lab-title {
+    font-size: clamp(18px, 2.3vw, 22px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+  }
+  .lab-sub {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #c6dcef;
+  }
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .lab-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--r-sm);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+  }
+  .lab-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(156, 201, 242, 0.4);
+  }
+  .lab-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: #9cc9f2;
+    background: rgba(156, 201, 242, 0.12);
+    border: 1px solid rgba(156, 201, 242, 0.24);
+  }
+  .lab-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+  .lab-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .lab-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .lab-note {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #a9c4dd;
+  }
+
+  /* ---------- CTA ---------- */
+  .stack-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(34px, 5vw, 50px);
+    text-align: center;
+  }
+  .btn-light {
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0a66c2;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 20, 45, 0.3);
+    gap: 8px;
+  }
+  .btn-light:hover {
+    transform: translateY(-2px);
+    background: #f2f8fd;
+    box-shadow: 0 10px 28px rgba(0, 20, 45, 0.36);
+  }
+  .stack-cta-note {
+    font-size: 14.5px;
+    letter-spacing: 0.01em;
+    color: #a9c4dd;
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 900px) {
+    .domain-grid {
+      grid-template-columns: 1fr;
+    }
+    .lab-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .stack-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .dept-band {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .lab-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+</style>
+
+<script>
+  // 数字滚动（深色区块独立实现，避免与 Hero 计数器选择器冲突）
+  const nums = document.querySelectorAll<HTMLElement>('[data-ts-count]');
+  if (nums.length) {
+    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.tsCount || 0);
+      const dur = 1400;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = String(Math.round(target * easeOutCubic(p)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nums.forEach((el) => (el.textContent = String(el.dataset.tsCount)));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              run(e.target as HTMLElement);
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      nums.forEach((el) => io.observe(el));
+    }
+  }
+</script>

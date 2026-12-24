@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PortalNavbar from '../components/PortalNavbar.astro';
+import PortalHero from '../components/PortalHero.astro';
+import PortalLinks from '../components/PortalLinks.astro';
+import PortalServices from '../components/PortalServices.astro';
+import PortalTechStack from '../components/PortalTechStack.astro';
+import PortalTrust from '../components/PortalTrust.astro';
+import PortalGallery from '../components/PortalGallery.astro';
+import PortalFaq from '../components/PortalFaq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="企业 AI 培训讲师｜朱栋（Jeff）机械小鸽 · 微软 MVP"
+  description="朱栋（Jeff，机械小鸽），企业 AI 培训与实施顾问、连续五年 Microsoft MVP。主讲 Microsoft 365 Copilot、Copilot Studio、Power Automate、Power BI、Power Apps 与 GitHub Copilot；已服务 150+ 家企业及组织、累计培训 10,000+ 人次、课程视频累计播放 200 万+、全网粉丝 2.5 万+。"
+  keywords="企业AI培训,AI培训讲师,Microsoft 365 Copilot,Copilot Studio,Power Automate,Power Platform,Power BI,Power Apps,GitHub Copilot,微软MVP,朱栋,机械小鸽,企业内训,定制培训,高管专题,实战工作坊"
+>
+  <PortalNavbar />
+  <main id="main">
+    <PortalHero />
+    <PortalLinks />
+    <PortalServices />
+    <PortalTechStack />
+    <PortalTrust />
+    <PortalGallery />
+    <PortalFaq />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

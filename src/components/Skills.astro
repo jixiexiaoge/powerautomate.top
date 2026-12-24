@@ -1,0 +1,177 @@
+---
+const skills = [
+  {
+    img: '/images/icons/power-automate.png',
+    name: 'Power Automate',
+    desc: '云端流与桌面流（RPA）的流程设计、审批协作与规模化落地',
+  },
+  {
+    img: '/images/icons/power-apps.png',
+    name: 'Power Apps',
+    desc: '画布应用、Dataverse 与 Power Fx 的低代码业务系统搭建',
+  },
+  {
+    img: '/images/icons/power-bi.png',
+    name: 'Power BI',
+    desc: '数据清洗、建模、DAX 指标与交互式经营看板',
+  },
+  {
+    img: '/images/icons/copilot-studio.png',
+    name: 'Copilot Studio',
+    desc: '企业智能体的指令、知识库、主题、工具调用与发布治理',
+  },
+  {
+    img: '/images/icons/m365-copilot.png',
+    name: 'Microsoft 365 Copilot',
+    desc: 'Word、Excel、PowerPoint、Outlook、Teams 的岗位场景提效',
+  },
+  {
+    icon: 'code',
+    name: 'GitHub Copilot',
+    desc: 'CLI、IDE、桌面端与云端 Agents 的研发全流程提效',
+  },
+  {
+    img: '/images/icons/power-platform.png',
+    name: 'Power Platform 集成',
+    desc: 'Dataverse、连接器、DLP 与 ALM 的端到端集成治理',
+  },
+  {
+    icon: 'cloud',
+    name: '协作与云',
+    desc: 'Microsoft 365、SharePoint、Teams 协作与 Azure AI 应用集成',
+  },
+  {
+    icon: 'spark',
+    name: 'AI 通识与提示词',
+    desc: 'Copilot Chat 与通用 AI 工具的全员入门、结果核验与合规使用',
+  },
+];
+---
+
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">技术专长</span>
+      <h2 class="section-title">Power Platform 与 Copilot <span class="grad">全栈能力</span></h2>
+      <p class="section-desc">覆盖 Microsoft 365 Copilot、Copilot Studio、Power Automate、Power Apps、Power BI、GitHub Copilot 与企业级 AI 工作流</p>
+    </div>
+
+    <div class="skills-grid">
+      {skills.map((s, i) => (
+        <article class="skill-card reveal" style={`--delay:${i * 0.06}s`}>
+          <span class="skill-icon">
+            {s.img ? (
+              <img src={s.img} alt={`${s.name} 图标`} width="54" height="54" loading="lazy" decoding="async" />
+            ) : s.icon === 'code' ? (
+              <svg class="skill-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 6.5L3 12l5.5 5.5M15.5 6.5L21 12l-5.5 5.5M13.5 4l-3 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ) : s.icon === 'cloud' ? (
+              <svg class="skill-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18.5h10a4 4 0 00.6-7.95A6 6 0 006.1 9.6 4.5 4.5 0 007 18.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 14.5h5M12 12v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            ) : (
+              <svg class="skill-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.2 5.1L19.5 10l-5.3 1.9L12 17l-2.2-5.1L4.5 10l5.3-1.9L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9z" fill="currentColor" opacity=".55"/></svg>
+            )}
+          </span>
+          <h3 class="skill-name">{s.name}</h3>
+          <p class="skill-desc">{s.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .skill-card {
+    position: relative;
+    padding: 30px 28px 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+    transition-delay: var(--delay, 0s);
+  }
+  /* hover 时从右上角透出的品牌色光晕 */
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(43, 140, 224, 0.16), transparent 68%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+    pointer-events: none;
+  }
+  .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in srgb, var(--brand-2) 45%, #fff);
+  }
+  .skill-card:hover::after {
+    opacity: 1;
+  }
+
+  .skill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 74px;
+    height: 74px;
+    margin-bottom: 22px;
+    border-radius: 21px;
+    background: linear-gradient(150deg, #f5f9fd 0%, #e8f1fa 100%);
+    border: 1px solid rgba(10, 102, 194, 0.1);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .skill-icon img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    display: block;
+  }
+  .skill-svg {
+    width: 46px;
+    height: 46px;
+    color: var(--brand-1);
+  }
+  .skill-card:hover .skill-icon {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 10px 22px rgba(10, 102, 194, 0.14);
+  }
+
+  .skill-name {
+    font-size: 17.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+    margin-bottom: 8px;
+  }
+  .skill-desc {
+    font-size: 13.5px;
+    color: var(--text-3);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 1024px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 620px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+    .skill-card {
+      padding: 24px 22px 26px;
+    }
+  }
+</style>

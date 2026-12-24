@@ -1,0 +1,336 @@
+/* ============================================================
+   机械小鸽 · 讲师介绍页 — 设计系统
+   风格：领英商务蓝（深蓝渐变 Hero / 浅蓝灰底 / 大留白 / 微动效）
+   ============================================================ */
+
+:root {
+  /* 品牌色 — 深海军蓝 + 品牌蓝 */
+  --navy-1: #0a2540;
+  --navy-2: #103b60;
+  --sub-blue: #dceaf7;
+  --brand-1: #0a66c2;
+  --brand-2: #0a66c2;
+  --brand-3: #2b8ce0;
+  --brand-4: #0a2540;
+  --brand-grad: linear-gradient(135deg, #0a66c2 0%, #0a4b93 100%);
+  --brand-grad-soft: linear-gradient(135deg, rgba(10, 102, 194, 0.08) 0%, rgba(43, 140, 224, 0.08) 100%);
+
+  /* 中性色 */
+  --bg: #f7fafc;
+  --surface: #ffffff;
+  --surface-2: #eef4fa;
+  --text-1: #1a202c;
+  --text-2: #475569;
+  --text-3: #52647a;
+  --text-4: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* 半径与阴影 */
+  --r-lg: 16px;
+  --r-md: 12px;
+  --r-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(10, 37, 64, 0.05);
+  --shadow-md: 0 8px 24px rgba(10, 37, 64, 0.07);
+  --shadow-lg: 0 16px 40px rgba(10, 37, 64, 0.10);
+  --shadow-brand: 0 8px 22px rgba(10, 102, 194, 0.22);
+
+  /* 字体 */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", "Consolas", monospace;
+
+  /* 布局 */
+  --container: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 重置 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-1);
+  background: var(--bg);
+  line-height: 1.7;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ---------- 键盘可达性 ---------- */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid rgba(43, 140, 224, 0.95);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -120%);
+  z-index: 999;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-2);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 20px rgba(10, 102, 194, 0.28);
+  transition: transform 0.22s var(--ease);
+}
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+  outline-offset: -4px;
+}
+
+/* ---------- 布局容器 ---------- */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding: clamp(56px, 9vw, 110px) 0;
+}
+
+.section-tight {
+  padding: clamp(36px, 6vw, 64px) 0;
+}
+
+/* ---------- 章节标题 ---------- */
+.section-head {
+  text-align: center;
+  margin-bottom: clamp(36px, 6vw, 56px);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-1);
+  background: var(--brand-grad-soft);
+  padding: 7px 16px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: clamp(28px, 4.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: var(--text-1);
+}
+
+.section-title .grad {
+  color: var(--brand-1);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+
+.section-desc {
+  max-width: 680px;
+  margin: 16px auto 0;
+  color: var(--text-2);
+  font-size: 17px;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 胶囊标签 ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: all 0.25s var(--ease);
+}
+
+.pill:hover {
+  border-color: var(--brand-2);
+  color: var(--brand-1);
+  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.10);
+  transform: translateY(-1px);
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 26px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.28s var(--ease);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--brand-2);
+  box-shadow: var(--shadow-brand);
+}
+
+.btn-primary:hover {
+  background: #0958a8;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(10, 102, 194, 0.28);
+}
+
+.btn-ghost {
+  color: var(--text-1);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--brand-2);
+  color: var(--brand-1);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 入场动画 ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 延迟序列 */
+.d-1 { transition-delay: 0.06s; }
+.d-2 { transition-delay: 0.12s; }
+.d-3 { transition-delay: 0.18s; }
+.d-4 { transition-delay: 0.24s; }
+.d-5 { transition-delay: 0.30s; }
+.d-6 { transition-delay: 0.36s; }
+
+/* ---------- 尊重用户减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 英文模式：导航与按钮防溢出 ---------- */
+html.lang-en {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+html.lang-en .nav-inner {
+  gap: 12px;
+}
+html.lang-en .nav-links {
+  gap: 0;
+}
+html.lang-en .nav-link {
+  padding-left: 9px;
+  padding-right: 9px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+html.lang-en .nav-link::after {
+  left: 9px;
+  right: 9px;
+}
+html.lang-en .brand-name {
+  white-space: nowrap;
+}
+html.lang-en .nav-cta {
+  padding-left: 15px;
+  padding-right: 15px;
+  white-space: nowrap;
+}
+html.lang-en .btn {
+  white-space: normal;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.35;
+}
+html.lang-en .btn svg {
+  flex: none;
+}
+html.lang-en .hero-stats-note,
+html.lang-en .trust-def {
+  text-align: left;
+}
+
+/* 导航精简为 5 项后，中英文在 920px 以上都能单行显示；折叠断点统一在导航组件内 */
+.nav-link,
+.nav-parent,
+.brand-name {
+  white-space: nowrap;
+}

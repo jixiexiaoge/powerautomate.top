@@ -1,0 +1,145 @@
+---
+import ArticlePage from '../../components/ArticlePage.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '文章', item: 'https://powerautomate.top/insights/' },
+      { '@type': 'ListItem', position: 3, name: '只有 Copilot Chat，企业培训怎么安排？', item: 'https://powerautomate.top/insights/copilot-chat-training/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: '只有 Copilot Chat，企业培训怎么安排？',
+    description: '企业只有 Copilot Chat、没有 Microsoft 365 Copilot 许可时，培训目标、半天课程安排、课堂任务、成果边界与后续升级路径。',
+    author: { '@type': 'Person', name: '朱栋（Jeff Zhu）', jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP' },
+    publisher: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    inLanguage: 'zh-CN',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    mainEntityOfPage: 'https://powerautomate.top/insights/copilot-chat-training/',
+  },
+];
+---
+
+<ArticlePage
+  title="只有 Copilot Chat，企业培训怎么安排？｜课程设计、课时与边界 — 机械小鸽"
+  description="企业只有 Copilot Chat、没有 Microsoft 365 Copilot 许可，培训怎么安排？从培训目标、半天课程时间表、四个高频任务、成果边界到后续升级路径，给培训负责人一个可执行的方案。"
+  keywords="Copilot Chat 企业培训,只有 Copilot Chat,Copilot Chat 课程安排,Microsoft 365 Copilot 许可,企业 AI 入门培训,朱栋,机械小鸽"
+  category="Copilot Chat"
+  h1="只有 Copilot Chat，企业培训怎么安排？"
+  lead="很多企业还没采购 Microsoft 365 Copilot 许可，或只有部分账号有。这并不意味着培训要等 —— 但培训目标、课堂任务和成果边界都要跟着调整。"
+  date="2026-12-15"
+  readMins={6}
+  jsonLd={jsonLd}
+>
+  <p>
+    在和企业培训负责人沟通时，最常听到的一个问题是：「我们目前只有 Copilot Chat，还没有买 Microsoft 365 Copilot，现在做培训会不会太早？」答案通常是不早，但要先把「能做什么、不能承诺什么」区分清楚。否则课上得很好，回到岗位却发现用不上，或者管理层期待的是另一种结果。
+  </p>
+  <p>
+    Copilot Chat 适合解决的是个人与岗位层面的任务：把需求说清楚、把资料整理成初稿、把会议变成纪要、把表格问题问明白、把结果核对一遍。它不负责替你操作业务系统，也不是流程自动化工具。把培训目标定在这条线上，半天就能让员工建立可复用的使用习惯。
+  </p>
+
+  <h2>先确认三件事，再决定怎么排课</h2>
+  <ol>
+    <li><strong>账号与许可：</strong>哪些员工可以使用 Copilot Chat，组织租户是否已开启相关功能与数据保护设置。不同许可下可用范围与数据保护能力可能不同，以企业实际租户为准。</li>
+    <li><strong>能用到的数据与资料：</strong>Copilot Chat 能否访问企业文件、能访问哪些位置，取决于许可与权限配置；课堂上应使用脱敏材料或公开资料练习。</li>
+    <li><strong>培训目标：</strong>是全员通识（知道怎么问、怎么核对、哪些不能输入），还是某个岗位的提效（财务、采购、HR、法务等）。目标不同，课时和练习差别很大。</li>
+  </ol>
+
+  <h2>推荐安排：半天全员打底，再按岗位加餐</h2>
+  <p>
+    如果预算和时间只够一次培训，建议先做<strong>半天（3 小时）全员入门</strong>，对应课程体系里的
+    <a href="/courses/#copilot-chat">Copilot Chat 企业全员入门</a>。它解决三件事：建立提示词习惯、练熟四个高频任务、知道结果怎么核对与数据边界在哪里。
+  </p>
+  <p>
+    如果某个部门（例如采购或财务）问题特别集中，可以在全员课后追加半天岗位工作坊，用脱敏业务材料做 2–3 个岗位任务。课程选择可参考
+    <a href="/courses/microsoft-365-copilot/">Microsoft 365 Copilot 企业内训页</a>里的「只有 Copilot Chat」起点说明，或
+    <a href="/courses/procurement-ai/">制造业采购 AI 培训</a>。
+  </p>
+
+  <h2>半天课怎么分时间？</h2>
+  <div class="art-table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>时长</th>
+          <th>内容</th>
+          <th>课堂做法</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>30 分钟</td>
+          <td>生成式 AI 能做什么、边界在哪里</td>
+          <td>用企业常见任务举例，明确哪些场景适合用 AI、哪些必须人工判断；讲清数据合规红线</td>
+        </tr>
+        <tr>
+          <td>45 分钟</td>
+          <td>提示词四要素：角色、任务、背景、格式</td>
+          <td>同一任务用「一句话提问」和「结构化提问」对比结果，现场改写 2 次</td>
+        </tr>
+        <tr>
+          <td>60 分钟</td>
+          <td>四个高频任务演练</td>
+          <td>邮件撰写、文档摘要、会议纪要、表格分析；每人选一个自己岗位的脱敏材料完成练习</td>
+        </tr>
+        <tr>
+          <td>30 分钟</td>
+          <td>结果核对与引用检查</td>
+          <td>找出一段看似合理但有问题的输出，练习核对来源、补充约束、要求列出不确定项</td>
+        </tr>
+        <tr>
+          <td>15 分钟</td>
+          <td>复盘与岗位提示词清单</td>
+          <td>整理个人最常用的 3–5 条提示词，约定课后一周内的使用任务</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>哪些内容不要承诺</h2>
+  <ul>
+    <li><strong>应用内自动改写：</strong>如果企业没有对应的 Microsoft 365 Copilot 许可，就不承诺在 Word、Excel、PowerPoint、Outlook 里直接调用 Copilot 的完整体验。</li>
+    <li><strong>业务系统操作：</strong>Copilot Chat 不是 RPA 或流程引擎，不承诺替学员操作 ERP、SAP 或审批系统；这类需求通常要看 <a href="/courses/#power-automate-cloud">Power Automate</a> 或 <a href="/courses/copilot-studio/">Copilot Studio</a>。</li>
+    <li><strong>每人带走「可运行系统」：</strong>半天入门课的成果是提示词清单、练习产出与核对清单；课堂成果按账号权限、许可条件与班型约定。</li>
+    <li><strong>培训后的经营指标：</strong>不承诺具体降本比例或效率数字；效果取决于数据质量、岗位使用频率与管理跟进。</li>
+  </ul>
+
+  <h2>如果之后采购了 Microsoft 365 Copilot 许可</h2>
+  <p>
+    之前全员课沉淀的提示词模板和核对习惯可以直接复用，再补一天岗位实战：在 Word、Excel、PowerPoint、Outlook、Teams、SharePoint 里练跨文件分析、合同审阅、报价对比、项目复盘等场景。具体安排见
+    <a href="/courses/microsoft-365-copilot/">Microsoft 365 Copilot 企业内训</a>。
+  </p>
+  <p>
+    有一类团队也适合先做 Copilot Chat 培训：已经把 AI 工具用得很散，但没有统一的数据合规和核对习惯。先用半天把底线和基本方法对齐，比直接上高级工具更能减少返工。
+  </p>
+
+  <div class="art-note">
+    提示：以上为常见培训路径建议，具体课程内容、课时与成果以企业租户许可、学员基础和双方约定为准。文中提到的 Copilot Chat 与 Microsoft 365 Copilot 功能按微软当前方案描述，可能随产品更新变化。
+  </div>
+
+  <h2>相关课程与下一步</h2>
+  <div class="art-link-grid">
+    <a href="/courses/#copilot-chat">
+      <strong>Copilot Chat 企业全员入门</strong>
+      <span>半天课程：提示词、四个高频任务、合规与结果核对</span>
+    </a>
+    <a href="/courses/microsoft-365-copilot/">
+      <strong>Microsoft 365 Copilot 企业内训</strong>
+      <span>有许可后怎么选课、课时、成果与账号权限要求</span>
+    </a>
+    <a href="/courses/procurement-ai/">
+      <strong>制造业采购 AI 培训</strong>
+      <span>报价对比、核价与定点前询价的岗位工作坊</span>
+    </a>
+    <a href="/courses/">
+      <strong>2027 课程体系与选课指南</strong>
+      <span>9 大系列 23 门课程、6 条选课路径</span>
+    </a>
+  </div>
+</ArticlePage>

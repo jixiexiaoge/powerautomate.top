@@ -1,0 +1,26 @@
+name: Build website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: test -s dist/index.html && test -s dist/aboutjeff/index.html && test ! -e dist/class
+      - uses: actions/upload-artifact@v4
+        with:
+          name: powerautomate-site
+          path: dist/
+          retention-days: 30

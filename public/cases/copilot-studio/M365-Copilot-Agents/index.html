@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M365 Copilot Agents｜内置智能体矩阵</title>
+  <meta name="description" content="Microsoft 365 Copilot 内置 Agents 全景：Researcher、Analyst、写作与提示词教练、会议助手、项目管理、视觉创作、实时翻译与学习助手共 10 个。" />
+  <link rel="canonical" href="https://powerautomate.top/cases/copilot-studio/M365-Copilot-Agents/" />
+  <meta name="theme-color" content="#0077b5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="机械小鸽 · 朱栋" />
+  <meta property="og:title" content="M365 Copilot Agents｜内置智能体矩阵" />
+  <meta property="og:description" content="Microsoft 365 Copilot 内置 Agents 全景：Researcher、Analyst、写作与提示词教练、会议助手、项目管理、视觉创作、实时翻译与学习助手共 10 个。" />
+  <meta property="og:url" content="https://powerautomate.top/cases/copilot-studio/M365-Copilot-Agents/" />
+  <meta property="og:image" content="https://powerautomate.top/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../shared/showcase.css" />
+  <script>try{if(localStorage.getItem('jeffSiteLang')==='en'||/[?&]lang=en(?:&|$)/.test(location.search))document.documentElement.classList.add('i18n-pending')}catch(e){}</script>
+  <style>html.i18n-pending body{visibility:hidden}</style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="grid-overlay"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="back-home" href="/aboutjeff/" title="返回机械小鸽 · 讲师主页">
+        <span class="back-arrow" aria-hidden="true">←</span><span class="back-text">机械小鸽</span>
+      </a>
+      <a class="brand" href="../index.html">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+          </svg>
+        </div>
+        <span>Copilot Studio</span>
+      </a>
+
+      <nav class="subpage-nav" aria-label="专题子页面导航">
+        <a class="subpage-link" href="../index.html">🏢 外企落地案例 (10)</a>
+        <a class="subpage-link active" href="./index.html">🤖 M365 内置 Agents (10)</a>
+        <a class="subpage-link" href="../Power-Platform-Cards/index.html">⚡ Power Platform 知识卡 (10)</a>
+        <a class="subpage-link" href="../M365-Copilot-Cards/index.html">💼 M365 Copilot 办公卡 (9)</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-pill lang-pill" type="button" data-lang-switch translate="no" data-no-i18n aria-label="Switch to English" title="Switch to English">EN</button>
+        <a class="btn-pill" href="/courses/copilot-studio/" title="查看 Copilot Studio 企业智能体培训课程">🎓 对应课程</a>
+        <button class="btn-pill" id="btnThemeToggle" title="切换课堂亮色 / 深色影院背景">🌙 深色模式</button>
+        <button class="btn-pill" id="btnRandomCase" title="课堂随机抽取一个 Agent 进行全屏讲解">🎲 随机抽签</button>
+        <button class="btn-pill primary" id="btnFullscreenPage">⛶ 全屏演示</button>
+      </div>
+    </header>
+
+    <div class="demo-classify-note" role="note">
+      <strong>内容分类：公开演示 · 课堂练习场景</strong>
+      <span>本页为脱敏改编的公开演示与课堂讨论材料，用于说明方法与课堂讲解，不代表任何具体客户的真实部署结果或成效承诺。</span>
+      <span>相关课程：<a href="/courses/microsoft-365-copilot/">Microsoft 365 Copilot 企业内训</a> · <a href="/?course=microsoft-365-copilot&from=cases#contact">获取同类内训方案</a></span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        MICROSOFT 365 COPILOT AGENTS · ENTERPRISE TRAINING
+      </div>
+      <h1>
+        开箱即用的<br />
+        <span class="gradient-text">M365 Copilot 内置智能体矩阵</span>
+      </h1>
+      <p class="hero-desc">
+        除通过 Copilot Studio 自主搭建企业专属智能体外，Microsoft 365 Copilot 还内置了 10 大高频专业 Agent——覆盖深度研究、数据分析、写作与提示词教练、会议与项目管理、多语言实时翻译等核心办公场景。点击任意卡片进入全屏讲解。
+      </p>
+
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <div class="metric-val">10 大</div>
+          <div class="metric-label">M365 原生专业智能体</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">4 类场景</div>
+          <div class="metric-label">研究分析 · 内容创作 · 协同管理 · 跨语学习</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">零代码</div>
+          <div class="metric-label">在 Teams / Office 中直接唤醒使用</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">企业级安全</div>
+          <div class="metric-label">继承 M365 组织数据权限与合规边界</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">全部 Agents (10)</button>
+        <button class="filter-tab" data-filter="research">研究与数据分析 (2)</button>
+        <button class="filter-tab" data-filter="coach">写作与创意教练 (4)</button>
+        <button class="filter-tab" data-filter="collab">会议与项目管理 (2)</button>
+        <button class="filter-tab" data-filter="global">跨语言与学习 (2)</button>
+      </div>
+      <div class="hint-text">
+        <span>点击卡片全屏预览</span>
+        <span>·</span>
+        <span><span class="kbd">ESC</span> 返回列表</span>
+        <span>·</span>
+        <span><span class="kbd">←</span> <span class="kbd">→</span> 切换</span>
+      </div>
+    </div>
+
+    <main class="cases-grid" id="casesGrid"></main>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="hudCaseTitle">
+    <div class="lightbox-hud">
+      <div class="hud-left">
+        <button class="btn-back" id="btnBackHome" title="返回列表 (ESC)">← 返回列表</button>
+        <div class="hud-title-wrap">
+          <div class="hud-case-meta" id="hudCaseMeta"></div>
+          <div class="hud-case-title" id="hudCaseTitle"></div>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button class="hud-btn active" id="btnInfoToggle">💡 讲解要点</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <button class="nav-arrow prev" id="btnPrevCase">‹</button>
+      <div class="lightbox-img-container" id="imgContainer">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      </div>
+      <button class="nav-arrow next" id="btnNextCase">›</button>
+
+      <aside class="info-drawer visible" id="infoDrawer">
+        <div class="drawer-block highlight-scene">
+          <div class="drawer-label" id="drawerSceneLabel">🎯 典型适用场景</div>
+          <div class="drawer-text" id="drawerNeed"></div>
+        </div>
+        <div class="drawer-block">
+          <div class="drawer-label" id="drawerImplLabel">⚙️ 工作方式</div>
+          <div class="drawer-text" id="drawerImpl"></div>
+        </div>
+        <div class="drawer-block">
+          <div class="drawer-label" id="drawerCapsLabel">🧩 核心能力</div>
+          <ul class="drawer-list" id="drawerCaps"></ul>
+        </div>
+        <div class="drawer-block highlight-value">
+          <div class="drawer-label" id="drawerValueLabel">✦ 课堂核心价值</div>
+          <div class="drawer-text" id="drawerValue"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../shared/showcase.js"></script>
+  <script>
+    const ITEMS = [
+      {
+        id: 1,
+        code: "AGENT 01",
+        title: "Researcher 研究助手",
+        category: "research",
+        categoryLabel: "研究与数据分析",
+        stage: "深度调研",
+        image: "./assets/Agent 01 - Researcher 研究助手.webp",
+        need: "跨国企业撰写市场进入报告、竞品分析或战略方案时，需要同时检索企业内部文档与外部公开情报。",
+        impl: "结合深度推理模型，自动拆解研究问题，跨 SharePoint、邮件及互联网权威信源完成多轮检索与综合。",
+        caps: ["多步深度推理与问题拆解", "整合企业内部资料与外部网页", "自动生成带引用来源的结构化研究报告"],
+        value: "将原本需要数天的行业与内部调研浓缩至分钟级，且结论可追溯、有依据。",
+        tags: ["深度研究", "企业信源", "引用溯源"]
+      },
+      {
+        id: 2,
+        code: "AGENT 02",
+        title: "Analyst 分析助手",
+        category: "research",
+        categoryLabel: "研究与数据分析",
+        stage: "数据洞察",
+        image: "./assets/Agent 02 - Analyst 分析助手.webp",
+        need: "业务人员面对多张分散的 Excel、CSV 报表时，难以快速进行交叉分析、趋势预测或编写复杂脚本。",
+        impl: "内置类数据科学家推理能力，支持运行 Python 进行统计建模、数据清洗与可视化图表生成。",
+        caps: ["跨多份表格自动清洗与合并数据", "自然语言驱动统计分析与趋势预测", "自动生成可直接用于汇报的可视化图表"],
+        value: "让非技术岗位的业务人员也能具备高级数据分析师的洞察力。",
+        tags: ["数据分析", "Python 推理", "可视化图表"]
+      },
+      {
+        id: 3,
+        code: "AGENT 03",
+        title: "Writing Coach 写作教练",
+        category: "coach",
+        categoryLabel: "写作与创意教练",
+        stage: "文档精修",
+        image: "./assets/Agent 03 - Writing Coach 写作教练.webp",
+        need: "外企双语邮件、管理层汇报与项目方案常面临逻辑不够清晰、语气不够地道或篇幅冗长的问题。",
+        impl: "以专业编辑视角对草稿进行结构化诊断，提供语气调整、逻辑重组与逐段润色建议。",
+        caps: ["识别逻辑断点与表达冗余", "支持商务、正式、简洁等多风格改写", "保留原意的同时提升英文与中文书面专业度"],
+        value: "帮助员工持续产出高水准商业文档，降低跨部门沟通理解成本。",
+        tags: ["商务写作", "语气润色", "结构优化"]
+      },
+      {
+        id: 4,
+        code: "AGENT 04",
+        title: "Prompt Coach 提示词教练",
+        category: "coach",
+        categoryLabel: "写作与创意教练",
+        stage: "AI 提效",
+        image: "./assets/Agent 04 - Prompt Coach 提示词教练.webp",
+        need: "很多员工知道要用 AI，但写出的提示词过于宽泛，导致生成结果泛泛而谈、反复返工。",
+        impl: "通过苏格拉底式反问引导用户补全角色、目标、上下文与输出格式，将模糊想法转化为高质量 Prompt。",
+        caps: ["诊断现有提示词缺失要素", "一步步引导补充背景与约束条件", "直接输出可复用的结构化提示词模板"],
+        value: "快速拉齐全员 AI 使用水平，让 Copilot 每次输出更精准。",
+        tags: ["Prompt 工程", "交互引导", "模板沉淀"]
+      },
+      {
+        id: 5,
+        code: "AGENT 05",
+        title: "Idea Coach 创意教练",
+        category: "coach",
+        categoryLabel: "写作与创意教练",
+        stage: "头脑风暴",
+        image: "./assets/Agent 05 - Idea Coach 创意教练.webp",
+        need: "团队策划市场活动、新产品定位或内部创新项目时，容易陷入思维定势，缺少系统化发散工具。",
+        impl: "扮演引导式创意伙伴，运用 SCAMPER、六顶思考帽等方法论激发多维点子并协助收敛评估。",
+        caps: ["多视角启发式头脑风暴", "按可行性与影响力筛选创意方案", "将灵感快速沉淀为行动提案框架"],
+        value: "打破思维边界，让个人与团队的创意孵化效率倍增。",
+        tags: ["头脑风暴", "方案共创", "创新方法论"]
+      },
+      {
+        id: 6,
+        code: "AGENT 08",
+        title: "Visual Creator 视觉创作助手",
+        category: "coach",
+        categoryLabel: "写作与创意教练",
+        stage: "视觉表达",
+        image: "./assets/Agent 08 - Visual Creator 视觉创作助手.webp",
+        need: "制作培训课件、内部海报或汇报配图时，业务人员往往缺乏设计资源且版权素材难找。",
+        impl: "通过自然语言描述场景与风格偏好，快速生成企业级视觉配图、图标灵感与品牌化插画。",
+        caps: ["文生图与风格化海报配图生成", "支持企业商务插画、扁平风、科技感等调性", "快速迭代局部细节与构图"],
+        value: "大幅缩短 PPT 与宣传物料的配图周期，提升演示视觉冲击力。",
+        tags: ["视觉生成", "课件配图", "设计赋能"]
+      },
+      {
+        id: 7,
+        code: "AGENT 06",
+        title: "Facilitator 会议助手",
+        category: "collab",
+        categoryLabel: "会议与项目管理",
+        stage: "会议协同",
+        image: "./assets/Agent 06 - Facilitator 会议助手.webp",
+        need: "跨部门会议经常超时跑题、无人记录，会后决议与待办事项难以落地追踪。",
+        impl: "深度嵌入 Teams 会议与群聊，实时整理议程进度、提炼核心共识并自动记录行动项。",
+        caps: ["会中实时追踪讨论要点与时间分配", "自动生成结构化纪要与决策清单", "明确每项行动的责任人与截止日期"],
+        value: "让每次会议都有清晰结论与可追踪的执行闭环。",
+        tags: ["Teams 会议", "实时纪要", "行动项追踪"]
+      },
+      {
+        id: 8,
+        code: "AGENT 07",
+        title: "Project Manager 项目管理助手",
+        category: "collab",
+        categoryLabel: "会议与项目管理",
+        stage: "项目推进",
+        image: "./assets/Agent 07 - Project Manager 项目管理助手.webp",
+        need: "项目经理需要耗费大量精力拆解 WBS 任务、分配成员工作并汇总项目周报。",
+        impl: "集成于 Planner 与 Teams 工作区，从目标自动生成任务看板、分配任务并自动撰写进度报告。",
+        caps: ["根据项目目标自动拆解任务列表", "协同团队成员状态更新与风险预警", "一键生成管理层项目状态报告"],
+        value: "解放项目经理的繁琐事务性工作，聚焦关键路径与风险管控。",
+        tags: ["Planner", "任务拆解", "项目周报"]
+      },
+      {
+        id: 9,
+        code: "AGENT 09",
+        title: "Interpreter 实时翻译助手",
+        category: "global",
+        categoryLabel: "跨语言与学习",
+        stage: "跨国沟通",
+        image: "./assets/Agent 09 - Interpreter 实时翻译助手.webp",
+        need: "外企跨国团队日常开会涉及多语种沟通，语言障碍容易造成信息遗漏或表达不自信。",
+        impl: "在 Teams 会议中提供低延迟实时语音同声传译，支持多国语言互译与原声色模拟体验。",
+        caps: ["Teams 多语种会议实时同传", "支持中/英/日/德/法等主流商务语言", "同步输出双语字幕与会议记录"],
+        value: "真正打破外企全球团队的语言壁垒，让沟通回归业务本身。",
+        tags: ["Teams 同传", "多语种", "全球协作"]
+      },
+      {
+        id: 10,
+        code: "AGENT 10",
+        title: "Learning Agent 学习助手",
+        category: "global",
+        categoryLabel: "跨语言与学习",
+        stage: "组织赋能",
+        image: "./assets/Agent 10 - Learning Agent 学习助手.webp",
+        need: "新员工入职或业务转型时，面对海量内部培训文档与技能要求，缺乏个性化学习路径指导。",
+        impl: "结合岗位能力模型与企业学习资源，为员工定制学习计划、推荐课程并提供互动式测验。",
+        caps: ["基于岗位差距推荐个性化学习路径", "互动式知识点问答与随堂巩固", "追踪学习进度并助力技能提升"],
+        value: "打造自适应的企业学习伙伴，加速组织 AI 化与人才成长。",
+        tags: ["企业培训", "个性学习", "人才发展"]
+      }
+    ];
+
+    window.initShowcase(ITEMS, {
+      sceneLabel: "🎯 典型适用场景",
+      implLabel: "⚙️ 工作方式",
+      capsLabel: "🧩 核心能力",
+      valueLabel: "✦ 课堂核心价值"
+    });
+  </script>
+  <script src="/i18n/i18n.js" defer></script>
+  <!-- Cloudflare Web Analytics（免费版，无 Cookie） -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"4a715ecc98d34f489d691b141aa191dc"}'></script>
+</body>
+</html>
+

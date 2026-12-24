@@ -1,0 +1,71 @@
+---
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>页面未找到 · 机械小鸽</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #0a66c2 0%, #0a66c2 50%, #0a2540 100%);
+        color: #fff;
+        text-align: center;
+        padding: 24px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .code {
+        font-size: clamp(90px, 20vw, 160px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        opacity: 0.95;
+      }
+      h1 { font-size: clamp(22px, 4vw, 30px); margin: 12px 0 8px; }
+      p { font-size: 15px; color: rgba(255, 255, 255, 0.78); }
+      .actions {
+        margin-top: 32px;
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .btn:hover { transform: translateY(-3px); }
+      .btn-primary { background: #fff; color: #0a66c2; box-shadow: 0 16px 40px rgba(0, 34, 85, 0.35); }
+      .btn-ghost { color: #fff; background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.65); }
+    </style>
+  </head>
+  <body>
+    <div>
+      <div class="code">404</div>
+      <h1>页面未找到</h1>
+      <p>你访问的页面不存在或已被移动，可以返回首页，或查看 2027 版课程体系与选课指南。</p>
+      <div class="actions">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/courses/" class="btn btn-ghost">查看课程体系</a>
+      </div>
+    </div>
+  </body>
+</html>

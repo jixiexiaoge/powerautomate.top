@@ -1,0 +1,233 @@
+---
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-main reveal">
+        <span class="section-eyebrow">关于我</span>
+        <h2 class="section-title">从机械工程师，到<br /><span class="grad">技术布道者</span></h2>
+
+        <div class="about-paras">
+          <p>
+            大家好，我是<strong>朱栋（Jeff Zhu）</strong>，网名「机械小鸽」，<strong>企业 AI 培训与实施顾问</strong>，
+            小鸽智能科技创办人，本科毕业于<strong>上海交通大学机械工程专业</strong>。从制造工程师一路走来，我先后在
+            <strong>Flowserve</strong> 担任制造工程师及企业内训讲师，在 <strong>Danfoss</strong> 担任技术工程师、
+            数字化工厂负责人及企业内训讲师，推动 Power Automate、Power Apps 在企业内部的应用，
+            最终转型为专注 Microsoft 365 Copilot、Copilot Studio 与 Power Platform 的企业 AI 培训与实施顾问。
+          </p>
+          <p>
+            <strong>连续五年获评 Microsoft MVP（微软最有价值专家）</strong>，<strong>LinkedIn Learning 课程讲师</strong>、
+            <strong>Udemy 认证讲师</strong>。代表课程包括 LinkedIn Learning《Power Automate Cloud Flows Essential Training》，
+            以及哔哩哔哩《Automate 在外企的实战演练及案例分析》《零基础无代码 Copilot 智能机器人开发教程》。
+            持续运营「机械小鸽」技术内容品牌，全网粉丝 <strong>2.5 万+</strong>，发布 350 余条技术视频，课程视频累计播放 <strong>200 万+</strong>，
+            并长期参与 Power Platform 中文技术社区与微软 Reactor、「MVP 聚技站」等技术分享。
+          </p>
+          <p>
+            通过企业直签与培训机构合作，已服务 <strong>150+ 家国内外企业及组织</strong>，累计培训 <strong>10,000+ 人次</strong>。
+            客户包括<strong>微软、惠普、IBM、索尼、西门子能源、施耐德电气、卡特彼勒、伊顿、米其林、可口可乐、宜家</strong>等，
+            覆盖智能制造、能源工程、科技、医药医疗与消费品零售等行业，课程场景覆盖 <strong>11 类部门岗位</strong>。我的使命是
+            <strong>「把复杂的技术，讲成人人能用的生产力」</strong>。
+          </p>
+        </div>
+      </div>
+
+      <aside class="about-aside reveal d-2">
+        <figure class="portrait-card">
+          <img
+            src="/images/jeff-portrait.webp"
+            alt="朱栋（机械小鸽）讲师职业形象照"
+            width="720"
+            height="1079"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="portrait-cap">
+            <span class="portrait-name">朱栋 · 机械小鸽</span>
+            <span class="portrait-role">Microsoft MVP · 企业 AI 培训与实施顾问</span>
+          </figcaption>
+        </figure>
+
+        <div class="mission-card">
+          <span class="mission-tag">使命宣言</span>
+          <p class="mission-text">把复杂技术<br />讲成<br /><strong>人人能用</strong></p>
+          <div class="mission-foot">
+            <a href="/courses/">
+              查看 2027 课程体系与选课指南
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .about-main .section-eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .about-main .section-title {
+    text-align: left;
+  }
+
+  .about-paras {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text-2);
+    font-size: 16px;
+  }
+  .about-paras strong {
+    color: var(--text-1);
+    font-weight: 600;
+  }
+
+  .about-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* 讲师形象照 */
+  .portrait-card {
+    position: relative;
+    margin: 0;
+    padding: 18px 18px 0;
+    border-radius: var(--r-lg);
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(43, 140, 224, 0.12), transparent 62%),
+      linear-gradient(170deg, #f2f8fd, #e3eef8);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .portrait-card::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 46px;
+    width: 62%;
+    height: 18px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(10, 37, 64, 0.16), transparent 72%);
+    filter: blur(6px);
+    pointer-events: none;
+  }
+  .portrait-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+  .portrait-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+  .portrait-cap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: -8px;
+    padding: 14px 6px 18px;
+    border-top: 1px solid rgba(10, 37, 64, 0.08);
+  }
+  .portrait-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+  .portrait-role {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--brand-1);
+  }
+
+  .mission-card {
+    position: relative;
+    padding: 34px 30px;
+    border-radius: var(--r-lg);
+    background: var(--brand-grad);
+    color: #fff;
+    box-shadow: var(--shadow-brand);
+    overflow: hidden;
+  }
+  .mission-card::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .mission-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    margin-bottom: 18px;
+  }
+
+  .mission-text {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+  }
+  .mission-text strong {
+    font-weight: 800;
+    font-size: 30px;
+  }
+
+  .mission-foot {
+    position: relative;
+    z-index: 1;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .mission-foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 500;
+    transition: gap 0.2s var(--ease);
+  }
+  .mission-foot a:hover {
+    gap: 10px;
+  }
+
+  @media (max-width: 880px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-aside {
+      position: static;
+    }
+  }
+</style>

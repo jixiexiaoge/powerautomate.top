@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env*
+*.pem
+*.key
+*.zip
+*.log
+.vscode/

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Platform 知识卡片｜低代码与智能体底座</title>
+  <meta name="description" content="Power Platform 技术底座知识卡：Power Apps、Power Automate、Power BI、Power Pages、Copilot Studio、AI Builder、Dataverse 与连接器一图看懂。" />
+  <link rel="canonical" href="https://powerautomate.top/cases/copilot-studio/Power-Platform-Cards/" />
+  <meta name="theme-color" content="#0077b5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="机械小鸽 · 朱栋" />
+  <meta property="og:title" content="Power Platform 知识卡片｜低代码与智能体底座" />
+  <meta property="og:description" content="Power Platform 技术底座知识卡：Power Apps、Power Automate、Power BI、Power Pages、Copilot Studio、AI Builder、Dataverse 与连接器一图看懂。" />
+  <meta property="og:url" content="https://powerautomate.top/cases/copilot-studio/Power-Platform-Cards/" />
+  <meta property="og:image" content="https://powerautomate.top/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../shared/showcase.css" />
+  <script>try{if(localStorage.getItem('jeffSiteLang')==='en'||/[?&]lang=en(?:&|$)/.test(location.search))document.documentElement.classList.add('i18n-pending')}catch(e){}</script>
+  <style>html.i18n-pending body{visibility:hidden}</style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="grid-overlay"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="back-home" href="/aboutjeff/" title="返回机械小鸽 · 讲师主页">
+        <span class="back-arrow" aria-hidden="true">←</span><span class="back-text">机械小鸽</span>
+      </a>
+      <a class="brand" href="../index.html">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+          </svg>
+        </div>
+        <span>Copilot Studio</span>
+      </a>
+
+      <nav class="subpage-nav" aria-label="专题子页面导航">
+        <a class="subpage-link" href="../index.html">🏢 外企落地案例 (10)</a>
+        <a class="subpage-link" href="../M365-Copilot-Agents/index.html">🤖 M365 内置 Agents (10)</a>
+        <a class="subpage-link active" href="./index.html">⚡ Power Platform 知识卡 (10)</a>
+        <a class="subpage-link" href="../M365-Copilot-Cards/index.html">💼 M365 Copilot 办公卡 (9)</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-pill lang-pill" type="button" data-lang-switch translate="no" data-no-i18n aria-label="Switch to English" title="Switch to English">EN</button>
+        <a class="btn-pill" href="/courses/copilot-studio/" title="查看 Copilot Studio 企业智能体培训课程">🎓 对应课程</a>
+        <button class="btn-pill" id="btnThemeToggle" title="切换课堂亮色 / 深色影院背景">🌙 深色模式</button>
+        <button class="btn-pill" id="btnRandomCase" title="课堂随机抽取一张知识卡进行全屏讲解">🎲 随机抽签</button>
+        <button class="btn-pill primary" id="btnFullscreenPage">⛶ 全屏演示</button>
+      </div>
+    </header>
+
+    <div class="demo-classify-note" role="note">
+      <strong>内容分类：公开演示 · 课堂练习场景</strong>
+      <span>本页为脱敏改编的公开演示与课堂讨论材料，用于说明方法与课堂讲解，不代表任何具体客户的真实部署结果或成效承诺。</span>
+      <span>相关课程：<a href="/courses/microsoft-365-copilot/">Microsoft 365 Copilot 企业内训</a> · <a href="/?course=microsoft-365-copilot&from=cases#contact">获取同类内训方案</a></span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        MICROSOFT POWER PLATFORM · ARCHITECTURE &amp; KNOWLEDGE CARDS
+      </div>
+      <h1>
+        一图看懂<br />
+        <span class="gradient-text">Power Platform 智能体技术底座</span>
+      </h1>
+      <p class="hero-desc">
+        企业级智能体并非孤立存在，而是运行在 Microsoft Power Platform 完整的低代码与数据生态之上。本专题汇总 10 张核心知识卡片——涵盖全球版与世纪互联版（21V）全景、五大产品组件、AI Builder、Dataverse 与连接器。
+      </p>
+
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <div class="metric-val">10 张</div>
+          <div class="metric-label">平台底座高清知识卡片</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">5 大组件</div>
+          <div class="metric-label">Apps · Automate · BI · Pages · Copilot Studio</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">1000+</div>
+          <div class="metric-label">开箱即用的企业系统连接器</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">全球 / 21V</div>
+          <div class="metric-label">完整覆盖外企与本地合规云架构</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">全部知识卡 (10)</button>
+        <button class="filter-tab" data-filter="overview">平台全景与云版图 (2)</button>
+        <button class="filter-tab" data-filter="core">五大核心组件 (5)</button>
+        <button class="filter-tab" data-filter="infra">AI 与数据连接底座 (3)</button>
+      </div>
+      <div class="hint-text">
+        <span>点击卡片全屏预览</span>
+        <span>·</span>
+        <span><span class="kbd">ESC</span> 返回列表</span>
+        <span>·</span>
+        <span><span class="kbd">←</span> <span class="kbd">→</span> 切换</span>
+      </div>
+    </div>
+
+    <main class="cases-grid" id="casesGrid"></main>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="hudCaseTitle">
+    <div class="lightbox-hud">
+      <div class="hud-left">
+        <button class="btn-back" id="btnBackHome" title="返回列表 (ESC)">← 返回列表</button>
+        <div class="hud-title-wrap">
+          <div class="hud-case-meta" id="hudCaseMeta"></div>
+          <div class="hud-case-title" id="hudCaseTitle"></div>
+        </div>
+      </div>
+      <div class="hud-controls">
+        <button class="hud-btn active" id="btnInfoToggle">💡 讲解要点</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <button class="nav-arrow prev" id="btnPrevCase">‹</button>
+      <div class="lightbox-img-container" id="imgContainer">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      </div>
+      <button class="nav-arrow next" id="btnNextCase">›</button>
+
+      <aside class="info-drawer visible" id="infoDrawer">
+        <div class="drawer-block highlight-scene">
+          <div class="drawer-label" id="drawerSceneLabel">🎯 定位与解决的问题</div>
+          <div class="drawer-text" id="drawerNeed"></div>
+        </div>
+        <div class="drawer-block">
+          <div class="drawer-label" id="drawerImplLabel">⚙️ 核心机制</div>
+          <div class="drawer-text" id="drawerImpl"></div>
+        </div>
+        <div class="drawer-block">
+          <div class="drawer-label" id="drawerCapsLabel">🧩 关键知识点</div>
+          <ul class="drawer-list" id="drawerCaps"></ul>
+        </div>
+        <div class="drawer-block highlight-value">
+          <div class="drawer-label" id="drawerValueLabel">✦ 与智能体的协同价值</div>
+          <div class="drawer-text" id="drawerValue"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../shared/showcase.js"></script>
+  <script>
+    const ITEMS = [
+      {
+        id: 1,
+        code: "CARD 01",
+        title: "一图看懂 Microsoft Power Platform",
+        category: "overview",
+        categoryLabel: "平台全景与云版图",
+        stage: "全局架构",
+        image: "./assets/一图看懂 Microsoft Power Platform.webp",
+        need: "企业数字化转型面临开发资源不足、业务系统烟囱林立与响应速度慢的痛点。",
+        impl: "以低代码为核心，串联数据洞察（BI）、应用开发（Apps）、流程自动化（Automate）、门户（Pages）与智能体（Copilot Studio）。",
+        caps: ["五大产品矩阵协同作战", "共享 Dataverse、AI Builder 与连接器底座", "打通 Microsoft 365 与 Azure 企业生态"],
+        value: "为业务与 IT 提供统一的敏捷创新平台，是外企低代码与 AI 落地的首选底座。",
+        tags: ["平台全景", "低代码", "微软生态"]
+      },
+      {
+        id: 2,
+        code: "CARD 02",
+        title: "一图看懂 世纪互联版 Power Platform（21V）",
+        category: "overview",
+        categoryLabel: "平台全景与云版图",
+        stage: "国内合规",
+        image: "./assets/一图看懂 世纪互联版 Power Platform（21V）.webp",
+        need: "在华外企与本土企业常需关注数据出境合规、网络延迟与国内账号体系对接问题。",
+        impl: "由世纪互联运营的中国区独立云实例，提供符合国内数据合规要求的 Power Platform 核心服务。",
+        caps: ["数据留存中国大陆本地数据中心", "对比全球版与 21V 版功能差异与边界", "支持本地化企业架构规划与选型"],
+        value: "帮助外企在华分支机构科学评估全球租户与 21V 租户的部署策略。",
+        tags: ["21V 世纪互联", "数据合规", "架构选型"]
+      },
+      {
+        id: 3,
+        code: "CARD 03",
+        title: "Copilot Studio 智能体与对话式 AI",
+        category: "core",
+        categoryLabel: "五大核心组件",
+        stage: "智能体中枢",
+        image: "./assets/Copilot Studio 智能体与对话式 AI.webp",
+        need: "企业需要一个低代码、可编排、能安全连接内外部系统的企业级智能体构建平台。",
+        impl: "可视化编排话题、接入企业知识库、配置生成式编排与工具调用，并一键发布至 Teams 或网页。",
+        caps: ["低代码可视化 Agent 编排", "支持 RAG 知识问答与多轮对话表单", "原生调用 Power Automate、API 与 MCP"],
+        value: "本次课程核心主角：让企业从“写代码做机器人”升级为“编排业务智能体”。",
+        tags: ["Copilot Studio", "Agent 编排", "多渠道发布"]
+      },
+      {
+        id: 4,
+        code: "CARD 04",
+        title: "Power Apps 低代码业务应用开发",
+        category: "core",
+        categoryLabel: "五大核心组件",
+        stage: "前端交互",
+        image: "./assets/Power Apps 低代码业务应用开发.webp",
+        need: "传统表单、巡检、审批与台账系统开发周期长，难以快速响应一线业务变化。",
+        impl: "通过画布应用与模型驱动应用，拖拽式构建跨 Web 与移动端的企业级业务应用。",
+        caps: ["画布应用（自由 UI）与模型驱动应用", "无缝连接 SharePoint、Dataverse 与 SQL", "可与 Copilot Studio 双向嵌入协作"],
+        value: "与智能体形成“对话入口 + 可视化表单界面”的黄金搭档。",
+        tags: ["Power Apps", "画布应用", "移动办公"]
+      },
+      {
+        id: 5,
+        code: "CARD 05",
+        title: "Power Automate 流程自动化",
+        category: "core",
+        categoryLabel: "五大核心组件",
+        stage: "自动化执行",
+        image: "./assets/Power Automate 流程自动化.webp",
+        need: "智能体理解意图后，需要真正去发邮件、建工单、写数据库、跑审批或操作桌面软件。",
+        impl: "提供云端流（API 自动化）与桌面流（RPA），充当企业智能体的“手和脚”。",
+        caps: ["邮件监听、定时触发与事件驱动", "支持人工审批流与跨系统数据同步", "Agent Flow 直接作为智能体工具被调用"],
+        value: "让智能体不仅“能说会道”，更能真正“把活干完”。",
+        tags: ["Power Automate", "RPA", "Agent Flow"]
+      },
+      {
+        id: 6,
+        code: "CARD 06",
+        title: "Power BI 数据分析与可视化",
+        category: "core",
+        categoryLabel: "五大核心组件",
+        stage: "商业智能",
+        image: "./assets/Power BI 数据分析与可视化.webp",
+        need: "管理层与业务部门需要实时掌握经营指标、库存异常与销售趋势。",
+        impl: "整合多源业务数据构建语义模型与交互式报表，并可与智能体联动实现主动异常预警。",
+        caps: ["多数据源聚合与动态交互式看板", "自然语言问答生成图表洞察", "结合智能体突破报表刷新滞后限制"],
+        value: "实现从“人找报表看数”到“AI 主动发现风险并推送责任人”。",
+        tags: ["Power BI", "数据看板", "异常预警"]
+      },
+      {
+        id: 7,
+        code: "CARD 07",
+        title: "Power Pages 对内对外的网站门户",
+        category: "core",
+        categoryLabel: "五大核心组件",
+        stage: "外部门户",
+        image: "./assets/Power Pages 对内对外的网站门户.webp",
+        need: "企业需要面向供应商、经销商或外部客户安全开放自助门户，而不能直接暴露内网系统。",
+        impl: "基于 Dataverse 快速搭建企业级外部网站，支持多种身份认证与细粒度数据权限。",
+        caps: ["低代码构建客户/供应商自助门户", "内置身份认证与角色权限隔离", "可直接嵌入 Copilot Studio 客服智能体"],
+        value: "打通企业外部服务最后一公里，实现客户自助查单与智能客服闭环。",
+        tags: ["Power Pages", "外部门户", "客户自助"]
+      },
+      {
+        id: 8,
+        code: "CARD 08",
+        title: "AI Builder 低代码 AI 能力",
+        category: "infra",
+        categoryLabel: "AI 与数据连接底座",
+        stage: "AI 组件",
+        image: "./assets/AI Builder 低代码 AI 能力.webp",
+        need: "企业日常流转大量 PDF 发票、合同、表单扫描件与邮件文本，人工录入和分类效率极低。",
+        impl: "在 Power Platform 中直接调用预训练或自定义 AI 模型，实现 OCR 识别、文档提取与情感分类。",
+        caps: ["发票、名片、身份证与自定义文档识别", "文本分类、摘要提取与自定义提示词", "在 Power Automate 与 Copilot Studio 中即插即用"],
+        value: "无需算法团队，业务流程即可直接具备文档理解与智能识别能力。",
+        tags: ["AI Builder", "OCR 文档提取", "提示词模型"]
+      },
+      {
+        id: 9,
+        code: "CARD 09",
+        title: "Dataverse 统一业务数据平台",
+        category: "infra",
+        categoryLabel: "AI 与数据连接底座",
+        stage: "数据底座",
+        image: "./assets/Dataverse 统一业务数据平台.webp",
+        need: "企业若将业务数据散落在个人表格或简陋列表中，难以支撑高并发、权限隔离与审计合规。",
+        impl: "微软企业级云端关系型数据平台，提供标准表结构、行级权限安全与业务逻辑扩展。",
+        caps: ["企业级表结构、关系模型与业务规则", "支持行级/列级精细化权限控制", "原生驱动 Copilot Studio 知识与对话状态"],
+        value: "企业级智能体的“记忆中枢与结构化账本”，保障数据安全可靠。",
+        tags: ["Dataverse", "权限治理", "结构化数据"]
+      },
+      {
+        id: 10,
+        code: "CARD 10",
+        title: "连接器（Connectors）生态",
+        category: "infra",
+        categoryLabel: "AI 与数据连接底座",
+        stage: "系统连接",
+        image: "./assets/连接器.webp",
+        need: "外企往往同时使用 SAP、Salesforce、ServiceNow、SQL、Teams 等数十套异构系统。",
+        impl: "通过 1000+ 官方标准连接器及自定义连接器（API / MCP），实现跨系统安全调用。",
+        caps: ["涵盖 Microsoft 365、ERP、CRM 与数据库", "支持自定义 REST API 与本地数据网关", "统一凭据管理与 DLP 数据防泄漏策略"],
+        value: "连接器有多广，企业智能体的能力边界就能延伸多远。",
+        tags: ["Connectors", "自定义 API", "DLP 合规"]
+      }
+    ];
+
+    window.initShowcase(ITEMS, {
+      sceneLabel: "🎯 定位与解决的问题",
+      implLabel: "⚙️ 核心机制",
+      capsLabel: "🧩 关键知识点",
+      valueLabel: "✦ 与智能体的协同价值"
+    });
+  </script>
+  <script src="/i18n/i18n.js" defer></script>
+  <!-- Cloudflare Web Analytics（免费版，无 Cookie） -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"4a715ecc98d34f489d691b141aa191dc"}'></script>
+</body>
+</html>
+

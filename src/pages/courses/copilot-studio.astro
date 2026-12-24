@@ -1,0 +1,299 @@
+---
+import CourseLanding from '../../components/CourseLanding.astro';
+import CourseSample from '../../components/CourseSample.astro';
+
+const faqs = [
+  {
+    q: '业务人员不会写代码，能学 Copilot Studio 吗？',
+    a: '可以。业务人员主要用自然语言完成主题设计、指令编写、知识库接入与测试问题设计，不需要写代码；涉及连接器、API、复杂工作流、权限与发布治理时，由 IT 或开发同事负责。课堂上会明确业务与 IT 的分工和交接点。',
+  },
+  {
+    q: '上课前必须已经有 Copilot Studio 环境或许可吗？',
+    a: '建议有可用的练习环境，学员才能真正动手做出原型。具体许可与容量以企业租户和微软当前方案为准；如果暂时没有环境，可以先做场景梳理或管理层工作坊，但不建议在没有环境的条件下承诺实操产出。',
+  },
+  {
+    q: 'Copilot Studio 和 Microsoft 365 Copilot 有什么区别？',
+    a: 'Microsoft 365 Copilot 主要是个人与部门在 Word、Excel、Outlook、Teams 等应用里的办公提效；Copilot Studio 是用来构建企业自己的智能体，可以接入知识库、工具、连接器与业务流程，并发布到 Teams 或网站，需要单独设计、测试与治理。',
+  },
+  {
+    q: '1 天课程能做出可用的智能体吗？',
+    a: '1 天课程通常可以做出一个「可演示的知识问答智能体原型」，包含主题、指令、知识库、测试问题集和发布演示。要变成生产可用的智能体，还需要知识库整理、权限配置、测试修订、运营负责人和持续维护，必要时再做 PoC 与实施辅导，不承诺 1 天直接上线。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '课程体系', item: 'https://powerautomate.top/courses/' },
+      { '@type': 'ListItem', position: 3, name: 'Copilot Studio 企业智能体培训', item: 'https://powerautomate.top/courses/copilot-studio/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'Copilot Studio 企业智能体培训',
+    description: '面向业务骨干、IT 与数字化团队的 Copilot Studio 企业智能体培训，讲清业务人员与 IT 是否分班、课时与课程分层、学员可带走的原型与测试记录、账号许可与发布权限要求，并包含脱敏案例。',
+    provider: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    instructor: { '@type': 'Person', name: '朱栋（Jeff Zhu）', jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP' },
+    inLanguage: 'zh-CN',
+    url: 'https://powerautomate.top/courses/copilot-studio/',
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: ['onsite', 'online'],
+      courseWorkload: 'PT6H',
+      location: '企业现场 / 线上',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const meta = [
+  { label: '适合对象', value: '业务骨干 / IT 与数字化团队 / 智能体项目负责人' },
+  { label: '建议时长', value: '1 天，可定制 2 天；进阶课 1–2 天' },
+  { label: '交付形式', value: '线下 / 线上 / 混合；超过 25 人建议分层或分班' },
+  { label: '课前确认', value: 'Copilot Studio 环境与许可、数据源权限、发布权限' },
+];
+---
+
+<CourseLanding
+  title="Copilot Studio 企业智能体培训｜业务人员与 IT 怎么学、发布与权限要求"
+  description="Copilot Studio 企业智能体培训：回答业务人员与 IT 是否分班、课时与课程分层、学员可带走的智能体原型与测试记录、Copilot Studio 许可与发布权限要求，含企业知识问答脱敏案例与咨询入口。"
+  keywords="Copilot Studio 培训,企业智能体培训,Copilot Studio 企业内训,智能体开发课程,知识问答智能体,业务人员 IT 分班,朱栋,机械小鸽"
+  h1="Copilot Studio 企业智能体培训"
+  lead="业务人员与 IT 分别学什么、要不要分班、从哪一步开始 —— 这一页用课程分层、课时、交付成果与权限要求，帮你在采购培训前先把边界想清楚。"
+  meta={meta}
+  jsonLd={jsonLd}
+>
+  <section class="cl-section" id="split">
+    <div class="cl-wrap">
+      <span class="cl-kicker">先回答核心问题</span>
+      <h2 class="cl-h2">业务人员和 IT 应该分班吗？</h2>
+      <p class="cl-p">
+        建议「分层不分家」：小班、目标以知识问答为主时，可以同一班上课，但实操任务按角色区分；如果班级人数较多，或 IT 需要接入业务系统、连接器、API 和发布治理，则建议分班或至少分两天分层。
+      </p>
+      <div class="cl-grid-2">
+        <div class="cl-card">
+          <span class="cl-card-tag">同班分层 · 适合 ≤20 人、知识问答起步</span>
+          <h3>一起打底，分工实操</h3>
+          <p>
+            共同部分包括场景拆解、主题与指令、知识库接入、测试问题设计；实操时业务组负责业务规则、测试问题与验收标准，IT 组负责环境、数据源、发布渠道与权限配置。适合第一次做智能体、希望业务和 IT 建立共同语言的团队。
+          </p>
+        </div>
+        <div class="cl-card">
+          <span class="cl-card-tag">分班 / 分层 · 适合 >25 人或要接业务系统</span>
+          <h3>业务班做场景，IT 班做集成与治理</h3>
+          <p>
+            业务班（1 天）聚焦主题、知识库、测试与发布演示；IT 班（1–2 天）增加连接器、工具调用、工作流、权限、环境与发布治理。人数较多（>25 人）时，分班能让每位学员都有动手时间，也便于 IT 深入处理集成问题。
+          </p>
+        </div>
+      </div>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr>
+              <th>角色</th>
+              <th>课堂重点</th>
+              <th>需要提前准备</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>业务人员 / 业务骨干</strong></td>
+              <td>场景选择、主题与指令、知识库内容整理、测试问题集、答案核对与验收标准</td>
+              <td>业务流程说明、脱敏知识文档、常见问题清单</td>
+            </tr>
+            <tr>
+              <td><strong>IT / 数字化团队</strong></td>
+              <td>环境与许可、数据源与连接器、工具调用、工作流、发布到 Teams / 网站、权限与治理</td>
+              <td>Power Platform 环境、管理员账号、数据源与发布权限</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="curriculum">
+    <div class="cl-wrap">
+      <span class="cl-kicker">课程与课时</span>
+      <h2 class="cl-h2">从知识问答原型，到流程集成进阶</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr>
+              <th>课程</th>
+              <th>适合谁</th>
+              <th>建议时长</th>
+              <th>课堂任务</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Copilot Studio 企业智能体构建实战</strong></td>
+              <td>业务骨干、IT、数字化团队</td>
+              <td>1 天，可定制 2 天</td>
+              <td>从 0 搭出知识问答智能体原型：主题、指令、知识库、测试与发布到 Teams / 网站</td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft 365 Copilot 智能体构建与企业知识库实战</strong></td>
+              <td>业务骨干、知识管理者</td>
+              <td>1 天</td>
+              <td>围绕企业知识库与部门知识问答，练习智能体配置、资料整理与结果核验</td>
+            </tr>
+            <tr>
+              <td><strong>Copilot Studio 智能体与业务流程集成进阶</strong></td>
+              <td>IT、开发、数字化团队</td>
+              <td>1–2 天</td>
+              <td>连接器、MCP、API 集成、工具调用、工作流、多智能体协作与发布权限治理</td>
+            </tr>
+            <tr>
+              <td><strong>企业智能体与 AI 工作流定制工作坊</strong></td>
+              <td>跨部门项目组（业务 + IT）</td>
+              <td>1–2 天</td>
+              <td>围绕一个真实业务流程拆解任务，做一个可演示的智能体 / 工作流原型与后续验证清单</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cl-p" style="margin-top:14px;font-size:13px;color:var(--text-3);">
+        其他 23 门课程与选课路径见 <a href="/courses/">课程体系页</a>；已交付的企业场景可参考 <a href="/cases/copilot-studio/">Copilot 企业案例库</a>。
+      </p>
+    </div>
+  </section>
+
+  <section class="cl-section" id="outcome">
+    <div class="cl-wrap">
+      <span class="cl-kicker">学员收获</span>
+      <h2 class="cl-h2">课堂上能带走什么</h2>
+      <ul class="cl-list">
+        <li><strong>可演示的知识问答智能体原型：</strong>包含主题、指令、知识库接入和基本对话流程（在课堂环境中完成，发布渠道视权限而定）。</li>
+        <li><strong>测试问题集与核对记录：</strong>用真实业务问题测试回答效果，记录回答正确、答非所问、检索不到或文档过期等问题，并形成修订清单。</li>
+        <li><strong>业务与 IT 分工清单：</strong>明确谁负责知识内容、谁负责环境与发布、谁负责验收和后续维护，避免课后原型无人接手。</li>
+        <li><strong>进阶班附加：</strong>连接器 / 工具调用 / 工作流原型、权限与发布检查清单，以及后续 PoC 的范围建议。</li>
+      </ul>
+      <p class="cl-p" style="margin-top:12px;font-size:13px;color:var(--text-3);">
+        说明：课堂成果按账号权限、许可条件与班型约定；原型不等同于生产级系统，上线前仍需测试、权限配置与内容维护。
+      </p>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="requirements">
+    <div class="cl-wrap">
+      <span class="cl-kicker">账号与权限</span>
+      <h2 class="cl-h2">环境、许可与发布要求</h2>
+      <ul class="cl-list">
+        <li><strong>Copilot Studio 许可：</strong>企业需有可用的 Copilot Studio 许可或容量（具体以租户与微软当前方案为准），并准备练习环境。</li>
+        <li><strong>Power Platform 环境：</strong>建议使用开发 / 测试环境，避免直接在未审批的生产环境里改动；如使用 Dataverse，需确认环境与权限。</li>
+        <li><strong>知识库数据源：</strong>确认 SharePoint、网站或文档的访问权限；课堂建议使用脱敏资料，敏感制度、客户数据与报价不得在未授权情况下上传。</li>
+        <li><strong>连接器与 API：</strong>进阶班涉及连接器、自定义连接器、MCP 或 API 时，需提前确认凭据、DLP 策略、网络与授权范围。</li>
+        <li><strong>发布渠道：</strong>发布到 Teams 或网站通常需要管理员审批或相应权限；建议提前确认发布权限与责任人。</li>
+      </ul>
+    </div>
+  </section>
+
+  <CourseSample
+    slug="copilot-studio"
+    from="course-studio"
+    title="Copilot Studio 企业智能体培训"
+    meta={[
+      { label: '适合对象', value: '业务骨干、IT / 数字化团队' },
+      { label: '建议时长', value: '1 天，可定制 2 天；IT 进阶 1–2 天' },
+      { label: '许可前提', value: 'Copilot Studio 许可或容量、Power Platform 环境' },
+    ]}
+    modules={[
+      '业务与 IT 分工：同班分层 vs 分班（>25 人或接业务系统建议分班）',
+      '知识问答原型：主题、指令、知识库接入与测试问题设计',
+      '测试与验收：测试问题集、答案核对记录与修订清单',
+      '进阶集成（IT）：连接器 / 工具调用 / 工作流、发布渠道与权限治理',
+    ]}
+    requirements={[
+      'Copilot Studio 许可或容量（具体以租户与微软当前方案为准）',
+      'Power Platform 环境：建议使用开发 / 测试环境，避免直接改生产',
+      '知识库数据源权限（SharePoint、网站或文档），课堂建议使用脱敏资料',
+      '连接器与 API：进阶班需确认凭据、DLP 策略、网络与授权范围',
+      '发布渠道与管理员审批（Teams / 网站），准备课堂测试账号',
+    ]}
+    outcome="可演示的知识问答智能体原型、测试问题集与核对记录、业务与 IT 分工清单；进阶班附加连接器/工作流原型与发布检查清单。成果按权限与班型约定，原型不等同生产系统。"
+  />
+
+  <section class="cl-section" id="case">
+    <div class="cl-wrap">
+      <span class="cl-kicker">脱敏案例</span>
+      <h2 class="cl-h2">课堂案例：电子制造企业制度与产品知识问答助手</h2>
+      <div class="cl-case">
+        <h3>背景（应企业要求匿名，情节已做脱敏改写）</h3>
+        <p>
+          某电子制造企业组织业务骨干与 IT 共约 20 人参加 1 天 Copilot Studio 工作坊，目标是先验证「内部制度 + 产品规格」知识问答的可行性。课堂使用脱敏后的制度文件、SOP 和产品规格摘要。
+        </p>
+        <ul class="cl-list">
+          <li><strong>业务组：</strong>梳理高频问题，设计 20 条测试问题，覆盖请假制度、报销规则、质量异常处理与产品参数查询；负责判断回答是否正确、是否可直接给员工使用。</li>
+          <li><strong>IT 组：</strong>配置知识源、主题与发布渠道，演示发布到 Teams 的流程，并检查哪些账号能访问哪些文档。</li>
+          <li><strong>测试发现：</strong>部分问题因文档权限导致检索不到；部分旧版 SOP 仍可被检索；少数问题超出知识库范围，需要明确拒答与转人工。</li>
+          <li><strong>课堂产出：</strong>可演示的智能体原型、20 条测试问题与核对记录、知识库修订清单与发布前检查表。</li>
+        </ul>
+        <p class="cl-case-note">
+          说明：本案例为课堂练习场景的脱敏改写，不指代具体企业；原型不代表可直接上线，也不构成效果承诺。生产使用前需完成权限、内容更新、测试与运营责任约定。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="faq">
+    <div class="cl-wrap">
+      <span class="cl-kicker">常见问题</span>
+      <h2 class="cl-h2">关于 Copilot Studio 企业培训</h2>
+      <div class="cl-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section" id="related">
+    <div class="cl-wrap">
+      <span class="cl-kicker">相关课程与文章</span>
+      <h2 class="cl-h2">继续了解</h2>
+      <div class="cl-related">
+        <a href="/courses/#copilot-studio">
+          <strong>课程总览中的 Copilot Studio 核心课</strong>
+          <span>封面、重点说明、交付记录与课前准备</span>
+        </a>
+        <a href="/courses/microsoft-365-copilot/">
+          <strong>Microsoft 365 Copilot 企业内训</strong>
+          <span>全员与部门怎么选、需要什么许可</span>
+        </a>
+        <a href="/courses/#power-automate-cloud">
+          <strong>Power Automate 云端自动化</strong>
+          <span>与智能体配合的审批、通知与流程集成</span>
+        </a>
+        <a href="/cases/copilot-studio/">
+          <strong>Copilot 企业案例库</strong>
+          <span>10 个企业智能体场景与 39 张知识卡</span>
+        </a>
+        <a href="/insights/copilot-studio-training/">
+          <strong>文章：Copilot Studio 培训，业务人员和 IT 应该分班吗？</strong>
+          <span>分班与同班分层的判断标准、课程设计建议</span>
+        </a>
+        <a href="/courses/">
+          <strong>完整 23 门课程与选课指南</strong>
+          <span>9 大系列、6 条选课路径与 5 大业务场景</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</CourseLanding>

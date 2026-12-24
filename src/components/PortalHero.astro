@@ -1,0 +1,686 @@
+---
+// MVP 只在资历行中出现一次；LinkedIn / Udemy 为补充资历
+const badges = [
+  { icon: 'linkedin', text: 'LinkedIn Learning 课程讲师' },
+  { icon: 'cert', text: 'Udemy 认证讲师' },
+];
+
+// 数据口径：2027 版讲师海报与官方介绍
+const stats = [
+  { value: '150', unit: '+', label: '服务企业及组织', display: '150+' },
+  { value: '10000', unit: '+', label: '累计培训人次', display: '10,000+' },
+];
+---
+
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-role reveal">企业 AI 内训 · 面向制造业与跨国团队</p>
+
+      <h1 class="hero-headline reveal d-1">
+        <span class="hero-line">Microsoft 365 Copilot 与 Power Platform</span>
+        <span class="grad">企业实战培训</span>
+      </h1>
+
+      <p class="hero-cred reveal d-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.2 6.9 18.7 8 13 3.7 9l5.8-.7L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        朱栋（Jeff）· 机械小鸽 · Microsoft MVP 连续五年
+      </p>
+
+      <div class="hero-badges reveal d-2">
+        {badges.map((b) => (
+          <span class="pill">
+            <span class="pill-icon" aria-hidden="true">
+              {b.icon === 'linkedin' && (
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V16M8 8v.01M12 16v-3.5a1.9 1.9 0 013.8 0V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              )}
+              {b.icon === 'cert' && (
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M8.6 14.2L7.5 21l4.5-2.4L16.5 21l-1.1-6.8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              )}
+            </span>
+            {b.text}
+          </span>
+        ))}
+      </div>
+
+      <p class="hero-tagline reveal d-3">给制造业和跨国团队做中文实训。从采购报价对比、财务分析，到企业智能体和流程自动化，用贴近岗位的练习让学员现场做出成果。可按贵司账号权限和业务场景定制。</p>
+
+      <div class="hero-cta reveal d-4">
+        <a href="/?from=hero#contact" class="btn btn-primary">
+          获取企业内训方案
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="/cases/copilot-studio/" class="btn btn-ghost">查看课堂案例</a>
+      </div>
+
+      <div class="hero-stats reveal d-5">
+        {stats.map((s) => (
+          <div class="stat">
+            <div class="stat-value" data-count={s.value} data-unit={s.unit} data-decimals={s.decimals || 0}>{s.display}</div>
+            <div class="stat-label">{s.label}</div>
+          </div>
+        ))}
+      </div>
+      <p class="hero-stat-note reveal d-5">统计截至 2026 年 12 月</p>
+    </div>
+
+    <div class="hero-portrait reveal d-2">
+      <span class="portrait-ring" aria-hidden="true"></span>
+      <img
+        src="/images/jeff-portrait.webp"
+        alt="朱栋（Jeff）职业形象照"
+        width="720"
+        height="1079"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+
+  <div class="container hero-picks">
+    <div class="picks-head reveal">
+      <span>按团队选课</span>
+      <a href="/courses/">查看全部 23 门课程 →</a>
+    </div>
+    <div class="picks-grid">
+      <a class="hero-pick reveal" href="/courses/microsoft-365-copilot/">
+        <span class="pick-tag">全员 · 业务部门</span>
+        <strong>让全员和业务部门用好 Copilot</strong>
+        <span class="pick-desc">从会议纪要、邮件跟进到 Excel 分析，按现有许可选课。</span>
+        <span class="pick-more">了解课程 →</span>
+      </a>
+      <a class="hero-pick reveal d-1" href="/courses/copilot-studio/">
+        <span class="pick-tag">业务 · IT</span>
+        <strong>让业务和 IT 做出一个智能体</strong>
+        <span class="pick-desc">从知识问答原型到工具、发布和治理，按角色安排。</span>
+        <span class="pick-more">了解课程 →</span>
+      </a>
+      <a class="hero-pick reveal d-2" href="/courses/procurement-ai/">
+        <span class="pick-tag">采购 · 财务</span>
+        <strong>让采购把多家报价放到同一口径</strong>
+        <span class="pick-desc">现场做出比价表、异常清单和澄清问题。</span>
+        <span class="pick-more">了解课程 →</span>
+      </a>
+    </div>
+    <div class="hero-proof reveal">
+      <a href="/copilot-skill-tree/">
+        <strong>公开体验：Copilot 技能树</strong>
+        <span>3 个虚构案例在线试：做周报 / 采购比价 / 销售看板 →</span>
+      </a>
+      <a href="/cases/copilot-studio/">
+        <strong>课堂案例：公开演示场景</strong>
+        <span>知识问答、流程办理、文档审查等场景与对应课程 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding: clamp(100px, 12vh, 132px) 0 0;
+    background:
+      radial-gradient(46% 62% at 78% 40%, rgba(43, 140, 224, 0.26) 0%, rgba(10, 37, 64, 0) 68%),
+      linear-gradient(160deg, #0a2540 0%, #103b60 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  /* 极淡的底部过渡，避免深蓝块与下方白色区域生硬衔接 */
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: rgba(220, 234, 247, 0.12);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: end;
+    gap: clamp(20px, 3.5vw, 52px);
+    text-align: left;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    padding-bottom: clamp(44px, 5.6vw, 68px);
+  }
+
+  .hero-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(15px, 1.55vw, 17.5px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #9cc9f2;
+  }
+  .hero-role::before {
+    content: '';
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: #9cc9f2;
+  }
+
+  .hero-name {
+    margin-top: 14px;
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.16;
+    color: #fff;
+  }
+  .hero-name .sep {
+    font-weight: 500;
+    color: #dceaf7;
+  }
+  .hero-name .grad {
+    display: inline-block;
+    color: #fff;
+  }
+
+  .hero-cred {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #fff;
+  }
+  .hero-cred svg {
+    color: #9cc9f2;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .hero .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    font-size: 12.8px;
+    font-weight: 500;
+    color: #f2f8fd;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(220, 234, 247, 0.24);
+    box-shadow: none;
+    transform: none;
+  }
+  .hero .pill:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(220, 234, 247, 0.44);
+    box-shadow: none;
+    transform: none;
+  }
+  .pill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .pill-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-tagline {
+    max-width: 520px;
+    margin-top: 18px;
+    font-size: clamp(15.5px, 1.45vw, 17px);
+    line-height: 1.75;
+    color: #c6dcf0;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .hero .btn {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+  /* 主按钮：白底蓝字、更大更亮，作为首屏唯一视觉焦点 */
+  .hero .btn-primary {
+    padding: 15px 34px;
+    font-size: 17.5px;
+    font-weight: 700;
+    background: #fff;
+    color: #0a66c2;
+    box-shadow: 0 12px 30px rgba(0, 20, 45, 0.34), 0 0 0 4px rgba(255, 255, 255, 0.12);
+  }
+  .hero .btn-primary:hover {
+    background: #fff;
+    box-shadow: 0 16px 38px rgba(0, 20, 45, 0.42), 0 0 0 5px rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+  }
+  .hero .btn-ghost {
+    padding: 14px 24px;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #dceaf7;
+    background: transparent;
+    border: 1.5px solid rgba(220, 234, 247, 0.4);
+  }
+  .hero .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #dceaf7;
+    color: #fff;
+    box-shadow: none;
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    max-width: 440px;
+    margin-top: clamp(28px, 3.6vw, 40px);
+    padding-top: 22px;
+    border-top: 1px solid rgba(220, 234, 247, 0.16);
+  }
+  .stat {
+    padding: 2px 0;
+  }
+  .stat + .stat {
+    padding-left: 24px;
+    border-left: 1px solid rgba(220, 234, 247, 0.16);
+  }
+  .stat-value {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label {
+    margin-top: 4px;
+    font-size: 14px;
+    color: #b8d2ea;
+  }
+
+  /* ---------- 右侧人物形象 ---------- */
+  .hero-portrait {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    align-self: end;
+    min-width: 0;
+  }
+  .portrait-ring {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    width: min(88%, 430px);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    border: 1px solid rgba(220, 234, 247, 0.16);
+    background: radial-gradient(circle at 50% 42%, rgba(156, 201, 242, 0.2) 0%, rgba(156, 201, 242, 0.05) 48%, rgba(156, 201, 242, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-portrait img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(460px, 74vh, 620px);
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 26px 42px rgba(0, 18, 40, 0.42));
+    -webkit-mask-image: linear-gradient(180deg, #000 92%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 92%, transparent 100%);
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding: clamp(92px, 16vw, 112px) 0 clamp(40px, 7vw, 56px);
+    }
+    .hero-inner {
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      justify-items: center;
+    }
+    .hero-portrait {
+      order: -1;
+      align-self: center;
+    }
+    .portrait-ring {
+      width: min(56vw, 250px);
+      bottom: 4%;
+    }
+    .hero-portrait img {
+      height: clamp(190px, 46vw, 280px);
+      filter: drop-shadow(0 16px 26px rgba(0, 18, 40, 0.36));
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 0;
+    }
+    .hero-role {
+      font-size: 13.5px;
+      letter-spacing: 0.01em;
+    }
+    .hero-role::before {
+      display: none;
+    }
+    .hero-name {
+      margin-top: 10px;
+      font-size: clamp(30px, 8.6vw, 42px);
+    }
+    .hero-badges {
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .hero .pill {
+      font-size: 12.5px;
+      padding: 6px 11px;
+    }
+    .hero-tagline {
+      font-size: 15px;
+      margin-top: 14px;
+    }
+    .hero-cta {
+      justify-content: center;
+      margin-top: 22px;
+    }
+    .hero .btn-primary {
+      padding: 14px 28px;
+      font-size: 16.5px;
+    }
+    .hero .btn-ghost {
+      padding: 13px 20px;
+      font-size: 14.5px;
+    }
+    .hero-stats {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 26px;
+      padding-top: 18px;
+      text-align: left;
+    }
+    .stat-value {
+      font-size: 28px;
+    }
+  }
+  @media (max-width: 460px) {
+    .hero-portrait img {
+      height: clamp(170px, 48vw, 220px);
+    }
+    .hero .pill {
+      font-size: 12px;
+    }
+    .hero-stats {
+      max-width: 340px;
+    }
+    .stat + .stat {
+      padding-left: 16px;
+    }
+    .stat-label {
+      font-size: 13px;
+    }
+  }
+
+  /* ---------- 业务定位首屏与选课入口 ---------- */
+  .hero {
+    padding-bottom: clamp(34px, 4.4vw, 56px);
+  }
+  .hero-copy {
+    padding-bottom: 24px;
+  }
+  .hero-headline {
+    margin-top: 12px;
+    color: #fff;
+  }
+  .hero-headline .hero-line {
+    display: block;
+    font-size: clamp(18px, 2.05vw, 26px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: #dceaf7;
+    white-space: nowrap;
+  }
+  .hero-headline .grad {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(34px, 4.9vw, 58px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    color: #fff;
+  }
+  .hero-stat-note {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #9fc0df;
+  }
+
+  .hero-picks {
+    position: relative;
+    z-index: 2;
+  }
+  .picks-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c6dcf0;
+    border-top: 1px solid rgba(220, 234, 247, 0.14);
+  }
+  .picks-head a {
+    color: #dceaf7;
+    text-decoration: none;
+  }
+  .picks-head a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .picks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .hero-pick {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(220, 234, 247, 0.18);
+    border-radius: 16px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .hero-pick:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(220, 234, 247, 0.42);
+    transform: translateY(-2px);
+  }
+  .pick-tag {
+    align-self: flex-start;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #bfe0ff;
+    background: rgba(156, 201, 242, 0.16);
+    border-radius: 999px;
+  }
+  .hero-pick strong {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #fff;
+  }
+  .pick-desc {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #c6dcf0;
+  }
+  .pick-more {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #9cc9f2;
+  }
+  .hero-proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .hero-proof a {
+    display: block;
+    padding: 12px 16px;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(6, 26, 46, 0.34);
+    border: 1px dashed rgba(220, 234, 247, 0.24);
+    border-radius: 12px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .hero-proof a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(220, 234, 247, 0.5);
+  }
+  .hero-proof strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .hero-proof span {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #b8d2ea;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding: 88px 0 30px;
+    }
+    .hero-portrait {
+      order: 2;
+      margin-top: 4px;
+    }
+    .hero-portrait img {
+      height: 140px;
+      filter: drop-shadow(0 10px 16px rgba(0, 18, 40, 0.32));
+    }
+    .portrait-ring {
+      width: 150px;
+      bottom: 0;
+    }
+    .hero-headline .hero-line {
+      font-size: clamp(17px, 4.4vw, 24px);
+      white-space: normal;
+    }
+    .hero-headline .grad {
+      font-size: clamp(30px, 8vw, 40px);
+    }
+    .hero-tagline {
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+    .hero-cta {
+      margin-top: 18px;
+    }
+    .hero-stats {
+      margin-top: 18px;
+      padding-top: 15px;
+    }
+    .picks-head {
+      padding-top: 14px;
+    }
+    .picks-grid,
+    .hero-proof {
+      grid-template-columns: 1fr;
+    }
+    .hero-pick {
+      padding: 14px 16px;
+    }
+    .hero-pick strong {
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  // 数字滚动计数（IntersectionObserver + rAF，零依赖）
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.count || '0');
+    const unit = el.dataset.unit || '';
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const dur = 900;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+      const current = target * eased;
+      let text;
+      if (decimals > 0) {
+        text = current.toFixed(decimals);
+      } else {
+        const n = Math.round(current);
+        text = n.toLocaleString('en-US');
+      }
+      el.textContent = text + unit;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // 用户开启「减少动效」时直接保留 SSR 输出的真实数值，不启动计数动画
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            animateCount(e.target);
+            counterObserver.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
+  }
+</script>

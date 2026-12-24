@@ -1,0 +1,200 @@
+---
+const faqs = [
+  {
+    q: '有多少门课？怎么选到适合团队的课？',
+    a: '2027 版课程体系共 9 大系列 23 门课程，其中 8 门核心课程配有专属封面、重点说明与真实企业交付记录。可以按 6 条选课路径快速定位：全员入门选 Copilot Chat，部门办公提效选 Microsoft 365 Copilot，知识问答与流程联动选 Copilot Studio，研发提效选 GitHub Copilot，制造与后台自动化组合 Power Automate、Power Apps 与 Power BI，管理层选 AI 效能工作坊。',
+  },
+  {
+    q: '课程能按我们公司的系统定制吗？',
+    a: '可以。课前会与企业项目负责人对齐目标、学员岗位和技术基础，确认租户、许可、数据权限与安全策略，再尽量结合企业真实业务材料设计课堂练习。课堂产出以账号权限、许可条件和班型约定为准，通常包括岗位提示词、流程原型或模板等，可在课后继续完善。',
+  },
+  {
+    q: '线上、线下、多少人一班？',
+    a: '支持线下面授、线上直播（Teams / 腾讯会议）与混合式交付。常驻苏州，上海 / 苏州 / 无锡 / 杭州 / 南京当日可达，其他城市可安排行程。建议单班 20–30 人，上限 50 人；超过 50 人建议分班或加助教。',
+  },
+  {
+    q: '一次多长时间？能拆成系列课吗？',
+    a: '半天（3 小时）、全天（6 小时）、2–3 天集训都可；也可做企业内训、高管专题、部门工作坊、多天训练营与系列化能力建设，或拆成 4–8 周系列课，每周一次，学员边学边在岗位上落地，下次课直接复盘结果。',
+  },
+  {
+    q: '学员需要什么基础？',
+    a: '零基础可上。业务同事不需要会写代码，从「拖一个连接器」开始；IT 同事可以直接进入进阶部分（自定义连接器、Dataverse、权限治理与 ALM）。课程按管理层、业务骨干、研发与 IT 等角色分层设计。',
+  },
+  {
+    q: '交付哪些材料？能录播留存吗？',
+    a: '通常会随课交付课件 PPT、场景练习手册、提示词与公式清单、可复用的流程模板；模拟数据包、岗位提示词卡、现场演示脚本等以具体课程与班型约定为准。如需课堂录屏或录制用于内部留存，请在合作前提出，双方另行约定录制范围、使用权限与保密要求。',
+  },
+  {
+    q: '怎么保证培训有效果，而不是听完就忘？',
+    a: '采用「讲解—演示—学员操练—现场辅导—成果复盘」的课堂方式，配合课前定制与课后应用。管理层课程关注应用判断与推进路径，业务课程关注岗位任务与可复用模板，技术课程关注开发、集成、验证与维护。课堂成果按账号权限、许可条件与班型约定，例如完成一个可演示的流程或原型、一套岗位提示词、一份分析看板；不默认以每人独立交付可运行系统为承诺。',
+  },
+  {
+    q: '报价怎么算？',
+    a: '按课程天数与定制深度报价，人数、差旅、是否需要配套咨询会影响总价。首次合作可先沟通需求与场景，确认目标、学员基础和交付范围后再给方案与报价。',
+  },
+  {
+    q: '我们在其他城市，差旅怎么算？',
+    a: '差旅按授课地点与排期确认：长三角（上海 / 苏州 / 无锡 / 杭州 / 南京）通常可当日往返；是否加收、如何计算与具体城市、授课时间、连排天数有关，会在方案与报价中列明。建议连排 2 天以上以降低往返成本。',
+  },
+  {
+    q: '可以先看一节课再决定吗？',
+    a: '可以先看 B 站的公开试听课、公开分享与页面上的课程案例；如有明确的企业培训需求，欢迎提交需求沟通目标、学员岗位、人数与场景，再判断是否需要进一步演示或方案沟通。',
+  },
+];
+---
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">合作答疑</span>
+      <h2 class="section-title">决定之前，<span class="grad">你可能想问</span></h2>
+      <p class="section-desc">培训采购最常问的 10 个问题 —— 关于选课、定制、形式、时长、交付、报价与差旅</p>
+    </div>
+
+    <div class="faq-list">
+      {faqs.map((f, i) => (
+        <details class="faq-item reveal" open={i === 0}>
+          <summary class="faq-q">
+            <span class="faq-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="faq-q-text">{f.q}</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </summary>
+          <div class="faq-a">{f.a}</div>
+        </details>
+      ))}
+    </div>
+
+    <div class="faq-cta reveal">
+      <p class="faq-cta-text">还有别的顾虑？直接聊十分钟，比看十页介绍更快。</p>
+      <div class="faq-cta-actions">
+        <a class="btn btn-primary" href="#contact">
+          提交企业内训需求
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="/courses/">查看完整课程体系</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+})} />
+
+<style>
+  .faq-list {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .faq-item[open] {
+    border-color: color-mix(in srgb, var(--brand-2) 45%, #fff);
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-item:hover {
+    border-color: color-mix(in srgb, var(--brand-2) 45%, #fff);
+  }
+  .faq-q {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+  .faq-index {
+    flex: none;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--brand-1);
+  }
+  .faq-q-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .faq-chevron {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-3);
+    transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+  }
+  .faq-item[open] .faq-chevron {
+    color: var(--brand-1);
+    transform: rotate(180deg);
+  }
+  .faq-a {
+    padding: 0 22px 20px 62px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-2);
+  }
+
+  .faq-cta {
+    max-width: 880px;
+    margin: 28px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px 26px;
+    padding: 22px 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  .faq-cta-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+  .faq-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .faq-q {
+      padding: 16px 16px;
+      font-size: 16px;
+      gap: 10px;
+    }
+    .faq-a {
+      padding: 0 16px 18px 44px;
+      font-size: 15.5px;
+    }
+    .faq-cta {
+      flex-direction: column;
+      text-align: center;
+      padding: 20px 16px;
+    }
+  }
+</style>

@@ -1,0 +1,296 @@
+---
+import CourseLanding from '../../components/CourseLanding.astro';
+import CourseSample from '../../components/CourseSample.astro';
+
+const faqs = [
+  {
+    q: '这门课和 Microsoft 365 Copilot 智能办公课有什么区别？',
+    a: 'Microsoft 365 Copilot 智能办公课覆盖全员与各职能岗位的通用办公场景；采购 AI 工作坊只聚焦制造业采购的四个动作：报价口径统一、报价对比与异常识别、核价拆解、定点前询价与澄清。课上大量时间花在 Excel 表格、报价单和询价邮件/纪要上，使用脱敏的采购材料反复练。',
+  },
+  {
+    q: '需要什么软件或许可？要会写代码吗？',
+    a: '主要使用 Copilot Chat 或 Microsoft 365 Copilot，以及 Excel（如需数据清洗会用到 Power Query）。不需要写代码。若企业希望加入 Copilot Studio 询价问答助手，需另行确认 Copilot Studio 环境与许可；具体以企业租户和微软当前方案为准。',
+  },
+  {
+    q: '可以直接用我们真实的供应商报价单来练吗？',
+    a: '优先建议使用脱敏或模拟报价单。如希望用真实报价单，需企业提前审批，确认符合供应商保密约定、公司数据政策以及 Copilot 租户的数据使用设置；课堂上会控制登录账号、投影与文件导出，课后按约定处理练习材料。',
+  },
+  {
+    q: '半天和 1 天怎么选？',
+    a: '半天（3 小时）可以完成报价口径统一、报价对比与异常识别、定点前询价问题清单三个核心环节；1 天版增加核价拆解、Excel / Power Query 数据清洗、询价邮件与纪要、复盘与复核检查表；如需结合企业系统或做 PoC，可再商议 2 天定制。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '课程体系', item: 'https://powerautomate.top/courses/' },
+      { '@type': 'ListItem', position: 3, name: '制造业采购 AI 培训', item: 'https://powerautomate.top/courses/procurement-ai/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: '制造业采购 AI 培训：报价对比、核价与定点前询价',
+    description: '面向制造业采购、供应链、成本与财务团队的 AI 实战工作坊：用 Copilot Chat / Microsoft 365 Copilot 与 Excel 练习报价口径统一、报价对比与异常识别、核价拆解、定点前询价与澄清清单，含课时、课堂成果、许可权限要求与脱敏案例。',
+    provider: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    instructor: { '@type': 'Person', name: '朱栋（Jeff Zhu）', jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP' },
+    inLanguage: 'zh-CN',
+    url: 'https://powerautomate.top/courses/procurement-ai/',
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: ['onsite', 'online'],
+      courseWorkload: 'PT3H',
+      location: '企业现场 / 线上',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const meta = [
+  { label: '适合对象', value: '采购 / 供应链 / 成本核价 / SQE / 财务 BP' },
+  { label: '建议时长', value: '半天（3 小时）核心演练；1 天版加核价与数据清洗' },
+  { label: '交付形式', value: '工作坊：线下 / 线上 / 混合，建议 15–25 人' },
+  { label: '课前确认', value: 'Copilot 许可、Excel 版本、脱敏报价单与保密要求' },
+];
+---
+
+<CourseLanding
+  title="制造业采购 AI 培训｜报价对比、核价与定点前询价实战"
+  description="面向制造业采购与供应链团队的 AI 工作坊：用 Copilot Chat 或 Microsoft 365 Copilot 与 Excel 练习报价口径统一、报价对比、异常识别、核价拆解和定点前询价清单，含课时、课堂成果、许可权限要求与脱敏案例。"
+  keywords="制造业采购 AI 培训,采购 AI 培训,报价对比,核价,定点前询价,供应商询价,采购 Copilot 培训,制造业内训,朱栋,机械小鸽"
+  h1="制造业采购 AI 培训：报价对比、核价与定点前询价"
+  lead="采购最花时间的不是写邮件，而是把多家报价拉到同一口径、找出缺项与异常，并在定点前把该问的问题问清楚。这门工作坊用脱敏报价单，把这四个动作在课堂上逐个练一遍。"
+  meta={meta}
+  jsonLd={jsonLd}
+>
+  <section class="cl-section" id="why">
+    <div class="cl-wrap">
+      <span class="cl-kicker">课程定位</span>
+      <h2 class="cl-h2">为什么采购单独做一门工作坊？</h2>
+      <p class="cl-p">
+        工具功能清单容易被复制，难复制的是把业务口径教清楚：不同供应商的报价单为什么不能直接对比、哪些缺项必须追问、核价时的假设怎么标出来、定点前到底要确认哪些技术和商务条件。这门课不追求把 AI 讲得多全，而是围绕制造业采购的四个高频动作反复练，直到学员能用自己的材料做一遍。
+      </p>
+      <div class="cl-badge-row">
+        <span class="cl-badge">报价口径统一</span>
+        <span class="cl-badge">报价对比与异常识别</span>
+        <span class="cl-badge">核价拆解</span>
+        <span class="cl-badge">定点前询价与澄清</span>
+        <span class="cl-badge">人工复核机制</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="curriculum">
+    <div class="cl-wrap">
+      <span class="cl-kicker">课堂怎么练</span>
+      <h2 class="cl-h2">四个环节，从报价拉平到定点前把问题问全</h2>
+      <div class="cl-grid-2">
+        <div class="cl-card">
+          <span class="cl-card-tag">环节 1 · 统一报价口径</span>
+          <h3>先让报价可比，再谈贵不贵</h3>
+          <p>
+            把不同供应商的含税 / 未税、币种、运费、MOQ、阶梯价、模具或开发费、交期、账期、质保等字段拉到同一张对比表；用 Copilot 与 Excel 辅助整理列结构、换算与缺失标记，但口径定义由采购和成本人员确认。
+          </p>
+        </div>
+        <div class="cl-card">
+          <span class="cl-card-tag">环节 2 · 报价对比与异常识别</span>
+          <h3>找出缺项、错项和需要追问的差异</h3>
+          <p>
+            用提示词与公式检查缺项、单位或币种错误、交期与付款条款差异、明显偏离历史或同类件的价格；输出「异常清单 + 待澄清问题」，并标注哪些结论必须人工复核，不让 AI 直接下结论。
+          </p>
+        </div>
+        <div class="cl-card">
+          <span class="cl-card-tag">环节 3 · 核价拆解</span>
+          <h3>把成本结构和假设写清楚</h3>
+          <p>
+            按材料、工时、工艺、设备折旧、良率、包装物流、管理费与利润拆成本；AI 用来整理公式、列出假设、补充缺失字段提示，但缺失的数据必须向供应商索取或由成本工程师确认，不让 AI 编造价格。
+          </p>
+        </div>
+        <div class="cl-card">
+          <span class="cl-card-tag">环节 4 · 定点前询价与澄清</span>
+          <h3>把该问的问题在定点前问出去</h3>
+          <p>
+            基于对比与核价结果，生成询价 / 澄清问题清单与邮件草稿，覆盖技术规格、质量要求、产能与交期、包装物流、付款条件、价格有效期与调价机制、保密与合规；整理会议纪要与待确认事项。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section" id="format">
+    <div class="cl-wrap">
+      <span class="cl-kicker">课时与形式</span>
+      <h2 class="cl-h2">半天打底，1 天加核价与数据清洗</h2>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr>
+              <th>版本</th>
+              <th>适合谁</th>
+              <th>时长</th>
+              <th>课堂内容与产出</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>半天核心版</strong></td>
+              <td>采购、SQE、供应商管理、财务 BP</td>
+              <td>3 小时</td>
+              <td>报价口径统一 → 报价对比与异常识别 → 定点前询价问题清单；产出对比表模板、异常清单与澄清问题清单</td>
+            </tr>
+            <tr>
+              <td><strong>1 天实战版</strong></td>
+              <td>采购 + 成本 / 核价 + 财务跨界小组</td>
+              <td>6 小时</td>
+              <td>在半天基础上增加核价拆解、Excel / Power Query 数据清洗（可选）、询价邮件与会议纪要、复核检查表；可加入 Copilot Studio 询价问答助手演示（视许可）</td>
+            </tr>
+            <tr>
+              <td><strong>2 天定制 / PoC</strong></td>
+              <td>需要结合企业流程或系统导出的团队</td>
+              <td>按需</td>
+              <td>围绕企业采购流程与 ERP / SAP 周边导出做原型验证；对接范围以接口、权限和验证结果为准，不默认承诺系统集成</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="outcome">
+    <div class="cl-wrap">
+      <span class="cl-kicker">学员收获</span>
+      <h2 class="cl-h2">课堂上能带走什么</h2>
+      <ul class="cl-list">
+        <li><strong>报价口径对比模板：</strong>把含税、运费、MOQ、阶梯价、交期、账期、质保等关键字段固定下来，回到岗位可直接套用。</li>
+        <li><strong>报价对比与异常识别提示词：</strong>用于检查缺项、单位 / 币种问题、条款差异和异常偏离，并附人工复核检查点。</li>
+        <li><strong>核价拆解表模板与假设清单：</strong>把材料、工时、工艺、良率等成本结构与假设写清楚，缺少的数据标为待确认。</li>
+        <li><strong>定点前询价 / 澄清问题清单：</strong>覆盖技术、质量、交付、商务与合规条款，可直接改成邮件或会议议题。</li>
+      </ul>
+      <p class="cl-p" style="margin-top:12px;font-size:13px;color:var(--text-3);">
+        说明：课堂成果按账号权限、许可条件与班型约定；AI 输出需人工复核，不替代采购定价、核价审批与合规判断。
+      </p>
+    </div>
+  </section>
+
+  <section class="cl-section" id="requirements">
+    <div class="cl-wrap">
+      <span class="cl-kicker">账号与权限</span>
+      <h2 class="cl-h2">课前需要准备什么</h2>
+      <ul class="cl-list">
+        <li><strong>Copilot 许可：</strong>Copilot Chat 或 Microsoft 365 Copilot 可用；如需在 Excel 应用内使用 Copilot，需确认对应许可与版本。</li>
+        <li><strong>Excel：</strong>建议使用较新版本；如需 Power Query 清洗报价数据，提前确认版本可用。</li>
+        <li><strong>课堂材料：</strong>优先使用脱敏或模拟报价单（建议准备 3–5 家供应商、不同币种或税率、含缺项与异常的真实结构）。</li>
+        <li><strong>数据与保密：</strong>如使用真实报价、图纸或技术参数，需企业审批并符合供应商保密约定；确认 Copilot 租户的数据使用与保留设置。</li>
+        <li><strong>环境：</strong>准备可登录的账号与备用设备；课堂材料课后按双方约定处理或删除。</li>
+      </ul>
+    </div>
+  </section>
+
+  <CourseSample
+    slug="procurement-ai"
+    from="course-procurement"
+    title="制造业采购 AI 培训"
+    meta={[
+      { label: '适合对象', value: '制造业采购、供应链、成本与财务团队' },
+      { label: '建议时长', value: '半天打底；1 天增加核价拆解与数据清洗' },
+      { label: '许可前提', value: 'Copilot Chat 或 Microsoft 365 Copilot、Excel（视需要 Power Query）' },
+    ]}
+    modules={[
+      '报价口径统一：含税/未税、币种、运费、MOQ、阶梯价、交期与账期拉到同一张表',
+      '报价对比与异常识别：缺项、错项与偏离项，形成异常清单和追问点',
+      '核价拆解：材料、工时、工艺、折旧、良率、包装物流、管理费与利润，假设写清、缺失标待确认',
+      '定点前询价 / 澄清问题清单与邮件草稿；分组练习并交叉复核',
+    ]}
+    requirements={[
+      'Copilot Chat 或 Microsoft 365 Copilot 可用；需应用内使用请确认对应许可与版本',
+      'Excel 较新版本；如需 Power Query 清洗报价数据，提前确认版本可用',
+      '优先使用脱敏或模拟报价单（建议 3–5 家，含不同口径、缺项与异常）',
+      '使用真实报价、图纸或参数需企业审批并符合供应商保密约定',
+      '确认租户数据使用与保留设置；准备账号与设备，课后按约定处理或删除材料',
+    ]}
+    outcome="报价口径对比模板、报价对比与异常识别提示词、核价拆解表与假设清单、定点前询价/澄清问题清单与邮件草稿；具体成果按许可、班型与企业数据审批约定。"
+    note="说明：课堂案例为脱敏改写，仅用于教学练习，不指代具体企业，不构成采购定价、核价审批或合规建议。"
+  />
+
+  <section class="cl-section cl-section-tint" id="case">
+    <div class="cl-wrap">
+      <span class="cl-kicker">脱敏案例</span>
+      <h2 class="cl-h2">课堂案例：机加工件定点前询价（脱敏改写）</h2>
+      <div class="cl-case">
+        <h3>场景设定</h3>
+        <p>
+          以下为制造业采购常见场景的脱敏改写，不指代具体企业：某机加工件准备定点，收到 5 家供应商报价，报价单在币种、税率、运费、MOQ、交期和付款条件上口径不一致，其中 1 家还附了阶梯价与模具费。
+        </p>
+        <ul class="cl-list">
+          <li><strong>小组 A · 报价口径：</strong>把 5 家报价拉到同一张对比表，统一币种与含税口径，补上缺失字段标记。</li>
+          <li><strong>小组 B · 异常识别：</strong>用 Copilot 与公式找出 2 家未填 MOQ、1 家交期口径不一致、1 家单价明显偏离同类件，形成异常清单并标注需要人工确认的项。</li>
+          <li><strong>小组 C · 核价与询价：</strong>按材料、工时、工艺与良率搭一个核价拆解表，列出假设与缺失数据；生成 12 条定点前澄清问题与一封询价邮件草稿。</li>
+          <li><strong>复盘：</strong>三组交叉复核，把 AI 给出但无法追溯依据的结论标为「待确认」，练习如何向供应商追问而不是直接采信。</li>
+        </ul>
+        <p class="cl-case-note">
+          说明：案例仅用于课堂练习，不指代具体企业，不构成采购、定价或合规建议；课堂产出不代表实际降本结果或效率承诺。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section" id="faq">
+    <div class="cl-wrap">
+      <span class="cl-kicker">常见问题</span>
+      <h2 class="cl-h2">关于制造业采购 AI 培训</h2>
+      <div class="cl-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="related">
+    <div class="cl-wrap">
+      <span class="cl-kicker">相关课程与文章</span>
+      <h2 class="cl-h2">继续了解</h2>
+      <div class="cl-related">
+        <a href="/courses/microsoft-365-copilot/">
+          <strong>Microsoft 365 Copilot 企业内训</strong>
+          <span>全员与部门怎么选、需要什么许可</span>
+        </a>
+        <a href="/courses/#copilot-office">
+          <strong>Microsoft 365 Copilot 智能办公与协作实战</strong>
+          <span>课程总览：封面、重点说明与企业交付记录</span>
+        </a>
+        <a href="/courses/#copilot-chat">
+          <strong>Copilot Chat 企业全员入门</strong>
+          <span>只有 Copilot Chat 时的半天入门课</span>
+        </a>
+        <a href="/courses/copilot-studio/">
+          <strong>Copilot Studio 企业智能体培训</strong>
+          <span>把询价规则做成知识问答助手的进阶路径</span>
+        </a>
+        <a href="/insights/copilot-chat-training/">
+          <strong>文章：只有 Copilot Chat，企业培训怎么安排？</strong>
+          <span>许可有限时，采购等岗位场景怎么排课</span>
+        </a>
+        <a href="/courses/">
+          <strong>完整 23 门课程与选课指南</strong>
+          <span>9 大系列、6 条选课路径与 5 大业务场景</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</CourseLanding>

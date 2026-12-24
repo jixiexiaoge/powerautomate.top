@@ -1,0 +1,140 @@
+---
+import ArticlePage from '../../components/ArticlePage.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '文章', item: 'https://powerautomate.top/insights/' },
+      { '@type': 'ListItem', position: 3, name: 'Copilot Studio 培训：业务人员和 IT 应该分班吗？', item: 'https://powerautomate.top/insights/copilot-studio-training/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Copilot Studio 培训：业务人员和 IT 应该分班吗？',
+    description: 'Copilot Studio 企业培训要不要分班：按人数、培训目标和是否接入业务系统判断，给出同班分层与分班的课程安排、课前准备与常见误区。',
+    author: { '@type': 'Person', name: '朱栋（Jeff Zhu）', jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP' },
+    publisher: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    inLanguage: 'zh-CN',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    mainEntityOfPage: 'https://powerautomate.top/insights/copilot-studio-training/',
+  },
+];
+---
+
+<ArticlePage
+  title="Copilot Studio 培训：业务人员和 IT 应该分班吗？｜分班判断与课程安排 — 机械小鸽"
+  description="Copilot Studio 企业培训要不要分班？按人数、目标和是否接业务系统三个条件判断，给出同班分层和分班的课时安排、课前准备清单与常见误区。"
+  keywords="Copilot Studio 培训,业务人员 IT 分班,Copilot Studio 企业内训,企业智能体培训,知识问答智能体,朱栋,机械小鸽"
+  category="Copilot Studio"
+  h1="Copilot Studio 培训：业务人员和 IT 应该分班吗？"
+  lead="短答：小班、以知识问答起步可以同班分层；人数多、或 IT 要接业务系统和发布治理时，建议分班或分两天。判断标准、课程安排与课前准备，都在这篇里。"
+  date="2026-12-15"
+  readMins={7}
+  jsonLd={jsonLd}
+>
+  <p>
+    企业准备做 Copilot Studio 培训时，培训负责人常会卡在一个问题上：业务同事和 IT 同事要不要分开上课？分班担心业务和 IT 各自站在自己角度、后面接不上；不分班又担心业务听不懂连接器和权限，IT 觉得知识库和测试太浅。
+  </p>
+
+  <h2>先看三个条件，不用一刀切</h2>
+  <div class="art-table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>条件</th>
+          <th>建议</th>
+          <th>常见课时</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>人数 ≤ 20 人，目标以知识问答原型为主</td>
+          <td>同班分层：共同打底，实操按角色分任务</td>
+          <td>1 天</td>
+        </tr>
+        <tr>
+          <td>人数 &gt; 25 人，或业务与 IT 基础差距大</td>
+          <td>分班：业务班做场景与测试，IT 班做环境、集成与发布</td>
+          <td>业务 1 天 + IT 1–2 天</td>
+        </tr>
+        <tr>
+          <td>要接业务系统、连接器、API，或多智能体协作</td>
+          <td>至少 IT 单独进阶，业务参加场景与验收部分</td>
+          <td>1–2 天进阶 + 场景工作坊</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    这三个条件里，最容易被忽略的是第三个。很多团队第一年只想做知识问答助手，同班分层完全够用；但只要进入「查业务数据、写回系统、触发审批」这些场景，连接器权限、接口、错误处理、发布治理就变成主要工作量，这时 IT 需要连续的时间动手，业务也需要单独时间把规则和验收标准写清楚。
+  </p>
+
+  <h2>同班分层怎么排（1 天）</h2>
+  <p>
+    同班不等于所有人做同一套练习。推荐的结构是「上午一起打底，下午按角色分组，最后合并演示与复盘」。
+  </p>
+  <h3>上午：共同建立场景与测试语言</h3>
+  <ul>
+    <li>拆解一个企业知识问答场景：谁问、问什么、什么情况必须拒答或转人工。</li>
+    <li>设计主题与指令，解释知识库内容如何影响回答质量。</li>
+    <li>一起写测试问题，明确「答对」的验收标准，而不是只看演示效果。</li>
+  </ul>
+  <h3>下午：分组实操</h3>
+  <ul>
+    <li><strong>业务组：</strong>整理知识文档、补充测试问题、判断回答是否可用，产出验收清单与内容修订清单。</li>
+    <li><strong>IT 组：</strong>配置数据源与发布渠道、检查账号权限、演示发布到 Teams 或网站，记录需要管理员审批的事项。</li>
+    <li><strong>合并复盘：</strong>把原型放到测试问题集上跑一遍，列出失败类型与后续负责人。</li>
+  </ul>
+
+  <h2>分班怎么排：两班共用同一套场景</h2>
+  <p>
+    如果选择分班，建议业务班和 IT 班不要各讲各的，而是共用一套场景与测试问题：业务班先明确业务规则、知识范围和验收标准；IT 班带着这些要求做环境、知识源、发布和权限；最后用同一组测试问题验收。这样能避免「课上都做出来了，回公司没人能接手」。
+  </p>
+  <ul>
+    <li><strong>业务班（1 天）：</strong>场景选择、主题与指令、知识库整理、测试问题设计、答案核对与验收标准。对应 <a href="/courses/copilot-studio/">Copilot Studio 企业智能体培训</a> 的构建实战。</li>
+    <li><strong>IT 班（1–2 天）：</strong>环境与许可、连接器与 API、工具调用、工作流、发布到 Teams / 网站、权限与治理。对应同页面的「智能体与业务流程集成进阶」。</li>
+  </ul>
+
+  <h2>课前必须确认的五件事</h2>
+  <ol>
+    <li><strong>环境与许可：</strong>是否有可用的 Copilot Studio 许可与练习环境，是否使用开发 / 测试环境。</li>
+    <li><strong>知识数据源：</strong>资料放在 SharePoint、网站还是文档，谁能访问，哪些内容不能上传。</li>
+    <li><strong>发布权限：</strong>发布到 Teams 或网站是否需要管理员审批，谁负责发布。</li>
+    <li><strong>课堂材料：</strong>用脱敏后的制度、SOP 或产品资料，避免使用客户数据与敏感内部信息。</li>
+    <li><strong>课后责任人：</strong>谁维护知识库、谁处理答非所问、谁管理权限变更。没有责任人，原型很容易停在演示阶段。</li>
+  </ol>
+
+  <h2>一个常见误区：1 天做出原型 ≠ 可以上线</h2>
+  <p>
+    课堂目标是把「可演示的智能体原型」做出来，并让业务和 IT 对场景、测试和分工达成一致。生产可用还需要知识库持续更新、权限核对、失败与拒答处理、测试修订和运营机制；必要时可以再做 PoC 与实施辅导。培训的价值在于先把能力、分工和边界建立起来，而不是承诺一周上线。
+  </p>
+
+  <div class="art-note">
+    提示：Copilot Studio 的许可、容量、功能与发布权限以企业租户和微软当前方案为准；文中课程成果为常见安排，实际按账号权限、许可条件与班型约定。案例场景均为脱敏改写。
+  </div>
+
+  <h2>相关课程与下一步</h2>
+  <div class="art-link-grid">
+    <a href="/courses/copilot-studio/">
+      <strong>Copilot Studio 企业智能体培训</strong>
+      <span>适合谁、课时、学员带走什么、环境与发布权限要求</span>
+    </a>
+    <a href="/cases/copilot-studio/">
+      <strong>Copilot 企业案例库</strong>
+      <span>10 个企业智能体场景与 39 张知识卡，可课堂演示</span>
+    </a>
+    <a href="/courses/microsoft-365-copilot/">
+      <strong>Microsoft 365 Copilot 企业内训</strong>
+      <span>全员与部门办公提效，和 Copilot Studio 的衔接</span>
+    </a>
+    <a href="/courses/">
+      <strong>2027 课程体系与选课指南</strong>
+      <span>9 大系列 23 门课程、6 条选课路径</span>
+    </a>
+  </div>
+</ArticlePage>

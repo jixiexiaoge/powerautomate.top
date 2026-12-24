@@ -1,0 +1,574 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortalNavbar from '../../components/PortalNavbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const introText =
+  '朱栋（Jeff）· 机械小鸽，企业 AI 培训与实施顾问，连续五年 Microsoft MVP，LinkedIn Learning 课程讲师、Udemy 认证讲师。服务 150+ 家企业及组织，累计培训 10,000+ 人次。主推 Microsoft 365 Copilot、Copilot Studio 与制造业采购 AI 内训，支持线上、线下与混合式交付，可按企业许可与岗位场景定制。';
+
+const courses = [
+  {
+    slug: 'microsoft-365-copilot',
+    tag: '全员 / 业务部门',
+    title: 'Microsoft 365 Copilot 企业内训',
+    duration: '半天 / 1 天，可定制 2 天',
+    desc: '按「只有 Copilot Chat / 已有 Microsoft 365 Copilot 许可」两条起点选课，覆盖全员通识、部门岗位实战、数据合规与结果核对。',
+  },
+  {
+    slug: 'copilot-studio',
+    tag: '业务 / IT',
+    title: 'Copilot Studio 企业智能体培训',
+    duration: '1 天，可定制 2 天；IT 进阶 1–2 天',
+    desc: '业务与 IT 同班分层或分班，从知识问答原型、测试问题集到连接器集成与发布权限治理。',
+  },
+  {
+    slug: 'procurement-ai',
+    tag: '采购 / 财务',
+    title: '制造业采购 AI 培训',
+    duration: '半天打底；1 天含核价拆解与数据清洗',
+    desc: '围绕报价口径统一、报价对比与异常识别、核价拆解、定点前询价与澄清清单的岗位工作坊。',
+  },
+];
+
+const mailtoHref =
+  'mailto:zhudongjer@hotmail.com?subject=' +
+  encodeURIComponent('申请机构合作资料｜机械小鸽') +
+  '&body=' +
+  encodeURIComponent('机构名称：\n联系人 / 职务：\n联系方式：\n计划合作方向或客户行业：\n希望了解的课程：\n');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '机构合作', item: 'https://powerautomate.top/partners/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '机构合作｜企业 AI 内训讲师与课程',
+    description:
+      '面向培训机构、咨询公司与企业服务渠道的合作页：讲师简介、主推课程、授课形式、课前环境核对、版权与录制说明及联系方式。',
+    url: 'https://powerautomate.top/partners/',
+  },
+];
+---
+
+<Layout
+  title="机构合作｜企业 AI 内训讲师与课程 · 机械小鸽"
+  description="机械小鸽（朱栋 Jeff）机构合作页：Microsoft 365 Copilot、Copilot Studio 与制造业采购 AI 主推课程，可转发讲师简介、授课形式、课前环境核对与版权录制说明，欢迎培训机构与咨询伙伴联系。"
+  ogImage="/images/skill-tree/og-skill-tree.jpg"
+  i18n={false}
+  jsonLd={jsonLd}
+>
+  <PortalNavbar showLang={false} />
+  <main id="main">
+    <section class="pt-hero">
+      <div class="container">
+        <nav class="pt-crumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <span>机构合作</span>
+        </nav>
+        <span class="pt-eyebrow">培训机构 · 咨询伙伴 · 企业服务渠道</span>
+        <h1>机构合作：<span class="pt-grad">企业 AI 内训讲师与课程</span></h1>
+        <p class="pt-lead">
+          面向培训机构、咨询公司与企业服务渠道，提供 Microsoft 365 Copilot、Copilot Studio 与制造业采购 AI 等课程的讲师支持与联合交付。
+          可先获取一页机构版资料，再按客户行业、许可情况与班型对齐方案。
+        </p>
+        <div class="pt-hero-actions">
+          <a class="pt-btn pt-btn-primary" href={mailtoHref}>获取机构版资料</a>
+          <a class="pt-btn pt-btn-ghost" href="/?from=partners#contact">提交合作需求</a>
+        </div>
+        <p class="pt-contact-line">
+          手机 / 微信：<a href="tel:13345818119">133 4581 8119</a>
+          <span aria-hidden="true">·</span>
+          邮箱：<a href="mailto:zhudongjer@hotmail.com">zhudongjer@hotmail.com</a>
+          <span aria-hidden="true">·</span>
+          常驻苏州，支持全国线上 / 线下交付
+        </p>
+      </div>
+    </section>
+
+    <div class="container pt-body">
+      <section class="pt-card pt-intro">
+        <div class="pt-intro-head">
+          <div>
+            <span class="pt-kicker">可转发简介</span>
+            <h2>一页说清讲师、主推方向与交付方式</h2>
+          </div>
+          <button type="button" class="pt-copy" id="copyIntro" data-copy-target="introText">复制简介</button>
+        </div>
+        <p class="pt-intro-text" id="introText">{introText}</p>
+        <ul class="pt-facts">
+          <li><strong>主讲方向：</strong>Microsoft 365 Copilot、Copilot Studio、制造业采购 AI，可衔接 Power Automate / Power BI 等课程</li>
+          <li><strong>常见班型：</strong>半天工作坊、1 天岗位实战、1–2 天进阶班、系列课与定制工作坊</li>
+          <li><strong>授课形式：</strong>线下面授、线上直播与混合式交付；可按企业租户与许可条件调整</li>
+          <li><strong>可提供资料：</strong>机构版课程简介、公开课纲样张、课前环境确认清单；课堂真实照片与视频需另行确认授权</li>
+        </ul>
+      </section>
+
+      <section class="pt-section">
+        <span class="pt-kicker">主推课程</span>
+        <h2 class="pt-h2">三门主推课，覆盖全员、智能体与采购</h2>
+        <div class="pt-course-grid">
+          {courses.map((c) => (
+            <article class="pt-course">
+              <span class="pt-tag">{c.tag}</span>
+              <h3>{c.title}</h3>
+              <p class="pt-duration">{c.duration}</p>
+              <p class="pt-desc">{c.desc}</p>
+              <div class="pt-course-links">
+                <a class="pt-course-link" href={`/courses/${c.slug}/`}>查看课程详情 →</a>
+                <a class="pt-course-cta" href={`/?course=${c.slug}&from=partners#contact`}>咨询这门课</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="pt-more">
+          完整 23 门课程目录见 <a href="/courses/">课程体系页</a>；公开体验可先看 <a href="/copilot-skill-tree/">Copilot 技能树</a>。
+        </p>
+      </section>
+
+      <section class="pt-section pt-two-col">
+        <div class="pt-card">
+          <span class="pt-kicker">合作方式</span>
+          <h2 class="pt-h2">联合交付与讲师支持</h2>
+          <ul class="pt-list">
+            <li><strong>联合交付：</strong>机构负责客户关系与组织，讲师负责课程设计、授课与课堂交付，职责与品牌露出按项目约定。</li>
+            <li><strong>讲师支持：</strong>为已有企业培训项目提供指定模块的讲师或课纲支持，具体范围一事一议。</li>
+            <li><strong>渠道合作：</strong>面向咨询公司与企业服务渠道，按客户行业与场景匹配课程，不公开机构底价或客户联系方式。</li>
+            <li><strong>联合交付与直客区分：</strong>合作需求可在提交时注明「机构合作」，便于分开统计与跟进。</li>
+          </ul>
+        </div>
+        <div class="pt-card">
+          <span class="pt-kicker">课前环境核对</span>
+          <h2 class="pt-h2">开课前先确认的 5 件事</h2>
+          <ul class="pt-list">
+            <li><strong>许可：</strong>确认 Copilot Chat、Microsoft 365 Copilot、Copilot Studio 等许可与覆盖应用。</li>
+            <li><strong>账号与环境：</strong>测试账号、Power Platform 开发 / 测试环境、课堂设备与网络。</li>
+            <li><strong>数据与权限：</strong>SharePoint / OneDrive / Teams 文件权限、DLP、敏感信息与保密要求。</li>
+            <li><strong>课堂材料：</strong>优先使用脱敏或模拟数据；使用真实数据需企业提前审批并约定保存与删除方式。</li>
+            <li><strong>班型与产出：</strong>确认人数、岗位构成、授课形式与期望成果，避免把原型演示当成生产系统。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="pt-card pt-legal">
+        <span class="pt-kicker">版权与录制</span>
+        <h2 class="pt-h2">课件、案例与录制说明</h2>
+        <ul class="pt-list">
+          <li>课程课件、练习材料与课纲的版权归讲师所有；合作项目中的使用范围、学员资料分发方式按双方书面约定。</li>
+          <li>课堂录制、直播回放、公开传播或二次剪辑需事先取得书面同意，并明确使用范围与期限。</li>
+          <li>课堂案例、学员信息与企业数据须脱敏；未经授权不公开客户名称、账号、截图或业务数据。</li>
+          <li>公开演示案例用于说明方法与课堂讲解，不代表任何具体客户的真实部署成效或效果承诺。</li>
+        </ul>
+      </section>
+
+      <div class="pt-cta">
+        <div>
+          <h2>准备一起做一个企业 AI 内训项目？</h2>
+          <p>把机构名称、客户行业、预计人数、许可情况与希望时间发来，我会先判断适配课程与交付方式。也可直接电话 / 微信沟通。</p>
+        </div>
+        <div class="pt-cta-actions">
+          <a class="pt-btn pt-btn-primary" href={mailtoHref}>获取机构版资料</a>
+          <a class="pt-btn pt-btn-light" href="/?from=partners#contact">提交合作需求</a>
+        </div>
+      </div>
+      <p class="pt-foot-note">
+        说明：统计口径参考官网公开数据（截至 2026 年 12 月）；具体合作方式、课程范围与费用以双方沟通确认与书面约定为准。
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .pt-hero {
+    padding: clamp(110px, 14vh, 148px) 0 clamp(36px, 5vw, 54px);
+    color: #fff;
+    background:
+      radial-gradient(46% 68% at 82% 22%, rgba(76, 170, 255, 0.3) 0%, rgba(10, 37, 64, 0) 70%),
+      linear-gradient(150deg, #0a2540 0%, #103b60 62%, #0f4c81 100%);
+  }
+  .pt-crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: rgba(220, 234, 247, 0.72);
+  }
+  .pt-crumb a {
+    color: #dceaf7;
+    text-decoration: none;
+  }
+  .pt-crumb a:hover {
+    text-decoration: underline;
+  }
+  .pt-eyebrow {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #bfe0ff;
+    background: rgba(156, 201, 242, 0.14);
+    border: 1px solid rgba(156, 201, 242, 0.28);
+    border-radius: 999px;
+  }
+  .pt-hero h1 {
+    margin: 16px 0 0;
+    max-width: 880px;
+    font-size: clamp(30px, 4.4vw, 48px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+  .pt-grad {
+    color: #9ed2ff;
+  }
+  .pt-lead {
+    max-width: 780px;
+    margin: 16px 0 0;
+    font-size: clamp(14.5px, 1.5vw, 16.5px);
+    line-height: 1.85;
+    color: #c6dcf0;
+  }
+  .pt-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .pt-contact-line {
+    margin: 16px 0 0;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #c6dcf0;
+  }
+  .pt-contact-line a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .pt-contact-line a:hover {
+    text-decoration: underline;
+  }
+  .pt-contact-line span {
+    margin: 0 6px;
+    color: rgba(220, 234, 247, 0.45);
+  }
+  .pt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .pt-btn-primary {
+    color: #0a4f9e;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(0, 18, 40, 0.28);
+  }
+  .pt-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 18, 40, 0.34);
+  }
+  .pt-btn-ghost {
+    color: #dceaf7;
+    border: 1.5px solid rgba(220, 234, 247, 0.4);
+  }
+  .pt-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #dceaf7;
+  }
+  .pt-btn-light {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+  }
+  .pt-btn-light:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .pt-body {
+    padding-top: clamp(28px, 4vw, 48px);
+    padding-bottom: clamp(50px, 7vw, 86px);
+  }
+  .pt-card {
+    padding: clamp(20px, 3vw, 30px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .pt-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #0a66c2;
+  }
+  .pt-intro-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .pt-intro h2,
+  .pt-h2 {
+    margin: 6px 0 0;
+    font-size: clamp(21px, 2.6vw, 28px);
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--text-1);
+  }
+  .pt-intro-text {
+    margin: 16px 0 0;
+    padding: 16px 18px;
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--text-2);
+    background: #f6f9fc;
+    border-left: 4px solid #0a66c2;
+    border-radius: 0 12px 12px 0;
+  }
+  .pt-copy {
+    flex: 0 0 auto;
+    padding: 9px 18px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0a4f9e;
+    background: #fff;
+    border: 1.5px solid #bcd4ec;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .pt-copy:hover {
+    background: #f0f7ff;
+    border-color: #0a66c2;
+  }
+  .pt-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 22px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pt-facts li {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--text-2);
+  }
+  .pt-facts strong {
+    color: var(--text-1);
+  }
+  .pt-section {
+    margin-top: clamp(30px, 4vw, 48px);
+  }
+  .pt-course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .pt-course {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .pt-tag {
+    align-self: flex-start;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0a4f9e;
+    background: #eaf3fd;
+    border-radius: 999px;
+  }
+  .pt-course h3 {
+    margin: 12px 0 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--text-1);
+  }
+  .pt-duration {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0a66c2;
+  }
+  .pt-desc {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--text-2);
+  }
+  .pt-course-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: auto;
+    padding-top: 16px;
+  }
+  .pt-course-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0a66c2;
+    text-decoration: none;
+  }
+  .pt-course-link:hover {
+    text-decoration: underline;
+  }
+  .pt-course-cta {
+    display: inline-flex;
+    padding: 8px 15px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    background: #0a66c2;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .pt-course-cta:hover {
+    background: #084f98;
+  }
+  .pt-more {
+    margin: 16px 0 0;
+    font-size: 13.5px;
+    color: var(--text-2);
+  }
+  .pt-more a {
+    color: #0a66c2;
+    font-weight: 600;
+  }
+  .pt-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pt-two-col .pt-h2 {
+    font-size: clamp(19px, 2.2vw, 23px);
+  }
+  .pt-list {
+    margin: 14px 0 0;
+    padding-left: 20px;
+  }
+  .pt-list li {
+    margin: 8px 0;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--text-2);
+  }
+  .pt-list strong {
+    color: var(--text-1);
+  }
+  .pt-legal {
+    margin-top: 16px;
+  }
+  .pt-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: clamp(30px, 4vw, 46px);
+    padding: clamp(22px, 3vw, 32px);
+    color: #fff;
+    background: linear-gradient(135deg, #0a2540 0%, #0f4c81 100%);
+    border-radius: 20px;
+  }
+  .pt-cta h2 {
+    margin: 0;
+    font-size: clamp(20px, 2.6vw, 26px);
+    font-weight: 800;
+  }
+  .pt-cta p {
+    max-width: 620px;
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #c6dcf0;
+  }
+  .pt-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pt-foot-note {
+    margin: 18px 0 0;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--text-3);
+  }
+  @media (max-width: 900px) {
+    .pt-course-grid {
+      grid-template-columns: 1fr;
+    }
+    .pt-facts,
+    .pt-two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .pt-cta .pt-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const copyBtn = document.getElementById('copyIntro');
+  const intro = document.getElementById('introText');
+  if (copyBtn && intro) {
+    copyBtn.addEventListener('click', async () => {
+      const text = intro.textContent || '';
+      const original = copyBtn.dataset.label || copyBtn.textContent || '复制简介';
+      copyBtn.dataset.label = original;
+      const done = () => {
+        copyBtn.textContent = '已复制 ✓';
+        window.setTimeout(() => {
+          if (copyBtn.isConnected) copyBtn.textContent = original;
+        }, 1600);
+      };
+      try {
+        await navigator.clipboard.writeText(text);
+        done();
+        return;
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) {
+          done();
+          return;
+        }
+      } catch (e) {}
+      window.prompt('请手动复制以下简介', text);
+    });
+  }
+</script>

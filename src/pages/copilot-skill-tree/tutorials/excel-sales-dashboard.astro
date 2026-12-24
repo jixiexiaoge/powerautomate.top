@@ -1,0 +1,205 @@
+---
+import ArticlePage from '../../../components/ArticlePage.astro';
+import TutorialExtras from '../../../components/TutorialExtras.astro';
+import { caseById } from '../../../data/skill-tree-cases';
+
+const c = caseById.sales;
+const url = 'https://powerautomate.top' + c.tutorial;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: 'Copilot 技能树', item: 'https://powerautomate.top/copilot-skill-tree/' },
+      { '@type': 'ListItem', position: 3, name: '如何用 Excel Copilot 做可交互销售看板', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: '如何用 Excel Copilot 做可交互销售看板',
+    description:
+      '用 Excel Copilot 或 Microsoft 365 Copilot 把虚构的区域销售数据做成一页可交互销售看板：区域筛选、实际/目标/达成率指标卡、100% 目标竖线与进度条，附可复制提示词、核对方法及许可说明。',
+    image: 'https://powerautomate.top/images/skill-tree/result-sales.webp',
+    author: {
+      '@type': 'Person',
+      name: '朱栋（Jeff Zhu）',
+      alternateName: '机械小鸽',
+      jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP',
+      url: 'https://powerautomate.top/aboutjeff/',
+    },
+    publisher: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    inLanguage: 'zh-CN',
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    mainEntityOfPage: url,
+  },
+];
+---
+
+<ArticlePage
+  title="如何用 Excel Copilot 做可交互销售看板｜虚构样例与可复制提示词 · 机械小鸽"
+  description="用 Excel Copilot 或 Microsoft 365 Copilot 把虚构区域销售数据做成一页可交互销售看板：区域筛选、实际销售/销售目标/达成率指标卡、100% 目标竖线，附可复制提示词、核对方法，以及需要什么许可证、入口没开怎么办。"
+  keywords="Excel Copilot 销售看板,Excel Copilot 教程,Copilot 做看板,交互式销售看板 HTML,销售达成率 看板,Microsoft 365 Copilot Excel,朱栋,机械小鸽"
+  category="销售看板"
+  crumbParentLabel="Copilot 技能树"
+  crumbParentHref="/copilot-skill-tree/"
+  h1="如何用 Excel Copilot 做可交互销售看板"
+  lead="三个区域、两组数字：实际销售与目标。用虚构数据让 Excel Copilot 先算清达成率口径，再生成一页能按区域筛选、切换后指标同步重算的销售看板。"
+  date="2026-12-19"
+  readMins={6}
+  ogImage="/images/skill-tree/og-skill-tree.jpg"
+  jsonLd={jsonLd}
+  i18n={false}
+>
+  <figure class="tut-figure">
+    <img
+      src="/images/skill-tree/result-sales.webp"
+      alt="区域销售简报结果示意：实际销售 300、销售目标 330、达成率 90.9%，以及华东、华南、华北三个区域的进度条"
+      width="960"
+      height="560"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption>结果示意 · 使用虚构区域销售数据生成的看板，不指代任何实际业务数据。</figcaption>
+  </figure>
+
+  <h2>你将得到什么</h2>
+  <p>
+    一页可交互的销售看板：顶部三张指标卡<strong>实际销售、销售目标、达成率</strong>；一个区域筛选（全部 / 华东 / 华南 / 华北）；下方每个区域显示「实际 / 目标」、达成率与进度条，并用竖线标出 100% 目标；达成率 ≥ 100% 用绿色，低于 100% 用蓝色。
+  </p>
+  <p>
+    你可以让 Copilot 在 Microsoft 365 Copilot 环境中输出一个单独的 HTML 文件（下载后浏览器直接打开），也可以把同样的口径落到 Excel 的数据透视表 + 切片器里。两条路都要先确认一件事：<strong>达成率 = 所选区域实际销售合计 ÷ 目标合计</strong>，不是把各行达成率做平均。
+  </p>
+
+  <h2>虚构样例数据</h2>
+  <div class="art-table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>区域</th>
+          <th>实际销售（万元）</th>
+          <th>销售目标（万元）</th>
+          <th>达成率</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>华东</td>
+          <td>126</td>
+          <td>120</td>
+          <td>105.0%（绿色）</td>
+        </tr>
+        <tr>
+          <td>华南</td>
+          <td>96</td>
+          <td>120</td>
+          <td>80.0%（蓝色）</td>
+        </tr>
+        <tr>
+          <td>华北</td>
+          <td>78</td>
+          <td>90</td>
+          <td>86.7%（蓝色）</td>
+        </tr>
+        <tr>
+          <td><strong>全部区域</strong></td>
+          <td><strong>300</strong></td>
+          <td><strong>330</strong></td>
+          <td><strong>90.9%（距目标差 30）</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>数据全部虚构，单位万元；真实场景请改用脱敏或模拟数据。注意区域筛选后的达成率要按筛选后的合计重新相除，例如只看华东是 126 ÷ 120 = 105.0%。</p>
+
+  <h2>操作步骤</h2>
+  <ol>
+    <li>
+      <strong>在 Excel 建表：</strong>新建工作簿，输入三列「区域 / 实际销售 / 销售目标」并插入表格（Ctrl+T），保存到 OneDrive 或 SharePoint 并开启自动保存——这是许多 Copilot in Excel 功能的前提，具体以当前版本提示为准。
+    </li>
+    <li>
+      <strong>先让 Excel Copilot 对齐口径：</strong>打开 Copilot 窗格，让它先列出计算公式与校验结果：合计、达成率保留一位小数、100% 目标线、颜色阈值。确认口径正确后再生成看板。
+    </li>
+    <li>
+      <strong>生成单文件 HTML 看板：</strong>在支持生成文件的 Microsoft 365 Copilot 入口（如 Copilot Chat / 应用内代理）中粘贴下方提示词和虚构数据，让它输出单个 HTML 文件（样式与脚本都写在文件内）。下载后用浏览器打开，切换区域验证指标同步重算。技能树里的「销售看板」案例体验就是同款虚构示例，可以先直接试。
+    </li>
+    <li>
+      <strong>如果只能留在 Excel 里：</strong>让 Copilot 基于数据透视表或公式生成一页看板，再插入「区域」切片器实现联动；如果它只给出公式建议，逐条确认后手工套用即可，核对标准与 HTML 版相同。
+    </li>
+    <li>
+      <strong>发布前检查共享范围：</strong>生成的 HTML 文件不包含真实客户数据；如果要发到 SharePoint 或内网，先确认站点权限与数据使用策略。
+    </li>
+  </ol>
+
+  <h2>可复制提示词</h2>
+  <div class="tut-prompt">
+    <div class="tut-prompt-head">
+      <strong>销售看板 · 可复制提示词</strong>
+      <button type="button" class="tut-copy" data-copy-prompt="tutPrompt">复制提示词</button>
+    </div>
+    <pre id="tutPrompt">{c.prompt}</pre>
+  </div>
+
+  <h2>怎么核对结果</h2>
+  <div class="tut-verify">
+    <ul>
+      <li><strong>全部区域：</strong>实际 126 + 96 + 78 = 300，目标 120 + 120 + 90 = 330，达成率 300 ÷ 330 = 90.9%，距目标还差 30 万元。</li>
+      <li><strong>单区域：</strong>华东 126 ÷ 120 = 105.0%（绿色）；华南 96 ÷ 120 = 80.0%（蓝色）；华北 78 ÷ 90 = 86.7%（蓝色）。</li>
+      <li><strong>筛选会重算：</strong>切换任一区域后，三张指标卡、下方条目与进度条同步变化，不是只隐藏行、指标仍停留在全部区域。</li>
+      <li><strong>口径写清楚：</strong>页脚注明「达成率 = 所选区域实际销售合计 ÷ 目标合计」；不要用各区域达成率的简单平均（(105+80+86.7)÷3 = 90.6%，与 90.9% 不同）。</li>
+      <li><strong>目标线正确：</strong>进度条的 100% 竖线位置固定，超出目标的华东进度条可以越过竖线。</li>
+    </ul>
+  </div>
+
+  <h2>需要什么许可证？入口没开怎么办</h2>
+  <div class="tut-lic">
+    <h3>需要什么许可证</h3>
+    <ul>
+      <li><strong>在 Excel 内使用 Copilot：</strong>需要 Microsoft 365 Copilot 许可；建议工作簿保存在 OneDrive 或 SharePoint 并开启自动保存，可用功能以当前 Excel 版本与企业租户设置为准。</li>
+      <li><strong>用 Copilot 生成单文件 HTML 看板：</strong>取决于你使用的入口（Microsoft 365 Copilot 应用、Copilot Chat 或组织内已启用的代理）是否支持文件生成与下载；部分能力需要管理员启用，具体以企业租户为准。</li>
+      <li><strong>Copilot Chat：</strong>符合条件的 Microsoft 365 商业或企业订阅通常提供工作版 Copilot Chat，可粘贴数据与提示词生成 HTML 文本，再保存为 .html 打开；可用范围以企业租户和微软当前方案为准。</li>
+    </ul>
+    <h3>入口没开或没有许可怎么办</h3>
+    <ul>
+      <li><strong>先用公开示例讲清楚口径：</strong>直接打开技能树里的「销售看板」案例体验，切换区域观察指标变化，用于内部对齐需求或培训预热。</li>
+      <li><strong>Excel 手工兜底：</strong>用 SUMIFS 计算所选区域的实际与目标，达成率 = 两者相除；用数据透视表 + 切片器做区域联动，用条件格式设置 ≥100% 绿色。做好一版模板后，等 Copilot 入口可用再让它按模板扩展。</li>
+      <li><strong>培训建议：</strong>如果团队还没有 Microsoft 365 Copilot 许可，可先从 <a href="/courses/microsoft-365-copilot/">Microsoft 365 Copilot 企业内训</a>页面确认起点，或先上「Copilot Chat 企业全员入门」半天课；有许可后再练 Excel、Power BI 的岗位看板场景。</li>
+    </ul>
+  </div>
+
+  <h2>回到技能树继续查</h2>
+  <div class="art-link-grid">
+    <a href="/copilot-skill-tree/#skill-17-2">
+      <strong>技能树节点：HTML 看板 · 销售简报</strong>
+      <span>课堂进阶 · 查看适用场景与权限条件</span>
+    </a>
+    <a href="/copilot-skill-tree/#case-sales">
+      <strong>在技能树中体验销售看板</strong>
+      <span>切换区域，指标与进度条同步重算</span>
+    </a>
+    <a href="/courses/microsoft-365-copilot/">
+      <strong>Microsoft 365 Copilot 企业内训</strong>
+      <span>按岗位准备脱敏材料，现场练 Excel 与汇报场景</span>
+    </a>
+    <a href="/copilot-skill-tree/tutorials/weekly-report/">
+      <strong>下一篇：用 Copilot 整理项目周报</strong>
+      <span>邮件、会议纪要与任务清单整理成可追溯周报</span>
+    </a>
+  </div>
+
+  <div class="tut-team">
+    <div>
+      <h3>给团队做一场同类实训</h3>
+      <p>用贵司脱敏的销售数据或费用明细，现场做出可交互看板与核对方法，带走可复用模板。</p>
+    </div>
+    <div class="tut-team-actions">
+      <a class="tut-team-btn" href="/?course=microsoft-365-copilot&from=tutorial-sales#contact">获取企业内训方案</a>
+      <a class="tut-team-link" href="/courses/microsoft-365-copilot/">查看对应课程 →</a>
+    </div>
+  </div>
+</ArticlePage>
+
+<TutorialExtras />

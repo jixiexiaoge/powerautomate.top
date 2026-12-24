@@ -1,0 +1,321 @@
+---
+import CourseLanding from '../../components/CourseLanding.astro';
+import CourseSample from '../../components/CourseSample.astro';
+
+const faqs = [
+  {
+    q: '只有 Copilot Chat，没有 Microsoft 365 Copilot 许可，能先培训吗？',
+    a: '可以。只有 Copilot Chat 时，建议从「Copilot Chat 企业全员入门」（半天）开始，重点练提示词四要素、任务拆解、结果核对与数据合规；岗位任务以聊天方式完成，产出以文本、表格草稿、会议纪要、分析摘要为主。后续企业有 Microsoft 365 Copilot 许可，再补岗位实战课。',
+  },
+  {
+    q: '在 Word、Excel、PowerPoint、Outlook、Teams 里用 Copilot，需要什么许可？',
+    a: '在 Microsoft 365 应用内使用 Copilot 需要对应的 Microsoft 365 Copilot 许可；具体可用应用、功能与额度以企业租户和微软当前许可方案为准。课前会和你确认许可覆盖范围、账号与数据权限，再决定课堂操练内容。',
+  },
+  {
+    q: '业务同事零基础能上吗？',
+    a: '可以。课程不要求写代码或技术背景，建议带自己岗位的脱敏材料（如费用明细、合同模板、会议记录、项目排期），课上直接用来练，学完知道回到岗位怎么继续用。',
+  },
+  {
+    q: 'Microsoft 365 Copilot 和 Copilot Studio 课程有什么区别？',
+    a: 'Microsoft 365 Copilot 主要面向个人与部门的办公提效，覆盖邮件、文档、表格、会议与协作；Copilot Studio 面向企业知识问答智能体与业务流程集成，需要设计主题、知识库、工具与发布权限。两者可以组合成 2 天课程或系列课。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '课程体系', item: 'https://powerautomate.top/courses/' },
+      { '@type': 'ListItem', position: 3, name: 'Microsoft 365 Copilot 企业内训', item: 'https://powerautomate.top/courses/microsoft-365-copilot/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'Microsoft 365 Copilot 企业内训',
+    description: '面向全员与财务、法务、采购、HR、项目管理等岗位的 Microsoft 365 Copilot 企业内训，讲清 Copilot Chat 与 Microsoft 365 Copilot 的许可区别、课时安排、课堂成果、账号与数据权限要求，并包含脱敏课堂案例。',
+    provider: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    instructor: { '@type': 'Person', name: '朱栋（Jeff Zhu）', jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP' },
+    inLanguage: 'zh-CN',
+    url: 'https://powerautomate.top/courses/microsoft-365-copilot/',
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: ['onsite', 'online'],
+      courseWorkload: 'PT6H',
+      location: '企业现场 / 线上',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const meta = [
+  { label: '适合对象', value: '企业全员 / 业务与职能部门 / 管理层' },
+  { label: '建议时长', value: '半天入门；岗位实战 1 天，可定制 2 天' },
+  { label: '交付形式', value: '线下 / 线上 / 混合，建议 20–30 人一班' },
+  { label: '课前确认', value: 'Microsoft 365 与 Copilot 许可、账号和数据权限' },
+];
+---
+
+<CourseLanding
+  title="Microsoft 365 Copilot 企业内训｜全员与部门怎么选、需要什么许可"
+  description="Microsoft 365 Copilot 企业内训：讲清 Copilot Chat 与 Microsoft 365 Copilot 的许可区别，面向全员与财务、法务、采购、HR 等岗位，提供半天到 2 天课程组合、课堂成果、账号权限要求与脱敏课堂案例。"
+  keywords="Microsoft 365 Copilot 企业内训,Copilot 培训,M365 Copilot 许可,Copilot Chat 企业培训,全员 AI 培训,部门岗位 Copilot 实战,朱栋,机械小鸽"
+  h1="Microsoft 365 Copilot 企业内训"
+  lead="全员与部门怎么选、需要什么许可、课堂上能带走什么 —— 这一页按「起点、课时、成果、权限」说清楚，方便你判断该从哪门课开始。"
+  meta={meta}
+  jsonLd={jsonLd}
+>
+  <section class="cl-section" id="fit">
+    <div class="cl-wrap">
+      <span class="cl-kicker">先看起点</span>
+      <h2 class="cl-h2">只有 Copilot Chat，还是已经有 Microsoft 365 Copilot 许可？</h2>
+      <p class="cl-p">
+        两种情况的课程设计不一样：前者先把全员「会用、会核对、守住合规边界」这件事做成习惯；后者再把 Word、Excel、PowerPoint、Outlook、Teams、SharePoint 里的岗位任务逐个练熟。不确定企业当前许可情况，可以在需求里说明，我们先帮你判断。
+      </p>
+
+      <div class="cl-grid-2">
+        <div class="cl-card">
+          <span class="cl-card-tag">起点 A · 只有 Copilot Chat 或部分可用</span>
+          <h3>先做全员通识与岗位提示词</h3>
+          <p>
+            推荐「Copilot Chat 企业全员入门」半天课：讲清生成式 AI 能做什么、边界在哪里，练「角色 + 任务 + 背景 + 格式」的提示词结构，再用邮件撰写、文档摘要、会议纪要、表格分析等高频任务做当堂练习。
+          </p>
+          <ul class="cl-list">
+            <li>适合：全员、零技术基础，或还没采购 Microsoft 365 Copilot 许可的团队</li>
+            <li>产出：岗位提示词清单、结果核对清单、数据合规红线</li>
+            <li>后续：有许可后再衔接岗位实战或部门工作坊</li>
+          </ul>
+        </div>
+        <div class="cl-card">
+          <span class="cl-card-tag">起点 B · 已有 Microsoft 365 Copilot 许可</span>
+          <h3>直接做岗位场景实战</h3>
+          <p>
+            推荐「Microsoft 365 Copilot 智能办公与协作实战」1 天课（可定制 2 天）：按部门与岗位准备真实脱敏材料，在 Word、Excel、PowerPoint、Outlook、Teams、SharePoint 里练工作场景，而不是只看演示。
+          </p>
+          <ul class="cl-list">
+            <li>适合：财务、法务、采购、HR、项目管理等业务与职能团队</li>
+            <li>产出：岗位提示词模板、课堂练习成果与核对方法</li>
+            <li>课前：核对许可覆盖的应用、租户账号与数据访问权限</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="curriculum">
+    <div class="cl-wrap">
+      <span class="cl-kicker">课程与课时</span>
+      <h2 class="cl-h2">四级课程，按对象与深度组合</h2>
+      <p class="cl-p">
+        下面四门课都来自 2027 版课程体系，可按团队岗位、基础和预算组合成半天、1 天或 2 天的内训。
+      </p>
+      <div class="cl-table-wrap">
+        <table class="cl-table">
+          <thead>
+            <tr>
+              <th>课程</th>
+              <th>适合谁</th>
+              <th>建议时长</th>
+              <th>课堂任务示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Copilot Chat 企业全员入门</strong></td>
+              <td>企业全员、零基础学员</td>
+              <td>半天（3 小时）</td>
+              <td>邮件撰写、文档摘要、会议纪要、表格分析；提示词四要素；数据合规与结果核对</td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft 365 Copilot 智能办公与协作实战</strong></td>
+              <td>业务与职能部门：财务、法务、采购、HR、项目管理等</td>
+              <td>1 天，可定制 2 天</td>
+              <td>用企业脱敏材料做报表分析与对账、合同审阅、报价对比、JD 与员工沟通、项目排期与复盘</td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft 365 Copilot 进阶与部门场景工作坊</strong></td>
+              <td>已用过 Copilot 的部门骨干、需要跨文件协作的团队</td>
+              <td>1 天，可定制 2 天</td>
+              <td>跨文件分析、部门知识查找、Teams / SharePoint 协作、与现有流程的衔接</td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft 365 Copilot 管理层 AI 效能工作坊</strong></td>
+              <td>管理层、部门负责人</td>
+              <td>半天至 1 天</td>
+              <td>典型场景判断、试点优先级、推广路径与风险边界；形成部门 AI 场景清单</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cl-p" style="margin-top:14px;font-size:13px;color:var(--text-3);">
+        完整课程目录与选课路径见 <a href="/courses/">课程体系页</a>；本页只展开 Microsoft 365 Copilot 相关的课程。
+      </p>
+    </div>
+  </section>
+
+  <section class="cl-section" id="outcome">
+    <div class="cl-wrap">
+      <span class="cl-kicker">学员收获</span>
+      <h2 class="cl-h2">课堂上能带走什么</h2>
+      <ul class="cl-list">
+        <li><strong>岗位提示词模板：</strong>围绕邮件、会议、文档、表格、合同审阅等高频任务，沉淀自己岗位可直接改用的提示词。</li>
+        <li><strong>一个真实的课堂练习成果：</strong>例如邮件草稿、会议纪要、分析摘要、报价对比表；具体成果按账号权限、许可条件与班型约定，不默认每人独立交付自动化系统。</li>
+        <li><strong>结果核对与引用溯源习惯：</strong>知道哪些输出必须人工复核、如何检查引用来源、如何避免把不确定的内容直接发给客户或管理层。</li>
+        <li><strong>数据合规与权限清单：</strong>了解 Copilot 可访问的数据边界、共享链接风险、敏感信息处理和对外发送注意事项。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cl-section" id="skill-tree">
+    <div class="cl-wrap">
+      <span class="cl-kicker">免费先试</span>
+      <h2 class="cl-h2">先看看 M365 Copilot 能做什么：Copilot 技能树</h2>
+      <p class="cl-p">
+        24 个工具、100 项企业实战场景的思维导图；做周报、采购比价、销售看板 3 个虚构案例可以直接在线体验，复制提示词，再看教程和核对方法。
+      </p>
+      <div class="cl-grid-2">
+        <a class="cl-card" href="/copilot-skill-tree/">
+          <span class="cl-card-tag">技能树 · 24 个工具 / 100 项技能</span>
+          <h3>打开 Copilot 技能树 →</h3>
+          <p>按任务找技能、按模块浏览，红心「课堂进阶」标注讲师在课堂重点展开的内容。</p>
+        </a>
+        <a class="cl-card" href="/copilot-skill-tree/#try">
+          <span class="cl-card-tag">3 个可试案例 · 虚构样例</span>
+          <h3>直接体验：做周报 / 采购比价 / 销售看板 →</h3>
+          <p>在线切换筛选或拖动运费，复制提示词，查看核对要点与许可说明。</p>
+        </a>
+      </div>
+      <p class="cl-p" style="margin-top:14px;">
+        配套教程：<a href="/copilot-skill-tree/tutorials/excel-sales-dashboard/">Excel Copilot 销售看板</a> ·
+        <a href="/copilot-skill-tree/tutorials/weekly-report/">邮件与会议纪要整理周报</a> ·
+        <a href="/copilot-skill-tree/tutorials/supplier-quote-comparison/">供应商报价对比</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="requirements">
+    <div class="cl-wrap">
+      <span class="cl-kicker">账号与权限</span>
+      <h2 class="cl-h2">上课前需要确认的 5 件事</h2>
+      <ul class="cl-list">
+        <li><strong>许可：</strong>企业 Microsoft 365 许可类型，以及是否有 Microsoft 365 Copilot 许可、覆盖了哪些应用。</li>
+        <li><strong>Copilot Chat 可用性：</strong>学员账号能否访问 Copilot Chat，组织的数据保护与 AI 使用策略是否已开启。</li>
+        <li><strong>数据权限：</strong>SharePoint / OneDrive / Teams 的文件权限是否清晰；Copilot 只会访问该用户本来就有权限的内容。</li>
+        <li><strong>合规边界：</strong>DLP、敏感信息标签、对外共享限制、客户数据与供应商报价等保密要求。</li>
+        <li><strong>课堂环境：</strong>建议使用脱敏或模拟材料；如使用企业真实数据，需提前审批并确认保存范围；准备好测试账号和备用设备。</li>
+      </ul>
+    </div>
+  </section>
+
+  <CourseSample
+    slug="microsoft-365-copilot"
+    from="course-m365"
+    title="Microsoft 365 Copilot 企业内训"
+    meta={[
+      { label: '适合对象', value: '全员与业务部门（财务、法务、采购、HR、项目管理等）' },
+      { label: '建议时长', value: '半天 / 1 天，可定制 2 天' },
+      { label: '许可前提', value: 'Copilot Chat 或 Microsoft 365 Copilot，按起点选课' },
+    ]}
+    modules={[
+      '起点判断：Copilot Chat 与 Microsoft 365 Copilot 的区别与适用场景',
+      '全员通识：提示词四要素，邮件、摘要、会议纪要与表格分析',
+      '岗位实战：Word、Excel、PowerPoint、Outlook、Teams 与 SharePoint 协作',
+      '进阶与管理：跨文件分析、部门知识查找与管理层 AI 效能工作坊',
+    ]}
+    requirements={[
+      '企业 Microsoft 365 许可类型，以及 Copilot Chat / Microsoft 365 Copilot 是否可用',
+      '学员账号可访问的产品与需要演练的应用（Outlook、Teams、Excel、SharePoint 等）',
+      '文件与数据权限是否清晰（SharePoint / OneDrive / Teams 共享范围）',
+      '数据合规边界：DLP、敏感信息标签、对外共享限制与保密要求',
+      '课堂建议使用脱敏或模拟材料，并准备测试账号与备用设备',
+    ]}
+    outcome="岗位提示词模板、邮件/会议纪要/分析摘要等课堂练习成果，以及结果核对与引用溯源清单；具体成果按账号权限、许可条件与班型约定。"
+  />
+
+  <section class="cl-section" id="case">
+    <div class="cl-wrap">
+      <span class="cl-kicker">脱敏案例</span>
+      <h2 class="cl-h2">课堂案例：制造企业财务与采购岗位实战</h2>
+      <div class="cl-case">
+        <h3>背景（应企业要求匿名，情节已做脱敏改写）</h3>
+        <p>
+          某制造企业组织财务与采购两个岗位约 25 人参加 1 天 Microsoft 365 Copilot 内训，企业已有 Microsoft 365 Copilot 许可。课前确认了账号、许可范围与数据权限，课堂使用脱敏的费用明细、供应商报价单和会议记录。
+        </p>
+        <ul class="cl-list">
+          <li><strong>财务组：</strong>用 Excel 与 Copilot 梳理费用明细、做差异分析，并把分析结果整理成一页管理层摘要；同时检查引用单元格与口径是否一致。</li>
+          <li><strong>采购组：</strong>把 3 家供应商的报价按含税、运费、MOQ、交期统一口径，用 Copilot 辅助找出缺项与需要追问的问题，形成一份比价摘要与澄清清单。</li>
+          <li><strong>通用任务：</strong>用 Outlook / Teams 练习会议纪要、跟进邮件与任务拆解，设置人工复核节点。</li>
+          <li><strong>课堂产出：</strong>岗位提示词清单、费用分析摘要、供应商比价摘要与追问清单。</li>
+        </ul>
+        <p class="cl-case-note">
+          说明：本案例为课堂练习场景的脱敏改写，不指代具体企业；课堂产出不代表实际经营结果或效率承诺，实际效果取决于数据质量、许可配置、流程设计与课后使用。
+        </p>
+      </div>
+      <p class="cl-p" style="margin-top:16px;">
+        采购岗位还想进一步练报价对比、核价与定点前询价，可以看 <a href="/courses/procurement-ai/">制造业采购 AI 培训</a>。
+      </p>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="faq">
+    <div class="cl-wrap">
+      <span class="cl-kicker">常见问题</span>
+      <h2 class="cl-h2">关于 Microsoft 365 Copilot 企业内训</h2>
+      <div class="cl-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section" id="related">
+    <div class="cl-wrap">
+      <span class="cl-kicker">相关课程与文章</span>
+      <h2 class="cl-h2">继续了解</h2>
+      <div class="cl-related">
+        <a href="/courses/#copilot-chat">
+          <strong>Copilot Chat 企业全员入门</strong>
+          <span>半天全员通识课，适合还没有 Copilot 许可的团队</span>
+        </a>
+        <a href="/courses/copilot-studio/">
+          <strong>Copilot Studio 企业智能体培训</strong>
+          <span>业务人员与 IT 怎么学、发布与权限要求</span>
+        </a>
+        <a href="/courses/procurement-ai/">
+          <strong>制造业采购 AI 培训</strong>
+          <span>报价对比、核价与定点前询价实战工作坊</span>
+        </a>
+        <a href="/insights/copilot-chat-training/">
+          <strong>文章：只有 Copilot Chat，企业培训怎么安排？</strong>
+          <span>许可有限时的培训路径、课时与课堂任务设计</span>
+        </a>
+        <a href="/courses/">
+          <strong>完整 23 门课程与选课指南</strong>
+          <span>9 大系列、6 条选课路径与 5 大业务场景</span>
+        </a>
+        <a href="/cases/copilot-studio/">
+          <strong>Copilot 企业案例库</strong>
+          <span>10 个企业智能体场景与 39 张知识卡</span>
+        </a>
+        <a href="/copilot-skill-tree/">
+          <strong>Microsoft 365 Copilot 技能树</strong>
+          <span>24 个工具、100 项技能与 3 个可体验案例</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</CourseLanding>

@@ -1,0 +1,140 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortalNavbar from '../../components/PortalNavbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const articles = [
+  {
+    href: '/insights/copilot-chat-training/',
+    tag: 'Copilot Chat',
+    title: '只有 Copilot Chat，企业培训怎么安排？',
+    desc: '许可还没买全时培训怎么做：培训目标、半天课程时间表、四个高频任务、成果边界，以及后续升级到 Microsoft 365 Copilot 的路径。',
+    date: '2026-12-15',
+    mins: 6,
+  },
+  {
+    href: '/insights/copilot-studio-training/',
+    tag: 'Copilot Studio',
+    title: 'Copilot Studio 培训：业务人员和 IT 应该分班吗？',
+    desc: '用人数、目标、是否接入业务系统三个条件判断分班或同班分层，并给出 1 天课程安排、课前准备清单与常见误区。',
+    date: '2026-12-15',
+    mins: 7,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '文章', item: 'https://powerautomate.top/insights/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '企业 AI 培训文章',
+    itemListElement: articles.map((a, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: 'https://powerautomate.top' + a.href,
+      name: a.title,
+    })),
+  },
+];
+---
+
+<Layout
+  title="企业 AI 培训文章｜Copilot Chat 与 Copilot Studio 课程设计"
+  description="关于企业 AI 培训与课程设计的中文文章：只有 Copilot Chat 时如何排课、Copilot Studio 培训业务人员与 IT 是否分班，以及课时、成果边界和课前准备建议。"
+  keywords="企业 AI 培训文章,Copilot Chat 培训,Copilot Studio 培训,企业内训课程设计,AI 培训讲师,朱栋,机械小鸽"
+  jsonLd={jsonLd}
+>
+  <PortalNavbar />
+  <main id="main" class="ins-page">
+    <section class="ins-hero">
+      <div class="ins-wrap">
+        <nav class="ins-crumb" aria-label="面包屑">
+          <a href="/">首页</a><span aria-hidden="true">/</span><span>文章</span>
+        </nav>
+        <span class="ins-eyebrow">企业 AI 培训 · 课程设计笔记</span>
+        <h1 class="ins-title">先在页面里把问题想清楚，<span>再决定要不要聊</span></h1>
+        <p class="ins-lead">这里记录企业在选择 Copilot 与 Power Platform 培训时最常问的问题：许可不全怎么排课、业务和 IT 要不要分班、课时和课堂成果怎么约定。</p>
+      </div>
+    </section>
+    <section class="ins-list">
+      <div class="ins-wrap">
+        <div class="ins-grid">
+          {articles.map((a) => (
+            <a class="ins-card" href={a.href}>
+              <span class="ins-tag">{a.tag}</span>
+              <h2>{a.title}</h2>
+              <p>{a.desc}</p>
+              <span class="ins-meta">更新于 {a.date} · 约 {a.mins} 分钟阅读</span>
+              <span class="ins-more">阅读全文 →</span>
+            </a>
+          ))}
+        </div>
+        <div class="ins-more-links">
+          <span>想直接看课程？</span>
+          <a href="/courses/">课程体系与选课指南</a>
+          <a href="/courses/microsoft-365-copilot/">Microsoft 365 Copilot 企业内训</a>
+          <a href="/courses/copilot-studio/">Copilot Studio 企业智能体培训</a>
+          <a href="/courses/procurement-ai/">制造业采购 AI 培训</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .ins-page { background: var(--bg); }
+  .ins-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .ins-hero {
+    padding: 140px 0 52px;
+    color: #fff;
+    background: linear-gradient(135deg, #06233f 0%, #0a4173 58%, #0a66c2 100%);
+  }
+  .ins-crumb { display: flex; gap: 8px; margin-bottom: 20px; font-size: 13px; color: rgba(255,255,255,0.72); }
+  .ins-crumb a { color: rgba(255,255,255,0.88); text-decoration: none; }
+  .ins-crumb a:hover { color: #fff; text-decoration: underline; }
+  .ins-eyebrow {
+    display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    color: #d9f0ff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  }
+  .ins-title {
+    margin: 14px 0 12px; font-size: clamp(28px, 4.4vw, 42px); font-weight: 800; line-height: 1.25; letter-spacing: -0.02em;
+  }
+  .ins-title span { color: #9fe0ff; }
+  .ins-lead { max-width: 720px; font-size: clamp(15px, 1.8vw, 17px); line-height: 1.85; color: rgba(255,255,255,0.86); }
+  .ins-list { padding: 48px 0 72px; }
+  .ins-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .ins-card {
+    display: flex; flex-direction: column; gap: 10px; padding: 24px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    text-decoration: none; box-shadow: var(--shadow-sm);
+    transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+  }
+  .ins-card:hover { transform: translateY(-4px); border-color: var(--brand-2); box-shadow: var(--shadow-md); }
+  .ins-tag {
+    align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    color: var(--brand-1); background: var(--brand-grad-soft);
+  }
+  .ins-card h2 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.45; color: var(--text-1); }
+  .ins-card p { flex: 1; margin: 0; font-size: 14px; line-height: 1.8; color: var(--text-3); }
+  .ins-meta { font-size: 12px; color: var(--text-4); }
+  .ins-more { font-size: 13.5px; font-weight: 700; color: var(--brand-1); }
+  .ins-more-links {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+    margin-top: 30px; padding: 18px 20px; font-size: 13.5px; color: var(--text-3);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  }
+  .ins-more-links a { color: var(--brand-1); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .ins-hero { padding: 112px 0 40px; }
+    .ins-wrap { padding: 0 18px; }
+    .ins-grid { grid-template-columns: 1fr; }
+  }
+</style>

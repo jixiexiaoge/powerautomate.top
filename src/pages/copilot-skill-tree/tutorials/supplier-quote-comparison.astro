@@ -1,0 +1,201 @@
+---
+import ArticlePage from '../../../components/ArticlePage.astro';
+import TutorialExtras from '../../../components/TutorialExtras.astro';
+import { caseById } from '../../../data/skill-tree-cases';
+
+const c = caseById.quote;
+const url = 'https://powerautomate.top' + c.tutorial;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: 'Copilot 技能树', item: 'https://powerautomate.top/copilot-skill-tree/' },
+      { '@type': 'ListItem', position: 3, name: 'Copilot 做供应商报价对比', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Copilot 做供应商报价对比：别把缺失运费当成零',
+    description:
+      '用 Copilot 对比两家供应商报价：按含税单价 × 数量 + 运费 + 其他费用统一口径，缺失项标注「未提供」而不是按 0 计算。含虚构样例、可复制提示词、核对方法与许可说明。',
+    image: 'https://powerautomate.top/images/skill-tree/result-quote.webp',
+    author: {
+      '@type': 'Person',
+      name: '朱栋（Jeff Zhu）',
+      alternateName: '机械小鸽',
+      jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP',
+      url: 'https://powerautomate.top/aboutjeff/',
+    },
+    publisher: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    inLanguage: 'zh-CN',
+    datePublished: '2026-12-19',
+    dateModified: '2026-12-19',
+    mainEntityOfPage: url,
+  },
+];
+---
+
+<ArticlePage
+  title="Copilot 做供应商报价对比：别把缺失运费当成零｜虚构样例与可复制提示词 · 机械小鸽"
+  description="用 Copilot 对比供应商报价：统一按含税单价 × 数量 + 运费 + 其他费用计算总价，缺失运费标注「未提供」而不是当成 0。附虚构样例数据、可复制提示词、核对方法，以及需要什么许可证、入口没开怎么办。"
+  keywords="Copilot 供应商报价对比,采购 AI 比价,报价单对比 提示词,Excel Copilot 采购,缺失运费 报价对比,Microsoft 365 Copilot 采购,朱栋,机械小鸽"
+  category="采购比价"
+  crumbParentLabel="Copilot 技能树"
+  crumbParentHref="/copilot-skill-tree/"
+  h1="Copilot 做供应商报价对比：别把缺失运费当成零"
+  lead="两家报价都含税、同交期，一家单价低但要另付运费，另一家包邮。把「没写运费」当成 0，可能让结论直接反过来。用这份虚构样例走一遍：逐项对比表、已知条件下的最低价，以及必须追问供应商的缺失项。"
+  date="2026-12-19"
+  readMins={5}
+  ogImage="/images/skill-tree/og-skill-tree.jpg"
+  jsonLd={jsonLd}
+  i18n={false}
+>
+  <figure class="tut-figure">
+    <img
+      src="/images/skill-tree/result-quote.webp"
+      alt="供应商报价对比结果示意：甲乙两家逐项对比表和乙供应商低 150 元的结论，使用虚构样例数据"
+      width="960"
+      height="560"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption>结果示意 · 同规格零件采购 100 件的虚构报价，不构成任何采购建议。</figcaption>
+  </figure>
+
+  <h2>你将得到什么</h2>
+  <p>
+    一张逐项对比表（含税单价、数量、税率、运费、其他费用、总价、交期、有效期、缺失项）、一句「在已知信息下的最低价及差额」、一份可能改变结论的缺失项与追问清单，以及一段可以直接发给采购负责人的摘要。
+  </p>
+  <p>
+    更重要的是三条规则：<strong>统一口径</strong>（含税单价 × 数量 + 运费 + 其他费用）、<strong>缺失不等于 0</strong>（没写运费就标「未提供」）、<strong>不拿另一家的数据代替</strong>。
+  </p>
+
+  <h2>虚构样例数据</h2>
+  <div class="art-table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>项目</th>
+          <th>甲供应商</th>
+          <th>乙供应商</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>规格与数量</td>
+          <td>同规格零件 × 100 件</td>
+          <td>同规格零件 × 100 件</td>
+        </tr>
+        <tr>
+          <td>含税单价</td>
+          <td>98 元/件</td>
+          <td>100 元/件</td>
+        </tr>
+        <tr>
+          <td>运费</td>
+          <td>另计 350 元</td>
+          <td>0 元（包邮）</td>
+        </tr>
+        <tr>
+          <td>其他费用</td>
+          <td>无</td>
+          <td>无</td>
+        </tr>
+        <tr>
+          <td>交期 / 有效期</td>
+          <td>5 天 / 30 天</td>
+          <td>5 天 / 30 天</td>
+        </tr>
+        <tr>
+          <td><strong>总价（已知条件）</strong></td>
+          <td><strong>10,150 元</strong></td>
+          <td><strong>10,000 元（低 150 元）</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    可以自己再算两步验证结论是否敏感：如果甲的运费降到 <strong>200 元</strong>，甲的总价变为 10,000 元，两家打平；如果甲的报价<strong>没写运费</strong>，应记为「未提供」，不能按 0 算成 9,800 元，也不能拿乙的「包邮」来替甲填上。
+  </p>
+
+  <h2>操作步骤</h2>
+  <ol>
+    <li><strong>把报价整理成文本或表格：</strong>每家只保留原文给出的字段；原文没有的字段留空或写「未提供」，不要顺手补 0。课堂演示使用虚构数据。</li>
+    <li><strong>选择入口：</strong>有 Microsoft 365 Copilot 许可时，可以在 Excel 里把两家报价放进同一张表再调用 Copilot；只有 Copilot Chat 时，直接粘贴报价文本与提示词。入口是否可用以企业租户实际配置为准。</li>
+    <li><strong>粘贴提示词：</strong>使用下方提示词，让 Copilot 先输出表格与缺失项，再输出结论和追问清单。</li>
+    <li><strong>手工复算关键数字：</strong>至少复算总价与差额各一遍：98 × 100 + 350 = 10,150；100 × 100 + 0 = 10,000；差额 150 元。</li>
+    <li><strong>发出前确认缺失项：</strong>把「缺失项 / 追问清单」发给供应商或采购负责人确认，再决定是否进入议价或定点。</li>
+  </ol>
+
+  <h2>可复制提示词</h2>
+  <div class="tut-prompt">
+    <div class="tut-prompt-head">
+      <strong>供应商报价对比 · 可复制提示词</strong>
+      <button type="button" class="tut-copy" data-copy-prompt="tutPrompt">复制提示词</button>
+    </div>
+    <pre id="tutPrompt">{c.prompt}</pre>
+  </div>
+
+  <h2>怎么核对结果</h2>
+  <div class="tut-verify">
+    <ul>
+      <li><strong>逐项复算：</strong>含税单价 × 数量 + 运费 + 其他费用，总价与差额都能对上；本例为 10,150 元对 10,000 元，乙低 150 元。</li>
+      <li><strong>缺失项不按 0 处理：</strong>报价没写的运费、税率、起订量必须显示为「未提供」，并进入追问清单。</li>
+      <li><strong>不做无依据推断：</strong>不要因为乙写了「包邮」，就推断甲也包邮；也不要把未给出的税率、付款条件、质保期自动补全。</li>
+      <li><strong>结论与风险分开：</strong>结论只陈述已知条件下的最低价，后面必须跟「可能改变结论的缺失项」。</li>
+    </ul>
+  </div>
+
+  <h2>需要什么许可证？入口没开怎么办</h2>
+  <div class="tut-lic">
+    <h3>需要什么许可证</h3>
+    <ul>
+      <li><strong>在 Excel 里用 Copilot 处理报价表：</strong>需要 Microsoft 365 Copilot 许可；部分功能还要求工作簿保存在 OneDrive 或 SharePoint 并开启自动保存，具体以当前 Excel 版本与租户提示为准。</li>
+      <li><strong>Copilot Chat：</strong>符合条件的 Microsoft 365 商业或企业订阅通常提供工作版 Copilot Chat，可直接粘贴文本完成对比；可用范围与数据保护以企业租户和微软当前方案为准。</li>
+      <li><strong>课堂使用真实数据前：</strong>供应商报价常含保密条款，公开演示请一律使用虚构或脱敏数据。</li>
+    </ul>
+    <h3>入口没开或没有许可怎么办</h3>
+    <ul>
+      <li><strong>用 Copilot Chat 文本路径：</strong>把两家报价和提示词粘贴进对话，同样能得到对比表、结论和追问清单，再手工复算。</li>
+      <li><strong>Excel 公式兜底：</strong>用「单价 × 数量 + 运费」逐行计算，缺失字段单独留一列写「未提供」；不要用 0 占位，否则排序和最低价会被带偏。</li>
+      <li><strong>采购岗位想深入练：</strong>可以看 <a href="/courses/procurement-ai/">制造业采购 AI 培训</a>，或 <a href="/courses/microsoft-365-copilot/">Microsoft 365 Copilot 企业内训</a> 中采购岗位的报价对比与核价场景。</li>
+    </ul>
+  </div>
+
+  <h2>回到技能树继续查</h2>
+  <div class="art-link-grid">
+    <a href="/copilot-skill-tree/#skill-1-1">
+      <strong>技能树节点：对比两份供应商报价</strong>
+      <span>课堂进阶 · 查看适用场景与权限条件</span>
+    </a>
+    <a href="/copilot-skill-tree/#case-quote">
+      <strong>在技能树中体验采购比价</strong>
+      <span>拖动甲方运费滑块，看结论如何变化</span>
+    </a>
+    <a href="/courses/procurement-ai/">
+      <strong>制造业采购 AI 培训</strong>
+      <span>报价对比、核价与定点前询价的岗位实战</span>
+    </a>
+    <a href="/copilot-skill-tree/tutorials/excel-sales-dashboard/">
+      <strong>下一篇：用 Excel Copilot 做可交互销售看板</strong>
+      <span>区域筛选、达成率口径与核对方法</span>
+    </a>
+  </div>
+
+  <div class="tut-team">
+    <div>
+      <h3>给团队做一场同类实训</h3>
+      <p>把报价单换成贵司脱敏的采购报价，现场练习口径统一、异常识别、核价拆解与定点前澄清清单。</p>
+    </div>
+    <div class="tut-team-actions">
+      <a class="tut-team-btn" href="/?course=procurement-ai&from=tutorial-quote#contact">获取企业内训方案</a>
+      <a class="tut-team-link" href="/courses/procurement-ai/">查看对应课程 →</a>
+    </div>
+  </div>
+</ArticlePage>
+
+<TutorialExtras />

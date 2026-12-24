@@ -1,0 +1,615 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PortalNavbar from '../components/PortalNavbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords: string;
+  h1: string;
+  lead: string;
+  meta: { label: string; value: string }[];
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, keywords, h1, lead, meta, jsonLd } = Astro.props;
+
+// 课程页咨询入口带入课程与来源，咨询区自动预填
+const courseSlug = Astro.url.pathname.split('/').filter(Boolean)[1] || '';
+const contactHref = courseSlug
+  ? `/?course=${courseSlug}&from=course-${courseSlug}#contact`
+  : '/?from=courses#contact';
+---
+
+<Layout title={title} description={description} keywords={keywords} jsonLd={jsonLd}>
+  <PortalNavbar />
+  <main id="main" class="cl-page">
+    <section class="cl-hero">
+      <div class="cl-hero-bg" aria-hidden="true">
+        <span class="cl-glow cl-g1"></span>
+        <span class="cl-glow cl-g2"></span>
+      </div>
+      <div class="cl-wrap">
+        <nav class="cl-crumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <a href="/courses/">课程体系</a>
+          <span aria-hidden="true">/</span>
+          <span>{h1}</span>
+        </nav>
+        <span class="cl-eyebrow">企业内训课程 · 2027 版</span>
+        <h1 class="cl-title">{h1}</h1>
+        <p class="cl-lead">{lead}</p>
+
+        <dl class="cl-meta">
+          {meta.map((m) => (
+            <div class="cl-meta-item">
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="cl-hero-actions">
+          <a class="cl-btn cl-btn-primary" href={contactHref}>
+            获取企业内训方案
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a class="cl-btn cl-btn-ghost" href="/courses/#catalog">查看 23 门课程目录</a>
+        </div>
+      </div>
+    </section>
+
+    <slot />
+
+    <section class="cl-section cl-cta-section">
+      <div class="cl-wrap">
+        <div class="cl-cta-card">
+          <div>
+            <h2 class="cl-h2">不确定这门课是否适合你的团队？</h2>
+            <p class="cl-p">
+              把团队岗位、人数、现有许可和想解决的问题发给我，我会帮你判断是否适合这门课、需要几天、是否需要搭配其他课程。也可以先看公开试听与案例，再决定是否沟通。
+            </p>
+          </div>
+          <div class="cl-cta-actions">
+            <a class="cl-btn cl-btn-primary" href={contactHref}>
+              获取企业内训方案
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="cl-btn cl-btn-ghost" href="/courses/">返回课程体系</a>
+          </div>
+        </div>
+        <p class="cl-foot-note">
+          统计口径：已服务 150+ 家企业及组织（含直接签约与培训机构合作），130+ 家学员所在企业，200+ 场培训交付；统计截至 2026 年 12 月。
+          企业名称仅用于说明学员来源与交付经验，不代表企业公开背书或合作授权。课堂成果、录制与差旅安排以实际约定为准。
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .cl-page {
+    background: var(--bg);
+    color: var(--text-1);
+  }
+  .cl-wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .cl-hero {
+    position: relative;
+    padding: 144px 0 56px;
+    color: #fff;
+    background: linear-gradient(135deg, #06233f 0%, #0a4173 55%, #0a66c2 100%);
+    overflow: hidden;
+  }
+  .cl-hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .cl-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: 0.55;
+  }
+  .cl-g1 {
+    width: 420px;
+    height: 420px;
+    top: -160px;
+    right: -80px;
+    background: radial-gradient(circle, rgba(51, 189, 242, 0.42), transparent 70%);
+  }
+  .cl-g2 {
+    width: 360px;
+    height: 360px;
+    bottom: -180px;
+    left: -90px;
+    background: radial-gradient(circle, rgba(10, 102, 194, 0.5), transparent 70%);
+  }
+  .cl-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+    position: relative;
+    z-index: 1;
+  }
+  .cl-crumb a {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+  }
+  .cl-crumb a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .cl-eyebrow {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #d9f0ff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .cl-title {
+    position: relative;
+    z-index: 1;
+    margin: 14px 0 12px;
+    font-size: clamp(28px, 4.6vw, 44px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .cl-lead {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    font-size: clamp(15px, 1.8vw, 17px);
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .cl-meta {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 28px 0 26px;
+  }
+  .cl-meta-item {
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .cl-meta-item dt {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.68);
+    margin-bottom: 5px;
+  }
+  .cl-meta-item dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #fff;
+  }
+  .cl-hero-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+  }
+  .cl-btn-primary {
+    color: #fff;
+    background: var(--brand-grad, linear-gradient(135deg, #0a66c2, #0a66c2));
+    box-shadow: 0 10px 24px rgba(0, 62, 118, 0.22);
+  }
+  .cl-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 62, 118, 0.3);
+  }
+  .cl-btn-ghost {
+    color: inherit;
+    border-color: currentColor;
+    background: transparent;
+  }
+  .cl-hero .cl-btn-ghost {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  .cl-hero .cl-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .cl-section {
+    padding: 52px 0;
+  }
+  .cl-section + .cl-section {
+    border-top: 1px solid var(--border);
+  }
+  .cl-section-tint {
+    background: var(--surface);
+  }
+  .cl-kicker {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-1);
+  }
+  .cl-h2 {
+    margin: 0 0 12px;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--text-1);
+  }
+  .cl-h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--text-1);
+  }
+  .cl-p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-2);
+  }
+  .cl-p + .cl-p {
+    margin-top: 10px;
+  }
+  .cl-p a,
+  .cl-inline-link {
+    color: var(--brand-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .cl-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .cl-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .cl-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  a.cl-card {
+    display: block;
+    text-decoration: none;
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  a.cl-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-2);
+    box-shadow: var(--shadow-md);
+  }
+  .cl-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-1);
+  }
+  .cl-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-2);
+  }
+  .cl-card-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-1);
+    background: var(--brand-grad-soft);
+  }
+  .cl-list {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 9px;
+  }
+  .cl-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--text-2);
+  }
+  .cl-list li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-2);
+  }
+  .cl-list strong {
+    color: var(--text-1);
+  }
+  .cl-table-wrap {
+    margin-top: 20px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .cl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .cl-table th,
+  .cl-table td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  .cl-table th {
+    font-weight: 700;
+    color: var(--text-1);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  .cl-table td {
+    color: var(--text-2);
+  }
+  .cl-table tr:last-child td {
+    border-bottom: 0;
+  }
+  .cl-case {
+    margin-top: 20px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(10, 102, 194, 0.07), rgba(43, 140, 224, 0.04));
+    border: 1px solid rgba(10, 102, 194, 0.2);
+    border-radius: 18px;
+  }
+  .cl-case h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-1);
+  }
+  .cl-case p,
+  .cl-case li {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text-2);
+  }
+  .cl-case .cl-list {
+    margin-top: 10px;
+  }
+  .cl-case-note {
+    margin-top: 12px;
+    font-size: 12.5px !important;
+    color: var(--text-4) !important;
+  }
+  .cl-faq {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .cl-faq details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 18px;
+  }
+  .cl-faq summary {
+    cursor: pointer;
+    padding: 15px 24px 15px 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--text-1);
+    position: relative;
+    list-style: none;
+  }
+  .cl-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .cl-faq summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--brand-1);
+  }
+  .cl-faq details[open] summary::after {
+    content: '−';
+  }
+  .cl-faq details p {
+    padding: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text-2);
+  }
+  .cl-related {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .cl-related a {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .cl-related a:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-2);
+    box-shadow: var(--shadow-md);
+  }
+  .cl-related strong {
+    font-size: 14.5px;
+    color: var(--text-1);
+  }
+  .cl-related span {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-3);
+  }
+  .cl-cta-section {
+    padding-top: 24px;
+    padding-bottom: 72px;
+    border-top: 0 !important;
+  }
+  .cl-cta-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: clamp(24px, 4vw, 36px);
+    background: linear-gradient(135deg, #06233f, #0a4173 60%, #0a66c2);
+    border-radius: 22px;
+    color: #fff;
+  }
+  .cl-cta-card .cl-h2 {
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .cl-cta-card .cl-p {
+    max-width: 560px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14.5px;
+  }
+  .cl-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cl-cta-card .cl-btn-primary {
+    background: #fff;
+    color: #0a4173;
+  }
+  .cl-cta-card .cl-btn-ghost {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  .cl-cta-card .cl-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .cl-foot-note {
+    margin: 18px auto 0;
+    max-width: 860px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.85;
+    color: var(--text-4);
+  }
+  .cl-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .cl-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 860px) {
+    .cl-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cl-grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 680px) {
+    .cl-hero {
+      padding: 116px 0 44px;
+    }
+    .cl-wrap {
+      padding: 0 18px;
+    }
+    .cl-grid-2,
+    .cl-related {
+      grid-template-columns: 1fr;
+    }
+    .cl-section {
+      padding: 40px 0;
+    }
+    .cl-meta-item {
+      padding: 12px;
+    }
+    .cl-meta-item dd {
+      font-size: 13px;
+    }
+    .cl-cta-card {
+      padding: 22px;
+    }
+    .cl-cta-actions .cl-btn {
+      width: 100%;
+    }
+  }
+</style>

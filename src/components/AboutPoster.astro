@@ -1,0 +1,234 @@
+---
+// 2027 版讲师海报速览：一页看懂讲师资质、数据与课程专题
+const stats = [
+  { value: '150+', label: '服务企业及组织' },
+  { value: '10,000+', label: '累计培训人次' },
+  { value: '2.5 万+', label: '全网粉丝' },
+  { value: '200 万+', label: '课程视频累计播放' },
+];
+
+const topics = ['办公提效', '企业智能体', '研发协作', '流程自动化'];
+const ecosystem = [
+  'Microsoft 365 Copilot',
+  'Copilot Studio',
+  'GitHub Copilot',
+  'Power BI',
+  'Power Automate',
+  'Power Automate Desktop',
+  'Power Apps',
+  'Teams',
+  'SharePoint',
+  'Azure',
+];
+---
+
+<section class="poster" id="poster">
+  <div class="container poster-grid">
+    <figure class="poster-card reveal">
+      <a class="poster-link" href="/images/jeff-poster.webp" target="_blank" rel="noopener" aria-label="查看 2027 版讲师与课程海报大图">
+        <img
+          src="/images/jeff-poster.webp"
+          alt="朱栋（Jeff）机械小鸽 2027 版讲师海报：企业 AI 培训与实施顾问、Microsoft MVP 连续五年获评、150+ 服务企业及组织"
+          width="760"
+          height="1074"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>2027 版讲师与课程速览 · 点击图片查看大图</figcaption>
+    </figure>
+
+    <div class="poster-body reveal d-1">
+      <span class="section-eyebrow">2027 版讲师速览</span>
+      <h2 class="section-title">一页看懂<br /><span class="grad">朱栋老师</span></h2>
+      <p class="poster-desc">
+        企业 AI 培训与实施顾问，连续五年获评 Microsoft MVP，LinkedIn Learning 课程讲师、Udemy
+        认证讲师。上海交通大学毕业，曾任 Danfoss 数字化工厂负责人，现通过小鸽智能科技开展企业内训与机构合作，
+        提供企业内训、定制培训、高管专题、实战工作坊、PoC 与实施辅导。
+      </p>
+
+      <div class="poster-stats">
+        {stats.map((s) => (
+          <div class="poster-stat">
+            <b>{s.value}</b>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="poster-row">
+        <span class="poster-label">课程专题</span>
+        <div class="poster-tags">
+          {topics.map((t) => <span class="poster-tag">{t}</span>)}
+        </div>
+      </div>
+
+      <div class="poster-row">
+        <span class="poster-label">微软技术生态</span>
+        <div class="poster-tags">
+          {ecosystem.map((t) => <span class="poster-tag poster-tag--soft">{t}</span>)}
+        </div>
+      </div>
+
+      <div class="poster-actions">
+        <a href="/courses/" class="btn btn-primary">
+          查看课程体系与选课指南
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">提交企业内训需求</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .poster {
+    padding: clamp(40px, 6vw, 72px) 0;
+    background:
+      radial-gradient(900px 400px at 20% 0%, rgba(10, 102, 194, 0.06), transparent 70%),
+      var(--bg);
+  }
+  .poster-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(26px, 4.5vw, 56px);
+    align-items: center;
+  }
+  .poster-card {
+    margin: 0;
+    padding: 14px 14px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .poster-link {
+    display: block;
+    border-radius: var(--r-sm);
+    overflow: hidden;
+  }
+  .poster-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-sm);
+    transition: transform 0.5s var(--ease);
+  }
+  .poster-link:hover img {
+    transform: scale(1.015);
+  }
+  .poster-card figcaption {
+    padding: 12px 6px 14px;
+    font-size: 12.5px;
+    color: var(--text-4);
+    text-align: center;
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+  }
+
+  .poster-body .section-title {
+    text-align: left;
+    margin-top: 12px;
+  }
+  .poster-desc {
+    margin-top: 14px;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--text-2);
+  }
+  .poster-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .poster-stat {
+    padding: 14px 10px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow-sm);
+  }
+  .poster-stat b {
+    display: block;
+    font-size: clamp(17px, 2.2vw, 23px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--brand-1);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .poster-stat span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-3);
+  }
+  .poster-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .poster-label {
+    flex: none;
+    width: 76px;
+    padding-top: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-3);
+  }
+  .poster-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .poster-tag {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brand-1);
+    background: rgba(10, 102, 194, 0.08);
+    border: 1px solid color-mix(in srgb, var(--brand-1) 18%, #fff);
+  }
+  .poster-tag--soft {
+    color: var(--text-2);
+    font-weight: 500;
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  .poster-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .poster-grid {
+      grid-template-columns: 1fr;
+    }
+    .poster-card {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+  @media (max-width: 560px) {
+    .poster-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .poster-row {
+      flex-direction: column;
+      gap: 6px;
+    }
+    .poster-label {
+      width: auto;
+    }
+  }
+</style>

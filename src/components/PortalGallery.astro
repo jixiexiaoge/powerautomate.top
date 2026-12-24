@@ -1,0 +1,606 @@
+---
+// 培训场景 —— 统一风格的扁平卡通插画（内联 SVG，零图片请求）
+// 配色与站点品牌一致：深蓝墨 #0a2540 / 品牌蓝 #0a66c2 / 亮蓝 #33bdf2 / 暖黄 #ffb703
+
+// 讲堂人群：三排由远及近，颜色由浅到深
+const crowd = [
+  { y: 176, r: 8.5, op: 0.4, head: '#f6d4b6', body: '#0a2540', xs: [44, 96, 148, 200, 252, 304, 356] },
+  { y: 201, r: 9.5, op: 0.65, head: '#f2c6a0', body: '#0a2540', xs: [26, 80, 134, 188, 242, 296, 350] },
+  { y: 228, r: 10.5, op: 1, head: '#eab68c', body: '#0a66c2', xs: [44, 102, 160, 218, 276, 334] },
+];
+
+const scenes = [
+  { title: '百人讲堂', desc: '从开场到结课，全场跟着同一节奏动手练' },
+  { title: '动手实操', desc: '一人一机，现场把自己岗位的业务流程跑通' },
+  { title: '工作坊共创', desc: '分组拆解真实痛点，当场产出可落地方案' },
+  { title: '线上直播', desc: '远程同步授课，每一步操作细节都看得清' },
+];
+---
+
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">真实课堂</span>
+      <h2 class="section-title">从课堂实践，<span class="grad">到业务成果</span></h2>
+      <p class="section-desc">
+        从真实业务问题出发，通过现场演示、动手实践与团队共创，让学员把课堂所学转化为工作成果。
+      </p>
+    </div>
+
+    <div class="class-showcase reveal d-1">
+      <figure class="class-photo">
+        <img
+          src="/images/gallery/full-080.webp"
+          alt="企业内训课堂实拍：学员一人一机，面向大屏同步操作练习"
+          width="583"
+          height="404"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>课堂实拍 · 一人一机，边听边练</figcaption>
+      </figure>
+
+      <div class="class-output">
+        <div class="output-head">
+          <span class="output-tag">课堂成果示例 · 已脱敏</span>
+          <h3 class="output-title">审批流程跑通：从提交到归档</h3>
+        </div>
+
+        <ol class="flow-steps">
+          <li>
+            <span class="flow-num">1</span>
+            <span class="flow-text"><strong>提交采购申请</strong><small>表单填写，附件自动汇总</small></span>
+          </li>
+          <li>
+            <span class="flow-num">2</span>
+            <span class="flow-text"><strong>经理审批</strong><small>手机端一键通过或退回</small></span>
+          </li>
+          <li>
+            <span class="flow-num">3</span>
+            <span class="flow-text"><strong>财务复核</strong><small>金额超限自动升级提醒</small></span>
+          </li>
+          <li>
+            <span class="flow-num flow-num-done" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="flow-text"><strong>自动归档</strong><small>结果同步到台账与报表</small></span>
+          </li>
+        </ol>
+
+        <div class="output-report">
+          <div class="report-head">
+            <span class="report-title">Power BI 报表（课堂示例 · 已脱敏）</span>
+          </div>
+          <svg viewBox="0 0 320 96" role="img" aria-label="Power BI 报表示意：审批时长按月份下降的柱状图">
+            <line x1="12" y1="82" x2="308" y2="82" stroke="#dbe7f3" stroke-width="1.5" />
+            <rect x="30" y="30" width="34" height="52" rx="5" fill="#cfe4f8" />
+            <rect x="88" y="44" width="34" height="38" rx="5" fill="#a9cff1" />
+            <rect x="146" y="56" width="34" height="26" rx="5" fill="#6faddf" />
+            <rect x="204" y="64" width="34" height="18" rx="5" fill="#3d8fd1" />
+            <rect x="262" y="72" width="34" height="10" rx="5" fill="#0a66c2" />
+            <path d="M47 22 L105 34 L163 46 L221 55 L279 64" stroke="#0a66c2" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="47" cy="22" r="3.5" fill="#0a66c2" />
+            <circle cx="279" cy="64" r="3.5" fill="#0a66c2" />
+          </svg>
+          <p class="output-note">课堂产出：一条可运行的审批流 + 一份自动汇总报表，数据均为教学模拟数据，不含任何企业信息。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="formats-head reveal">
+      <h3 class="formats-title">四种授课方式</h3>
+      <p class="formats-desc">百人讲堂、动手实操、工作坊共创、线上直播 —— 按团队规模与培训目标组合。</p>
+    </div>
+
+    <div class="scene-grid reveal d-1">
+      <!-- 场景一：百人讲堂 -->
+      <figure class="scene">
+        <div class="scene-art">
+          <svg viewBox="0 0 400 240" role="img" aria-label="百人讲堂场景插画：讲师在大屏前讲解，台下学员满座">
+            <rect width="400" height="240" fill="#eaf4fc" />
+            <circle cx="352" cy="32" r="56" fill="#ddeefb" />
+            <circle cx="26" cy="204" r="44" fill="#e3f2fd" />
+
+            <!-- 投影幕 -->
+            <rect x="204" y="24" width="166" height="100" rx="10" fill="#ffffff" />
+            <rect x="204" y="24" width="166" height="100" rx="10" fill="none" stroke="#cfe6f8" stroke-width="2" />
+            <rect x="222" y="90" width="16" height="20" rx="3" fill="#a9d9f2" />
+            <rect x="246" y="76" width="16" height="34" rx="3" fill="#33bdf2" />
+            <rect x="270" y="58" width="16" height="52" rx="3" fill="#0a66c2" />
+            <path d="M302 86 L320 68 L338 76 L356 56" stroke="#ffb703" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="283" y="124" width="8" height="12" rx="2" fill="#0a2540" />
+
+            <!-- 讲师 -->
+            <rect x="108" y="150" width="11" height="30" rx="5" fill="#0a2540" />
+            <rect x="127" y="150" width="11" height="30" rx="5" fill="#0a2540" />
+            <path d="M104 152 L100 126 q-2 -16 13 -19 l12 0 q15 3 13 19 l-4 26 z" fill="#0a66c2" />
+            <path d="M132 124 L178 98" stroke="#0a2540" stroke-width="6" stroke-linecap="round" />
+            <circle cx="122" cy="96" r="15" fill="#f4c9a6" />
+            <path d="M107 94 a15 15 0 0 1 30 0 q-4 -14 -15 -14 t-15 14z" fill="#2a3446" />
+
+            <!-- 台下学员 -->
+            {crowd.map((row) => (
+              <g opacity={row.op}>
+                {row.xs.map((x) => (
+                  <g>
+                    <circle cx={x} cy={row.y} r={row.r} fill={row.head} />
+                    <path
+                      d={`M${x - row.r * 1.8} ${row.y + row.r * 2.1} a ${row.r * 1.8} ${row.r * 1.8} 0 0 1 ${row.r * 3.6} 0 z`}
+                      fill={row.body}
+                    />
+                  </g>
+                ))}
+              </g>
+            ))}
+          </svg>
+        </div>
+        <figcaption class="scene-body">
+          <h3 class="scene-title">{scenes[0].title}</h3>
+          <p class="scene-desc">{scenes[0].desc}</p>
+        </figcaption>
+      </figure>
+
+      <!-- 场景二：动手实操 -->
+      <figure class="scene">
+        <div class="scene-art">
+          <svg viewBox="0 0 400 240" role="img" aria-label="动手实操场景插画：学员各自对着笔记本电脑练习">
+            <rect width="400" height="240" fill="#eaf4fc" />
+            <circle cx="42" cy="40" r="50" fill="#ddeefb" />
+            <circle cx="372" cy="196" r="46" fill="#e3f2fd" />
+
+            <!-- 三位学员（背面） -->
+            <g>
+              <circle cx="86" cy="86" r="15" fill="#f4c9a6" />
+              <path d="M58 122 q0 -22 28 -22 t28 22 z" fill="#0a66c2" />
+            </g>
+            <g>
+              <circle cx="200" cy="80" r="15" fill="#eab68c" />
+              <path d="M172 116 q0 -22 28 -22 t28 22 z" fill="#0a2540" />
+            </g>
+            <g>
+              <circle cx="314" cy="86" r="15" fill="#f2c6a0" />
+              <path d="M286 122 q0 -22 28 -22 t28 22 z" fill="#33bdf2" />
+            </g>
+
+            <!-- 笔记本 -->
+            <g>
+              <rect x="54" y="126" width="64" height="40" rx="5" fill="#0a2540" />
+              <rect x="59" y="131" width="54" height="30" rx="3" fill="#a9d9f2" />
+              <path d="M46 166 h80 l6 8 h-92 z" fill="#0a2540" opacity="0.85" />
+            </g>
+            <g>
+              <rect x="168" y="120" width="64" height="40" rx="5" fill="#0a2540" />
+              <rect x="173" y="125" width="54" height="30" rx="3" fill="#7fd0f5" />
+              <path d="M160 160 h80 l6 8 h-92 z" fill="#0a2540" opacity="0.85" />
+            </g>
+            <g>
+              <rect x="282" y="126" width="64" height="40" rx="5" fill="#0a2540" />
+              <rect x="287" y="131" width="54" height="30" rx="3" fill="#a9d9f2" />
+              <path d="M274 166 h80 l6 8 h-92 z" fill="#0a2540" opacity="0.85" />
+            </g>
+
+            <!-- 桌面 -->
+            <rect x="16" y="174" width="368" height="14" rx="7" fill="#bfe3f8" />
+            <rect x="52" y="188" width="10" height="34" rx="5" fill="#a9d9f2" />
+            <rect x="338" y="188" width="10" height="34" rx="5" fill="#a9d9f2" />
+
+            <!-- 完成勾选气泡 -->
+            <g>
+              <rect x="300" y="30" width="72" height="34" rx="17" fill="#ffffff" />
+              <circle cx="319" cy="47" r="9" fill="#5fd0c0" />
+              <path d="M315 47 l3 3 l6 -6" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="333" y="43" width="28" height="4" rx="2" fill="#cfe6f8" />
+              <rect x="333" y="51" width="18" height="4" rx="2" fill="#e3f0fa" />
+            </g>
+          </svg>
+        </div>
+        <figcaption class="scene-body">
+          <h3 class="scene-title">{scenes[1].title}</h3>
+          <p class="scene-desc">{scenes[1].desc}</p>
+        </figcaption>
+      </figure>
+
+      <!-- 场景三：工作坊共创 -->
+      <figure class="scene">
+        <div class="scene-art">
+          <svg viewBox="0 0 400 240" role="img" aria-label="工作坊共创场景插画：白板贴满便利贴，学员围坐圆桌讨论">
+            <rect width="400" height="240" fill="#eaf4fc" />
+            <circle cx="356" cy="52" r="48" fill="#ddeefb" />
+
+            <!-- 白板 -->
+            <rect x="96" y="20" width="208" height="88" rx="9" fill="#ffffff" />
+            <rect x="96" y="20" width="208" height="88" rx="9" fill="none" stroke="#cfe6f8" stroke-width="2" />
+            <rect x="112" y="36" width="34" height="26" rx="4" fill="#ffb703" />
+            <rect x="154" y="36" width="34" height="26" rx="4" fill="#ff8a5b" />
+            <rect x="196" y="36" width="34" height="26" rx="4" fill="#5fd0c0" />
+            <rect x="238" y="36" width="34" height="26" rx="4" fill="#a9d9f2" />
+            <rect x="112" y="72" width="72" height="5" rx="2.5" fill="#dbe9f6" />
+            <rect x="112" y="85" width="48" height="5" rx="2.5" fill="#e8f2fb" />
+            <rect x="250" y="72" width="38" height="5" rx="2.5" fill="#dbe9f6" />
+
+            <!-- 围坐的两位（左右侧） -->
+            <g>
+              <circle cx="52" cy="150" r="14" fill="#f2c6a0" />
+              <path d="M26 184 q0 -20 26 -20 t26 20 z" fill="#0a2540" />
+            </g>
+            <g>
+              <circle cx="348" cy="150" r="14" fill="#eab68c" />
+              <path d="M322 184 q0 -20 26 -20 t26 20 z" fill="#0a66c2" />
+            </g>
+
+            <!-- 桌后两位（先画，肩部被桌子遮住） -->
+            <g>
+              <circle cx="152" cy="156" r="12" fill="#f4c9a6" />
+              <path d="M130 190 q0 -17 22 -17 t22 17 z" fill="#33bdf2" />
+            </g>
+            <g>
+              <circle cx="248" cy="156" r="12" fill="#f6d4b6" />
+              <path d="M226 190 q0 -17 22 -17 t22 17 z" fill="#ff8a5b" />
+            </g>
+
+            <!-- 圆桌 -->
+            <ellipse cx="200" cy="196" rx="122" ry="30" fill="#bfe3f8" />
+            <ellipse cx="200" cy="192" rx="122" ry="28" fill="#dcefff" />
+
+            <!-- 桌上的资料与便利贴 -->
+            <rect x="140" y="200" width="42" height="20" rx="3" fill="#ffffff" opacity="0.9" />
+            <rect x="146" y="206" width="26" height="3" rx="1.5" fill="#bfe3f8" />
+            <rect x="146" y="212" width="18" height="3" rx="1.5" fill="#dbeefc" />
+            <rect x="196" y="202" width="22" height="16" rx="3" fill="#ffb703" />
+            <rect x="228" y="200" width="34" height="20" rx="3" fill="#ffffff" opacity="0.9" />
+            <rect x="234" y="207" width="20" height="3" rx="1.5" fill="#bfe3f8" />
+          </svg>
+        </div>
+        <figcaption class="scene-body">
+          <h3 class="scene-title">{scenes[2].title}</h3>
+          <p class="scene-desc">{scenes[2].desc}</p>
+        </figcaption>
+      </figure>
+
+      <!-- 场景四：线上直播 -->
+      <figure class="scene">
+        <div class="scene-art">
+          <svg viewBox="0 0 400 240" role="img" aria-label="线上直播场景插画：讲师对着屏幕授课，多位学员在线参与">
+            <rect width="400" height="240" fill="#eaf4fc" />
+            <circle cx="46" cy="196" r="46" fill="#ddeefb" />
+
+            <!-- 显示器 -->
+            <rect x="78" y="22" width="244" height="146" rx="12" fill="#0a2540" />
+            <rect x="88" y="32" width="224" height="126" rx="7" fill="#ffffff" />
+
+            <!-- 主讲画面 -->
+            <rect x="96" y="40" width="132" height="110" rx="6" fill="#e3f2fd" />
+            <circle cx="162" cy="86" r="18" fill="#f4c9a6" />
+            <path d="M140 128 q0 -26 22 -26 t22 26 z" fill="#0a66c2" />
+            <rect x="152" y="88" width="20" height="4" rx="2" fill="#0a2540" opacity="0.15" />
+
+            <!-- 三个在线学员小窗 -->
+            <rect x="236" y="40" width="68" height="34" rx="5" fill="#f2f7fc" />
+            <circle cx="252" cy="57" r="8" fill="#eab68c" />
+            <rect x="266" y="52" width="30" height="4" rx="2" fill="#cfe6f8" />
+            <rect x="266" y="60" width="20" height="4" rx="2" fill="#e3f0fa" />
+
+            <rect x="236" y="80" width="68" height="34" rx="5" fill="#f2f7fc" />
+            <circle cx="252" cy="97" r="8" fill="#f6d4b6" />
+            <rect x="266" y="92" width="30" height="4" rx="2" fill="#cfe6f8" />
+            <rect x="266" y="100" width="20" height="4" rx="2" fill="#e3f0fa" />
+
+            <rect x="236" y="120" width="68" height="30" rx="5" fill="#f2f7fc" />
+            <circle cx="252" cy="135" r="8" fill="#f2c6a0" />
+            <rect x="266" y="130" width="30" height="4" rx="2" fill="#cfe6f8" />
+            <rect x="266" y="138" width="20" height="4" rx="2" fill="#e3f0fa" />
+
+            <!-- 屏幕里的分享按钮 -->
+            <rect x="96" y="156" width="132" height="0" fill="none" />
+
+            <!-- 支架与底座 -->
+            <rect x="188" y="168" width="24" height="16" rx="4" fill="#0a2540" opacity="0.75" />
+            <ellipse cx="200" cy="188" rx="58" ry="9" fill="#a9d9f2" />
+
+            <!-- 声波 -->
+            <g stroke="#33bdf2" stroke-width="4" fill="none" stroke-linecap="round">
+              <path d="M330 96 a26 26 0 0 1 0 36" opacity="0.85" />
+              <path d="M346 84 a44 44 0 0 1 0 60" opacity="0.55" />
+              <path d="M362 72 a62 62 0 0 1 0 84" opacity="0.3" />
+            </g>
+
+            <!-- 直播标记 -->
+            <rect x="300" y="34" width="62" height="26" rx="13" fill="#ffffff" />
+            <circle cx="316" cy="47" r="6" fill="#ff8a5b" />
+            <rect x="328" y="44" width="26" height="6" rx="3" fill="#ffd0be" />
+          </svg>
+        </div>
+        <figcaption class="scene-body">
+          <h3 class="scene-title">{scenes[3].title}</h3>
+          <p class="scene-desc">{scenes[3].desc}</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery-foot reveal">
+      <p class="gallery-foot-text">想看你所在行业的同类案例，或直接聊聊培训目标？</p>
+      <a href="#contact" class="btn btn-primary">
+        提交企业内训需求
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery {
+    position: relative;
+    padding: clamp(60px, 9vw, 116px) 0;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .class-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(16px, 2vw, 24px);
+    margin-top: clamp(28px, 4vw, 44px);
+    align-items: stretch;
+  }
+  .class-photo {
+    position: relative;
+    margin: 0;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: #0a2540;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .class-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    aspect-ratio: 583 / 404;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .class-photo:hover img {
+    transform: scale(1.025);
+  }
+  .class-photo figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 34px 20px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(180deg, transparent, rgba(10, 37, 64, 0.82));
+  }
+
+  .class-output {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(18px, 2.4vw, 26px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .output-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .output-tag {
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--brand-1);
+    background: var(--brand-grad-soft);
+  }
+  .output-title {
+    font-size: clamp(17px, 1.8vw, 19px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+
+  .flow-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .flow-steps li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .flow-steps li:hover {
+    background: #fff;
+    border-color: color-mix(in srgb, var(--brand-2) 32%, #fff);
+  }
+  .flow-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+    background: #0a66c2;
+    font-variant-numeric: tabular-nums;
+  }
+  .flow-num-done {
+    color: #0a2540;
+    background: #9cc9f2;
+  }
+  .flow-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.4;
+  }
+  .flow-text strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+  .flow-text small {
+    font-size: 12.5px;
+    color: var(--text-3);
+  }
+
+  .output-report {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .report-head {
+    margin-bottom: 4px;
+  }
+  .report-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-3);
+  }
+  .output-report svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .output-note {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--text-3);
+  }
+
+  .formats-head {
+    margin-top: clamp(40px, 5.4vw, 64px);
+    text-align: center;
+  }
+  .formats-title {
+    font-size: clamp(20px, 2.4vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text-1);
+  }
+  .formats-desc {
+    margin-top: 8px;
+    font-size: 16px;
+    color: var(--text-2);
+  }
+
+  .scene-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 20px);
+    margin-top: clamp(22px, 3vw, 32px);
+  }
+  .scene {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .scene:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-2);
+  }
+
+  .scene-art {
+    aspect-ratio: 5 / 3;
+    background: #eaf4fc;
+    overflow: hidden;
+  }
+  .scene-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.55s var(--ease);
+  }
+  .scene:hover .scene-art svg {
+    transform: scale(1.035);
+  }
+
+  .scene-body {
+    padding: 18px 20px 22px;
+  }
+  .scene-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+  .scene-desc {
+    margin-top: 7px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  /* ---------- 底部 CTA ---------- */
+  .gallery-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: clamp(32px, 4.6vw, 46px);
+    text-align: center;
+  }
+  .gallery-foot-text {
+    font-size: clamp(15px, 1.8vw, 17px);
+    font-weight: 500;
+    color: var(--text-2);
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 980px) {
+    .class-showcase {
+      grid-template-columns: 1fr;
+    }
+    .class-photo img {
+      aspect-ratio: 583 / 404;
+      height: auto;
+    }
+  }
+  @media (max-width: 1080px) {
+    .scene-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .scene-grid {
+      grid-template-columns: 1fr;
+    }
+    .scene-body {
+      padding: 16px 18px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene:hover .scene-art svg {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
