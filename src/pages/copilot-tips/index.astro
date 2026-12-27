@@ -1,0 +1,1365 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortalNavbar from '../../components/PortalNavbar.astro';
+import Footer from '../../components/Footer.astro';
+import tipsData from '../../data/copilot-tips.json';
+
+// ============================================================
+// 公开目录数据校验（构建时执行）
+// 1) 仅允许公开字段 id / title / aha，防止误把步骤、提示词、案例等课程资产写入公开数据
+// 2) 固定数量：18 个模块 / 148 项技巧 / 50 项 ♥ 重点
+// ============================================================
+const PUBLIC_TIP_KEYS = 'aha,id,title';
+const seenIds = new Set<string>();
+for (const mod of tipsData.modules) {
+  for (const tip of mod.tips) {
+    if (Object.keys(tip).sort().join(',') !== PUBLIC_TIP_KEYS) {
+      throw new Error(`copilot-tips.json 含非公开字段：${mod.id}/${tip.id}`);
+    }
+    if (!/^\d{3}$/.test(tip.id)) throw new Error(`copilot-tips.json 编号格式错误：${mod.id}/${tip.id}`);
+    if (seenIds.has(tip.id)) throw new Error(`copilot-tips.json 编号重复：${tip.id}`);
+    seenIds.add(tip.id);
+  }
+}
+const totalTips = tipsData.modules.reduce((n, m) => n + m.tips.length, 0);
+const totalAha = tipsData.modules.reduce((n, m) => n + m.tips.filter((t) => t.aha).length, 0);
+if (tipsData.modules.length !== 18 || totalTips !== 148 || totalAha !== 50) {
+  throw new Error(`copilot-tips.json 数量校验失败：模块 ${tipsData.modules.length} / 技巧 ${totalTips} / 重点 ${totalAha}`);
+}
+
+const categories = tipsData.categories.map((name) => ({
+  name,
+  count: tipsData.modules.filter((m) => m.category === name).reduce((n, m) => n + m.tips.length, 0),
+}));
+
+// 模块快速定位的短名称（仅用于锚点导航条）
+const shortNames: Record<string, string> = {
+  '01': 'Copilot Chat',
+  '02': '知识与搜索',
+  '03': 'Copilot 创作 / Pages',
+  '04': 'OneDrive',
+  '05': 'SharePoint',
+  '06': 'Outlook',
+  '07': 'Teams',
+  '08': 'Word',
+  '09': 'Excel',
+  '10': 'PowerPoint',
+  '11': 'Forms',
+  '12': 'OneNote / Loop',
+  '13': '跨应用卡片',
+  '14': 'Skills',
+  '15': 'Agent Builder',
+  '16': 'Copilot Studio',
+  '17': '微软生态联动',
+  '18': '业务 AI 进阶',
+};
+
+const examples = [
+  { label: '项目周报', href: '/copilot-skill-tree/tutorials/weekly-report/' },
+  { label: '供应商比价', href: '/copilot-skill-tree/tutorials/supplier-quote-comparison/' },
+  { label: 'Excel 销售看板', href: '/copilot-skill-tree/tutorials/excel-sales-dashboard/' },
+];
+
+const pageTitle = 'Microsoft 365 Copilot 148 项企业实战技巧目录｜机械小鸽';
+const pageDesc =
+  '按 6 大主题、18 个学习模块整理的 148 项 Microsoft 365 Copilot 企业实战技巧目录：Copilot Chat、工作知识、OneDrive、SharePoint、Outlook、Teams、Word、Excel、PowerPoint、Forms、Skills、Agent Builder 与 Copilot Studio。可搜索、筛选、勾选想学的内容生成咨询清单。';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '148 项技巧目录', item: 'https://powerautomate.top/copilot-tips/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    description: pageDesc,
+    url: 'https://powerautomate.top/copilot-tips/',
+    isPartOf: { '@type': 'WebSite', name: '机械小鸽', url: 'https://powerautomate.top/' },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: totalTips,
+      itemListElement: tipsData.modules.map((m, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: `${m.id} ${m.title}`,
+        url: `https://powerautomate.top/copilot-tips/#module-${m.id}`,
+      })),
+    },
+  },
+];
+---
+
+<Layout title={pageTitle} description={pageDesc} ogImage="/images/skill-tree/og-skill-tree.jpg" i18n={false} jsonLd={jsonLd}>
+  <PortalNavbar showLang={false} />
+  <main id="main">
+    <!-- ======================= 首屏 ======================= -->
+    <section class="tips-hero">
+      <div class="container">
+        <nav class="tips-crumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <span>技巧目录</span>
+        </nav>
+        <span class="tips-eyebrow">MICROSOFT 365 COPILOT · 企业场景清单</span>
+        <h1>148 项 Copilot <span class="tips-grad">企业实战技巧</span></h1>
+        <p class="tips-lead">
+          按任务选择，按岗位定制。从日常办公、邮件与会议，到 Skills、企业智能体与业务应用。
+          浏览完整技巧目录，勾选团队想学的内容，生成咨询清单，快速形成课程需求。
+        </p>
+        <div class="tips-hero-actions">
+          <a class="tips-btn tips-btn-primary" href="/?from=tips#contact">获取企业内训方案</a>
+          <a class="tips-btn tips-btn-ghost" href="#catalog">浏览完整技巧目录 ↓</a>
+          <a class="tips-hero-link" href="/copilot-skill-tree/">打开 Copilot 技能树 →</a>
+        </div>
+        <dl class="tips-stats">
+          <div>
+            <dt>148</dt>
+            <dd>实战技巧</dd>
+          </div>
+          <div>
+            <dt>18</dt>
+            <dd>学习模块</dd>
+          </div>
+          <div>
+            <dt>50</dt>
+            <dd>♥ 课堂重点</dd>
+          </div>
+          <div>
+            <dt>6</dt>
+            <dd>大主题</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ======================= 目录区 ======================= -->
+    <div class="container tips-body" id="catalog">
+      <div class="tips-brief">
+        <span><strong>公开目录</strong> · 仅展示模块与技巧名称，不提供完整操作步骤、原创提示词与课堂素材。</span>
+        <span class="tips-brief-aha"><span aria-hidden="true">♥</span> 表示高价值课堂主题（非难度等级）</span>
+      </div>
+
+      <div class="tips-examples">
+        <strong>先体验已公开教学案例：</strong>
+        {examples.map((e) => (
+          <a href={e.href}>{e.label} ↗</a>
+        ))}
+      </div>
+
+      <!-- 筛选条 -->
+      <form class="tips-filters" id="tipFilters" role="search" aria-label="筛选技巧" onsubmit="return false">
+        <div class="tips-search">
+          <label class="tips-sr-only" for="tipSearch">搜索技巧</label>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+            <path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input
+            id="tipSearch"
+            type="search"
+            placeholder="搜索技巧、模块或编号，如：邮件、会议、Excel、001（多个词用空格分隔）"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+        </div>
+        <div class="tips-filter-row">
+          <label class="tips-sr-only" for="tipCat">按主题筛选</label>
+          <select id="tipCat">
+            <option value="">全部主题（6）</option>
+            {categories.map((c) => (
+              <option value={c.name}>{c.name}（{c.count}）</option>
+            ))}
+          </select>
+          <label class="tips-aha-toggle">
+            <input type="checkbox" id="tipAhaOnly" />
+            <span>♥ 只看课堂重点</span>
+          </label>
+          <button type="button" class="tips-clear" id="tipClear">清空筛选</button>
+          <p class="tips-count" id="tipCount" role="status" aria-live="polite">显示 {totalTips} / {totalTips} 项</p>
+        </div>
+      </form>
+
+      <!-- 模块快速定位 -->
+      <nav class="tips-modnav" aria-label="模块快速定位">
+        {tipsData.modules.map((m) => (
+          <a href={`#module-${m.id}`} data-mod={m.id}>
+            <b>{m.id}</b>
+            {shortNames[m.id]}
+          </a>
+        ))}
+      </nav>
+
+      <!-- 无结果提示 -->
+      <div class="tips-empty" id="tipEmpty" hidden>
+        <strong>没有找到匹配的技巧</strong>
+        <p>试试更短的关键词，或清空筛选后再看。</p>
+        <button type="button" class="tips-clear tips-clear-solid" id="tipEmptyClear">清空筛选</button>
+      </div>
+
+      <!-- 18 个模块 · 148 项技巧（服务端直接渲染，不依赖 JS 阅读） -->
+      <div class="tips-modules" id="tipModules">
+        {tipsData.modules.map((m) => {
+          const ahaCount = m.tips.filter((t) => t.aha).length;
+          return (
+            <section class="tip-module" id={`module-${m.id}`} data-cat={m.category}>
+              <header class="tip-module-head">
+                <span class="tip-chapter" aria-hidden="true">{m.id}</span>
+                <div class="tip-module-title">
+                  <div class="tip-module-meta">
+                    <span class="tip-cat">{m.category}</span>
+                    {ahaCount > 0 && (
+                      <span class="tip-module-aha">
+                        <span aria-hidden="true">♥</span> {ahaCount} 项课堂重点
+                      </span>
+                    )}
+                  </div>
+                  <h2>
+                    <span class="tips-sr-only">模块 {m.id}：</span>
+                    {m.title}
+                  </h2>
+                  <p>{m.desc}</p>
+                </div>
+                <span class="tip-module-count" data-mod-count>{m.tips.length} 项</span>
+              </header>
+              <ul class="tip-list">
+                {m.tips.map((t) => (
+                  <li class="tip-item" data-id={t.id} data-aha={t.aha ? '1' : '0'}>
+                    <label class="tip-label">
+                      <input
+                        type="checkbox"
+                        class="tip-check"
+                        value={t.id}
+                        aria-label={`选择 ${t.id} ${t.title}`}
+                      />
+                      <span class="tip-num">{t.id}</span>
+                      <span class="tip-title">{t.title}</span>
+                      {t.aha && (
+                        <span class="tip-heart" title="课堂重点" aria-label="课堂重点">♥</span>
+                      )}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+
+      <!-- 底部 CTA -->
+      <div class="tips-cta">
+        <div>
+          <h2>想把勾选的技巧变成团队的一天实训？</h2>
+          <p>
+            把已选清单、岗位、人数和现有许可发给我，我会帮你组合课程模块、准备脱敏练习材料与课前确认清单；
+            支持线上、线下与定制工作坊。
+          </p>
+        </div>
+        <div class="tips-cta-actions">
+          <a class="tips-btn tips-btn-primary" href="/?from=tips#contact">获取企业内训方案</a>
+          <a class="tips-cta-link" href="/courses/microsoft-365-copilot/">查看 Microsoft 365 Copilot 课程 →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================= 底部固定选择栏 ======================= -->
+  <div class="tips-dock" id="tipsDock" role="region" aria-label="已选技巧">
+    <div class="container tips-dock-inner">
+      <div class="tips-dock-info">
+        <p class="tips-dock-count">
+          <span>已选 <strong id="tipsSelected">0</strong> 项想学的技巧</span>
+          <span class="tips-dock-sub" id="tipsDockHint">勾选想学的内容，可复制清单或带入咨询表单</span>
+        </p>
+        <p class="tips-dock-notice" id="tipsNotice" role="status" aria-live="polite"></p>
+      </div>
+      <div class="tips-dock-actions">
+        <button type="button" class="tips-dock-btn" id="tipsCopy">复制咨询清单</button>
+        <button type="button" class="tips-dock-btn" id="tipsReset">清空选择</button>
+        <a class="tips-dock-btn tips-dock-btn-primary" id="tipsContact" href="/?from=tips#contact">带入咨询表单 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 复制失败时的手动复制框 -->
+  <div class="tips-modal" id="tipsCopyModal" hidden>
+    <div class="tips-modal-card" role="dialog" aria-modal="true" aria-labelledby="tipsCopyModalTitle">
+      <div class="tips-modal-head">
+        <h3 id="tipsCopyModalTitle">请手动复制清单</h3>
+        <button type="button" class="tips-modal-close" id="tipsCopyClose" aria-label="关闭">×</button>
+      </div>
+      <p>当前浏览器不允许自动复制，请全选下方文本框后手动复制。</p>
+      <textarea id="tipsCopyText" readonly rows="8" aria-label="已选技巧清单"></textarea>
+      <div class="tips-modal-actions">
+        <button type="button" class="tips-dock-btn tips-dock-btn-primary" id="tipsCopySelect">全选文本</button>
+      </div>
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style>
+  .tips-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- 首屏 ---------- */
+  .tips-hero {
+    padding: clamp(108px, 13vh, 144px) 0 clamp(34px, 4.5vw, 52px);
+    color: #fff;
+    background:
+      radial-gradient(46% 70% at 84% 18%, rgba(76, 170, 255, 0.3) 0%, rgba(10, 37, 64, 0) 70%),
+      linear-gradient(150deg, #0a2540 0%, #103b60 62%, #0f4c81 100%);
+  }
+  .tips-crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: rgba(220, 234, 247, 0.72);
+  }
+  .tips-crumb a {
+    color: #dceaf7;
+    text-decoration: none;
+  }
+  .tips-crumb a:hover {
+    text-decoration: underline;
+  }
+  .tips-eyebrow {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #bfe0ff;
+    background: rgba(156, 201, 242, 0.14);
+    border: 1px solid rgba(156, 201, 242, 0.28);
+    border-radius: 999px;
+  }
+  .tips-hero h1 {
+    margin: 16px 0 0;
+    max-width: 900px;
+    font-size: clamp(30px, 4.6vw, 50px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .tips-grad {
+    color: #9ed2ff;
+  }
+  .tips-lead {
+    max-width: 800px;
+    margin: 16px 0 0;
+    font-size: clamp(14.5px, 1.5vw, 16.5px);
+    line-height: 1.85;
+    color: #c6dcf0;
+  }
+  .tips-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .tips-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .tips-btn-primary {
+    color: #0a4f9e;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(0, 18, 40, 0.28);
+  }
+  .tips-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 18, 40, 0.34);
+  }
+  .tips-btn-ghost {
+    color: #dceaf7;
+    border: 1.5px solid rgba(220, 234, 247, 0.4);
+  }
+  .tips-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #dceaf7;
+  }
+  .tips-hero-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #bfe0ff;
+    text-decoration: none;
+  }
+  .tips-hero-link:hover {
+    text-decoration: underline;
+  }
+  .tips-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 760px;
+    margin: 28px 0 0;
+  }
+  .tips-stats > div {
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(156, 201, 242, 0.22);
+    border-radius: 14px;
+  }
+  .tips-stats dt {
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .tips-stats dd {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: #b9d4ea;
+  }
+
+  /* ---------- 目录区 ---------- */
+  .tips-body {
+    padding-top: clamp(22px, 3vw, 34px);
+    padding-bottom: clamp(40px, 6vw, 70px);
+  }
+  .tips-brief {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 18px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-2);
+    background: #f4f9ff;
+    border: 1px solid #d5e6f7;
+    border-radius: 12px;
+  }
+  .tips-brief strong {
+    color: var(--text-1);
+  }
+  .tips-brief-aha {
+    color: var(--text-2);
+  }
+  .tips-brief-aha span {
+    color: #e0245e;
+  }
+  .tips-examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+  .tips-examples strong {
+    font-weight: 700;
+    color: var(--text-1);
+  }
+  .tips-examples a {
+    padding: 5px 12px;
+    font-weight: 600;
+    color: #0a4f9e;
+    text-decoration: none;
+    background: #eaf4ff;
+    border: 1px solid #c5def5;
+    border-radius: 999px;
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .tips-examples a:hover {
+    background: #dcecff;
+    border-color: #a9cdf0;
+  }
+
+  /* 筛选条 */
+  .tips-filters {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(15, 35, 65, 0.05);
+  }
+  .tips-search {
+    position: relative;
+  }
+  .tips-search svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-4);
+    pointer-events: none;
+  }
+  .tips-search input {
+    width: 100%;
+    padding: 11px 14px 11px 39px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-1);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .tips-search input::placeholder {
+    color: var(--text-4);
+  }
+  .tips-search input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--brand-1);
+    box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.14);
+  }
+  .tips-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+  .tips-filter-row select {
+    max-width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--text-1);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .tips-filter-row select:focus {
+    outline: none;
+    border-color: var(--brand-1);
+    box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.14);
+  }
+  .tips-aha-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tips-aha-toggle input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #e0245e;
+    cursor: pointer;
+  }
+  .tips-clear {
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-3);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .tips-clear:hover {
+    color: var(--brand-1);
+    background: #f4f9ff;
+    border-color: #b9d3ee;
+  }
+  .tips-clear-solid {
+    color: #fff;
+    background: var(--brand-1);
+    border-color: var(--brand-1);
+  }
+  .tips-clear-solid:hover {
+    color: #fff;
+    background: #0958a8;
+    border-color: #0958a8;
+  }
+  .tips-count {
+    margin: 0 0 0 auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  /* 模块快速定位 */
+  .tips-modnav {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 2px 2px 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tips-modnav a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-2);
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease), opacity 0.2s var(--ease);
+  }
+  .tips-modnav a b {
+    font-weight: 800;
+    color: var(--brand-1);
+  }
+  .tips-modnav a:hover {
+    color: #0a4f9e;
+    background: #f4f9ff;
+    border-color: #b7d2ee;
+  }
+  .tips-modnav a.is-dim {
+    opacity: 0.38;
+  }
+
+  /* 模块与技巧列表 */
+  .tips-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .tip-module {
+    padding: clamp(16px, 2.2vw, 22px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(15, 35, 65, 0.045);
+    scroll-margin-top: 86px;
+  }
+  .tip-module-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .tip-chapter {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: linear-gradient(135deg, #0a66c2, #0a4b93);
+    border-radius: 12px;
+  }
+  .tip-module-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .tip-module-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 4px;
+  }
+  .tip-cat {
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0a4f9e;
+    background: #eaf4ff;
+    border: 1px solid #cfe2f5;
+    border-radius: 999px;
+  }
+  .tip-module-aha {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #b0234a;
+  }
+  .tip-module-title h2 {
+    margin: 0;
+    font-size: clamp(16.5px, 1.8vw, 20px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--text-1);
+  }
+  .tip-module-title p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-3);
+  }
+  .tip-module-count {
+    flex: none;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-2);
+    white-space: nowrap;
+    background: var(--surface-2);
+    border-radius: 999px;
+  }
+  .tip-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tip-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    height: 100%;
+    padding: 9px 11px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+  }
+  .tip-label:hover {
+    background: #fff;
+    border-color: #cfe0f2;
+  }
+  .tip-item.is-checked .tip-label {
+    background: #eef6ff;
+    border-color: #b9d5f2;
+  }
+  .tip-check {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    accent-color: var(--brand-1);
+    cursor: pointer;
+  }
+  .tip-num {
+    flex: none;
+    padding-top: 1px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b7694;
+  }
+  .tip-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-1);
+    overflow-wrap: anywhere;
+  }
+  .tip-heart {
+    flex: none;
+    margin-left: auto;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #e0245e;
+  }
+
+  /* 空状态 */
+  .tips-empty {
+    margin-top: 14px;
+    padding: 34px 18px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: 18px;
+  }
+  .tips-empty strong {
+    display: block;
+    font-size: 16px;
+    color: var(--text-1);
+  }
+  .tips-empty p {
+    margin: 6px 0 14px;
+    font-size: 13.5px;
+    color: var(--text-3);
+  }
+
+  /* 底部 CTA */
+  .tips-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: clamp(28px, 4vw, 44px);
+    padding: clamp(20px, 3vw, 30px);
+    color: #fff;
+    background:
+      radial-gradient(60% 120% at 90% 0%, rgba(76, 170, 255, 0.28), rgba(10, 37, 64, 0) 70%),
+      linear-gradient(140deg, #0a2540, #10406a);
+    border-radius: 20px;
+  }
+  .tips-cta h2 {
+    margin: 0 0 6px;
+    font-size: clamp(19px, 2.2vw, 24px);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .tips-cta p {
+    max-width: 620px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #c6dcf0;
+  }
+  .tips-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .tips-cta-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #bfe0ff;
+    text-decoration: none;
+  }
+  .tips-cta-link:hover {
+    text-decoration: underline;
+  }
+
+  /* 底部固定选择栏 */
+  .tips-dock {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 80;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(15, 35, 65, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .tips-dock-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+  }
+  .tips-dock-info {
+    min-width: 0;
+  }
+  .tips-dock-count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-2);
+  }
+  .tips-dock-count strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--brand-1);
+  }
+  .tips-dock-sub {
+    font-size: 12.5px;
+    color: var(--text-4);
+  }
+  .tips-dock-notice {
+    min-height: 17px;
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0a66c2;
+  }
+  .tips-dock-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tips-dock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-2);
+    white-space: nowrap;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .tips-dock-btn:hover {
+    color: var(--brand-1);
+    border-color: var(--brand-1);
+  }
+  .tips-dock-btn-primary {
+    color: #fff;
+    background: var(--brand-1);
+    border-color: var(--brand-1);
+    box-shadow: 0 6px 16px rgba(10, 102, 194, 0.25);
+  }
+  .tips-dock-btn-primary:hover {
+    color: #fff;
+    background: #0958a8;
+    border-color: #0958a8;
+  }
+
+  /* 手动复制弹层 */
+  .tips-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(8, 20, 36, 0.55);
+  }
+  .tips-modal-card {
+    width: min(560px, 100%);
+    padding: 20px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  }
+  .tips-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tips-modal-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-1);
+  }
+  .tips-modal-close {
+    width: 32px;
+    height: 32px;
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text-3);
+    background: var(--surface-2);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .tips-modal-card > p {
+    margin: 8px 0 10px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-3);
+  }
+  .tips-modal-card textarea {
+    width: 100%;
+    padding: 11px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    resize: vertical;
+  }
+  .tips-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+
+  /* 隐藏规则（含 JS 切换的 hidden） */
+  .tips-body [hidden] {
+    display: none !important;
+  }
+  .tips-modal[hidden] {
+    display: none !important;
+  }
+
+  /* 桌面滚动时固定筛选条（在导航下方） */
+  @media (min-width: 761px) {
+    .tips-filters {
+      position: sticky;
+      top: 68px;
+      z-index: 30;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      border-top-color: transparent;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .tips-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+    .tip-list {
+      grid-template-columns: 1fr;
+    }
+    .tips-count {
+      width: 100%;
+      margin-left: 0;
+    }
+    .tips-filters {
+      padding: 12px;
+    }
+    .tips-dock-inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .tips-dock-sub {
+      display: none;
+    }
+    .tips-dock-actions {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+    }
+    .tips-dock-btn {
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tips-hero h1 .tips-grad {
+      display: block;
+    }
+    .tips-dock-count {
+      font-size: 12.5px;
+    }
+    .tips-dock-notice {
+      min-height: 15px;
+      font-size: 12px;
+    }
+  }
+</style>
+
+<style is:global>
+  /* 给底部固定选择栏留出空间 */
+  body {
+    padding-bottom: 112px;
+  }
+  /* 站点「回到顶部」悬浮按钮上移，避免压住底部选择栏 */
+  #backTop.back-top {
+    bottom: 96px;
+    right: 20px;
+  }
+  @media (max-width: 760px) {
+    body {
+      padding-bottom: 148px;
+    }
+    #backTop.back-top {
+      bottom: 136px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+    }
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = 'jeffCopilotTipsV1';
+  const MAX_TIPS = 30;
+
+  const modulesEl = document.getElementById('tipModules');
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('.tip-module'));
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('.tip-item'));
+  const checks = Array.from(document.querySelectorAll<HTMLInputElement>('.tip-check'));
+  const searchInput = document.getElementById('tipSearch') as HTMLInputElement | null;
+  const catSelect = document.getElementById('tipCat') as HTMLSelectElement | null;
+  const ahaOnly = document.getElementById('tipAhaOnly') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('tipClear');
+  const emptyClearBtn = document.getElementById('tipEmptyClear');
+  const emptyEl = document.getElementById('tipEmpty');
+  const countEl = document.getElementById('tipCount');
+  const selectedEl = document.getElementById('tipsSelected');
+  const dockHint = document.getElementById('tipsDockHint');
+  const noticeEl = document.getElementById('tipsNotice');
+  const copyBtn = document.getElementById('tipsCopy');
+  const resetBtn = document.getElementById('tipsReset');
+  const contactLink = document.getElementById('tipsContact') as HTMLAnchorElement | null;
+  const modal = document.getElementById('tipsCopyModal');
+  const modalText = document.getElementById('tipsCopyText') as HTMLTextAreaElement | null;
+  const modalClose = document.getElementById('tipsCopyClose');
+  const modalSelect = document.getElementById('tipsCopySelect');
+
+  // ---------- 编号 → 标题 / 搜索索引 ----------
+  const titleById = new Map<string, string>();
+  for (const li of items) {
+    const id = li.dataset.id || '';
+    const title = (li.querySelector('.tip-title')?.textContent || '').trim();
+    titleById.set(id, title);
+    const sec = li.closest('.tip-module');
+    const secTitle = sec?.querySelector('h2')?.textContent || '';
+    const secCat = sec?.dataset.cat || '';
+    li.dataset.search = `${id} ${title} ${secTitle} ${secCat}`.toLowerCase();
+  }
+  const validIds = new Set(titleById.keys());
+
+  // ---------- 勾选状态（localStorage 记住） ----------
+  const selected = new Set<string>();
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(raw)) {
+      for (const v of raw) {
+        const id = String(v);
+        if (validIds.has(id)) selected.add(id);
+      }
+    }
+  } catch {
+    /* 忽略本地存储异常 */
+  }
+  for (const c of checks) {
+    c.checked = selected.has(c.value);
+    c.closest('.tip-item')?.classList.toggle('is-checked', c.checked);
+  }
+
+  const sortedSelected = () => Array.from(selected).sort();
+  let noticeTimer: number | undefined;
+  function showNotice(msg: string) {
+    if (!noticeEl) return;
+    noticeEl.textContent = msg;
+    window.clearTimeout(noticeTimer);
+    if (msg) noticeTimer = window.setTimeout(() => { noticeEl.textContent = ''; }, 3200);
+  }
+
+  function saveSelection() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sortedSelected()));
+    } catch {
+      /* 无痕模式等场景忽略 */
+    }
+    updateDock();
+  }
+
+  function updateDock() {
+    const n = selected.size;
+    if (selectedEl) selectedEl.textContent = String(n);
+    if (dockHint) {
+      dockHint.textContent =
+        n === 0
+          ? '勾选想学的内容，可复制清单或带入咨询表单'
+          : n > MAX_TIPS
+            ? `带入咨询表单时最多带前 ${MAX_TIPS} 项；完整清单请先复制`
+            : '可复制清单与团队沟通，或直接带入咨询表单';
+    }
+    if (contactLink) {
+      contactLink.href = n > 0 ? `/?from=tips&tips=${sortedSelected().slice(0, MAX_TIPS).join(',')}#contact` : '/?from=tips#contact';
+    }
+  }
+
+  // ---------- 筛选 ----------
+  function applyFilters() {
+    const terms = (searchInput?.value || '')
+      .toLowerCase()
+      .split(/\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const cat = catSelect?.value || '';
+    const aha = Boolean(ahaOnly?.checked);
+    let shown = 0;
+
+    for (const sec of sections) {
+      const secCat = sec.dataset.cat || '';
+      let visible = 0;
+      const list = sec.querySelectorAll<HTMLLIElement>('.tip-item');
+      for (const li of list) {
+        const hay = li.dataset.search || '';
+        const ok = (!cat || secCat === cat) && (!aha || li.dataset.aha === '1') && terms.every((t) => hay.includes(t));
+        li.hidden = !ok;
+        if (ok) visible++;
+      }
+      sec.hidden = visible === 0;
+      const badge = sec.querySelector<HTMLElement>('[data-mod-count]');
+      if (badge) badge.textContent = `${visible} 项`;
+      const modId = sec.id.replace('module-', '');
+      const chip = document.querySelector<HTMLElement>(`.tips-modnav a[data-mod="${modId}"]`);
+      if (chip) chip.classList.toggle('is-dim', visible === 0);
+      shown += visible;
+    }
+
+    if (countEl) countEl.textContent = `显示 ${shown} / ${items.length} 项`;
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    if (modulesEl) modulesEl.hidden = shown === 0;
+  }
+
+  function resetFilters(silent = false) {
+    if (searchInput) searchInput.value = '';
+    if (catSelect) catSelect.value = '';
+    if (ahaOnly) ahaOnly.checked = false;
+    applyFilters();
+    if (!silent) showNotice('已清空筛选，显示全部 148 项');
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+  catSelect?.addEventListener('change', applyFilters);
+  ahaOnly?.addEventListener('change', applyFilters);
+  clearBtn?.addEventListener('click', () => resetFilters());
+  emptyClearBtn?.addEventListener('click', () => resetFilters());
+
+  // 模块锚点：先定位，若该模块被筛选隐藏则自动清空筛选
+  document.querySelectorAll<HTMLAnchorElement>('.tips-modnav a').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.dataset.mod || '';
+      const target = document.getElementById(`module-${id}`);
+      if (!target) return;
+      e.preventDefault();
+      if (target.hidden) resetFilters(true);
+      history.replaceState(null, '', `#module-${id}`);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ---------- 勾选 ----------
+  for (const c of checks) {
+    c.addEventListener('change', () => {
+      if (c.checked) selected.add(c.value);
+      else selected.delete(c.value);
+      c.closest('.tip-item')?.classList.toggle('is-checked', c.checked);
+      saveSelection();
+    });
+  }
+
+  // ---------- 复制清单 ----------
+  function buildChecklist(): string {
+    const ids = sortedSelected();
+    const lines = ids.map((id) => `${id} ${titleById.get(id) || ''}`.trim());
+    return [
+      `Microsoft 365 Copilot 企业实战技巧（已选 ${ids.length} 项）`,
+      ...lines,
+      '',
+      '来源：https://powerautomate.top/copilot-tips/',
+    ].join('\n');
+  }
+
+  function openCopyModal() {
+    if (!modal || !modalText) return;
+    modalText.value = buildChecklist();
+    modal.hidden = false;
+    window.setTimeout(() => {
+      modalText.focus();
+      modalText.select();
+    }, 30);
+  }
+
+  async function copyChecklist(): Promise<boolean> {
+    const text = buildChecklist();
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+  }
+
+  copyBtn?.addEventListener('click', async () => {
+    if (selected.size === 0) {
+      showNotice('请先勾选想学的技巧，再复制咨询清单');
+      return;
+    }
+    const ok = await copyChecklist();
+    if (ok) {
+      showNotice(`已复制 ${selected.size} 项清单，可粘贴到邮件或微信发送`);
+    } else {
+      showNotice('浏览器不允许自动复制，请在弹框中手动复制');
+      openCopyModal();
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (selected.size === 0) {
+      showNotice('当前没有勾选任何技巧');
+      return;
+    }
+    selected.clear();
+    for (const c of checks) {
+      c.checked = false;
+      c.closest('.tip-item')?.classList.remove('is-checked');
+    }
+    saveSelection();
+    showNotice('已清空勾选');
+  });
+
+  modalClose?.addEventListener('click', () => {
+    if (modal) modal.hidden = true;
+  });
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.hidden = true;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) modal.hidden = true;
+  });
+  modalSelect?.addEventListener('click', () => {
+    if (modalText) {
+      modalText.focus();
+      modalText.select();
+    }
+  });
+
+  // 进入咨询表单时，若超过 30 项也先在当前页提示一次
+  contactLink?.addEventListener('click', () => {
+    if (selected.size > MAX_TIPS) {
+      showNotice(`已选 ${selected.size} 项，带入表单仅含前 ${MAX_TIPS} 项；完整清单可先点「复制咨询清单」`);
+    }
+  });
+
+  // 初始化
+  updateDock();
+  applyFilters();
+</script>

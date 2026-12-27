@@ -195,4 +195,14 @@
       <image:title>机械小鸽机构合作：企业 AI 内训讲师与课程</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://powerautomate.top/copilot-tips/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://powerautomate.top/images/skill-tree/og-skill-tree.jpg</image:loc>
+      <image:title>机械小鸽：Microsoft 365 Copilot 148 项企业实战技巧目录</image:title>
+    </image:image>
+  </url>
 </urlset>

@@ -1,0 +1,897 @@
+{
+  "updated": "2026-12",
+  "categories": [
+    "AI 基础与办公",
+    "知识管理",
+    "办公与协作",
+    "Office实战",
+    "跨应用与自动化",
+    "智能体与复用"
+  ],
+  "modules": [
+    {
+      "id": "01",
+      "category": "AI 基础与办公",
+      "title": "Copilot Chat：从入口到高质量提示词",
+      "desc": "从聊天入门到高质量指令。",
+      "tips": [
+        {
+          "id": "001",
+          "title": "设置快捷键并开启Copilot语音",
+          "aha": false
+        },
+        {
+          "id": "002",
+          "title": "Vision视觉功能：屏幕共享与实时语音问答",
+          "aha": true
+        },
+        {
+          "id": "003",
+          "title": "Vision手机版：摄像头与语音问答",
+          "aha": false
+        },
+        {
+          "id": "004",
+          "title": "Record移动录音：转写、摘要与行动项",
+          "aha": true
+        },
+        {
+          "id": "005",
+          "title": "模型与推理选择",
+          "aha": false
+        },
+        {
+          "id": "006",
+          "title": "四要素提示词",
+          "aha": false
+        },
+        {
+          "id": "007",
+          "title": "让Copilot优化提示词",
+          "aha": false
+        },
+        {
+          "id": "008",
+          "title": "设置Chat个性化指令",
+          "aha": true
+        },
+        {
+          "id": "009",
+          "title": "保存并复用有效提示词",
+          "aha": false
+        },
+        {
+          "id": "011",
+          "title": "账户与工作数据核对",
+          "aha": false
+        },
+        {
+          "id": "012",
+          "title": "多轮修改而不推倒重来",
+          "aha": false
+        },
+        {
+          "id": "013",
+          "title": "先问澄清问题再输出",
+          "aha": false
+        },
+        {
+          "id": "014",
+          "title": "反方审查与证据缺口",
+          "aha": true
+        },
+        {
+          "id": "015",
+          "title": "临时聊天与隐私设置",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "category": "AI 基础与办公",
+      "title": "工作知识与智能搜索",
+      "desc": "找到资料，理解工作上下文。",
+      "tips": [
+        {
+          "id": "016",
+          "title": "AI 搜索 · Search",
+          "aha": false
+        },
+        {
+          "id": "017",
+          "title": "指定资料与核对引用",
+          "aha": true
+        },
+        {
+          "id": "018",
+          "title": "在工作知识中精准找文件",
+          "aha": false
+        },
+        {
+          "id": "019",
+          "title": "Work IQ 工作周报",
+          "aha": true
+        },
+        {
+          "id": "020",
+          "title": "定时简报",
+          "aha": true
+        },
+        {
+          "id": "021",
+          "title": "跨邮件和会议核对决定",
+          "aha": true
+        },
+        {
+          "id": "022",
+          "title": "找人前先理解谁负责",
+          "aha": false
+        },
+        {
+          "id": "023",
+          "title": "用网页搜索做市场研究",
+          "aha": false
+        },
+        {
+          "id": "024",
+          "title": "研究助手",
+          "aha": true
+        },
+        {
+          "id": "025",
+          "title": "分析助手",
+          "aha": true
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "category": "AI 基础与办公",
+      "title": "Copilot创作、Pages与项目工作区",
+      "desc": "创作、协作与复用工作成果。",
+      "tips": [
+        {
+          "id": "026",
+          "title": "创建图片 · Create",
+          "aha": false
+        },
+        {
+          "id": "027",
+          "title": "局部编辑图片",
+          "aha": false
+        },
+        {
+          "id": "028",
+          "title": "制作信息图",
+          "aha": true
+        },
+        {
+          "id": "029",
+          "title": "在Copilot Library找回成果",
+          "aha": false
+        },
+        {
+          "id": "030",
+          "title": "Pages 协作",
+          "aha": false
+        },
+        {
+          "id": "031",
+          "title": "建立项目Notebook／Workspace",
+          "aha": true
+        },
+        {
+          "id": "033",
+          "title": "用Notebook音频概述复习材料",
+          "aha": false
+        },
+        {
+          "id": "035",
+          "title": "在Chat中直接编辑Office文件",
+          "aha": false
+        },
+        {
+          "id": "036",
+          "title": "用工作区持续跟进项目",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "category": "知识管理",
+      "title": "OneDrive：个人工作文件智能管理",
+      "desc": "个人文件组织与对比。",
+      "tips": [
+        {
+          "id": "038",
+          "title": "文件问答",
+          "aha": false
+        },
+        {
+          "id": "039",
+          "title": "多文件比较",
+          "aha": true
+        },
+        {
+          "id": "040",
+          "title": "共享文件前生成可核对摘要",
+          "aha": false
+        },
+        {
+          "id": "042",
+          "title": "跨文件找交付缺口",
+          "aha": true
+        },
+        {
+          "id": "044",
+          "title": "用文件直接生成HTML报告",
+          "aha": true
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "category": "知识管理",
+      "title": "SharePoint：团队知识库与门户",
+      "desc": "团队知识与门户场景。",
+      "tips": [
+        {
+          "id": "046",
+          "title": "新闻与页面",
+          "aha": false
+        },
+        {
+          "id": "047",
+          "title": "编辑生成的 HTML",
+          "aha": false
+        },
+        {
+          "id": "049",
+          "title": "SharePoint交互表单原型",
+          "aha": false
+        },
+        {
+          "id": "050",
+          "title": "站点知识源与Agent Builder新入口",
+          "aha": true
+        },
+        {
+          "id": "051",
+          "title": "把列表生成实时HTML视图",
+          "aha": true
+        },
+        {
+          "id": "052",
+          "title": "SharePoint生成知识库页面",
+          "aha": false
+        },
+        {
+          "id": "053",
+          "title": "从正式模板生成文档",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "category": "办公与协作",
+      "title": "Outlook：邮件、日历与工作追踪",
+      "desc": "提升邮件与工作追踪效率。",
+      "tips": [
+        {
+          "id": "054",
+          "title": "从邮件线程起草英文回复",
+          "aha": true
+        },
+        {
+          "id": "055",
+          "title": "个性化草稿",
+          "aha": false
+        },
+        {
+          "id": "056",
+          "title": "收件箱优先级",
+          "aha": false
+        },
+        {
+          "id": "057",
+          "title": "从发件记录提炼风格",
+          "aha": false
+        },
+        {
+          "id": "058",
+          "title": "发送前的邮件语气与风险检查",
+          "aha": false
+        },
+        {
+          "id": "059",
+          "title": "通过对话安排会议与专注时间",
+          "aha": false
+        },
+        {
+          "id": "060",
+          "title": "从长邮件线程抓未答问题",
+          "aha": true
+        },
+        {
+          "id": "061",
+          "title": "批量邮件梳理成工作台账",
+          "aha": true
+        },
+        {
+          "id": "062",
+          "title": "将邮件转成会议议程",
+          "aha": false
+        },
+        {
+          "id": "064",
+          "title": "在手机用语音快速整理收件箱",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "category": "办公与协作",
+      "title": "Teams：会议前、中、后的AI协作",
+      "desc": "面向会议与团队沟通。",
+      "tips": [
+        {
+          "id": "065",
+          "title": "会话整理",
+          "aha": false
+        },
+        {
+          "id": "066",
+          "title": "缺席会议时快速追上进度",
+          "aha": false
+        },
+        {
+          "id": "067",
+          "title": "会议行动与任务状态核对",
+          "aha": false
+        },
+        {
+          "id": "068",
+          "title": "会前根据工作资料准备议题",
+          "aha": false
+        },
+        {
+          "id": "069",
+          "title": "会议进行中追问遗漏信息",
+          "aha": false
+        },
+        {
+          "id": "070",
+          "title": "会后标注决定与行动",
+          "aha": true
+        },
+        {
+          "id": "071",
+          "title": "跨三次会议追踪未关闭问题",
+          "aha": true
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "category": "Office实战",
+      "title": "Word：专业文档起草、审查与改写",
+      "desc": "面向专业文稿与内容审查。",
+      "tips": [
+        {
+          "id": "073",
+          "title": "起草文稿",
+          "aha": false
+        },
+        {
+          "id": "075",
+          "title": "条款提取",
+          "aha": true
+        },
+        {
+          "id": "076",
+          "title": "从模板创建规范文档",
+          "aha": false
+        },
+        {
+          "id": "077",
+          "title": "按段落比较制度修订",
+          "aha": true
+        },
+        {
+          "id": "078",
+          "title": "将长文档变成管理摘要",
+          "aha": false
+        },
+        {
+          "id": "079",
+          "title": "内容质量自检与修订建议",
+          "aha": false
+        },
+        {
+          "id": "080",
+          "title": "中英文并列的业务文稿",
+          "aha": false
+        },
+        {
+          "id": "081",
+          "title": "从图表写说明而不编造趋势",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "category": "Office实战",
+      "title": "Excel：清洗、公式、分析与交互看板",
+      "desc": "面向分析、清洗与数据洞察。",
+      "tips": [
+        {
+          "id": "082",
+          "title": "提问与规划",
+          "aha": false
+        },
+        {
+          "id": "083",
+          "title": "公式与数据透视表",
+          "aha": false
+        },
+        {
+          "id": "084",
+          "title": "多表合并与对账",
+          "aha": true
+        },
+        {
+          "id": "085",
+          "title": "规则检查与异常清单",
+          "aha": true
+        },
+        {
+          "id": "086",
+          "title": "刷新看板与复核",
+          "aha": false
+        },
+        {
+          "id": "087",
+          "title": "用Clean Data检查数据质量",
+          "aha": true
+        },
+        {
+          "id": "088",
+          "title": "公式解释与边界测试",
+          "aha": false
+        },
+        {
+          "id": "089",
+          "title": "把业务规则持久保存",
+          "aha": false
+        },
+        {
+          "id": "091",
+          "title": "用Interactive Canvas生成动态看板",
+          "aha": true
+        },
+        {
+          "id": "092",
+          "title": "财务对账技能辅助查差异",
+          "aha": false
+        },
+        {
+          "id": "093",
+          "title": "录制Excel重复工作为技能",
+          "aha": true
+        },
+        {
+          "id": "094",
+          "title": "用自然语言创建Excel自定义Skill",
+          "aha": true
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "category": "Office实战",
+      "title": "PowerPoint：从资料到品牌化演示",
+      "desc": "面向演示与汇报。",
+      "tips": [
+        {
+          "id": "095",
+          "title": "引用资料生成演示文稿",
+          "aha": false
+        },
+        {
+          "id": "096",
+          "title": "品牌模板",
+          "aha": false
+        },
+        {
+          "id": "097",
+          "title": "检查演示文稿版式问题",
+          "aha": false
+        },
+        {
+          "id": "098",
+          "title": "生成演讲者备注",
+          "aha": false
+        },
+        {
+          "id": "099",
+          "title": "先做故事线再生成PPT",
+          "aha": false
+        },
+        {
+          "id": "100",
+          "title": "套用官方Brand Kit",
+          "aha": false
+        },
+        {
+          "id": "101",
+          "title": "生成可交互幻灯片",
+          "aha": true
+        },
+        {
+          "id": "102",
+          "title": "录制PPT重复排版为Skill",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "category": "办公与协作",
+      "title": "Forms：AI问卷创建到分析报告",
+      "desc": "组织调研、问卷及反馈。",
+      "tips": [
+        {
+          "id": "103",
+          "title": "Forms 知识测验",
+          "aha": false
+        },
+        {
+          "id": "104",
+          "title": "根据调研目标设计题目结构",
+          "aha": true
+        },
+        {
+          "id": "106",
+          "title": "分支逻辑与试填检查",
+          "aha": false
+        },
+        {
+          "id": "108",
+          "title": "在Forms回应页用AI读结果",
+          "aha": true
+        },
+        {
+          "id": "109",
+          "title": "导出Excel进行精细分析",
+          "aha": false
+        },
+        {
+          "id": "110",
+          "title": "生成Word问卷分析报告",
+          "aha": false
+        },
+        {
+          "id": "111",
+          "title": "问卷结果生成HTML信息卡",
+          "aha": true
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "category": "办公与协作",
+      "title": "OneNote、Loop、Planner与Whiteboard",
+      "desc": "信息记录、任务及协作。",
+      "tips": [
+        {
+          "id": "112",
+          "title": "理解笔记",
+          "aha": false
+        },
+        {
+          "id": "114",
+          "title": "Loop 协同",
+          "aha": false
+        },
+        {
+          "id": "115",
+          "title": "计划拆解",
+          "aha": false
+        },
+        {
+          "id": "116",
+          "title": "延期复盘",
+          "aha": false
+        },
+        {
+          "id": "117",
+          "title": "Whiteboard",
+          "aha": false
+        },
+        {
+          "id": "118",
+          "title": "将行动项整理到Planner",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "category": "跨应用与自动化",
+      "title": "跨应用HTML信息卡片与工作闭环",
+      "desc": "跨应用业务信息呈现。",
+      "tips": [
+        {
+          "id": "119",
+          "title": "把跨应用资料变成HTML销售简报",
+          "aha": false
+        },
+        {
+          "id": "120",
+          "title": "会议结束后整合邮件、Teams与附件",
+          "aha": false
+        },
+        {
+          "id": "121",
+          "title": "把会议事实表做成HTML信息卡片",
+          "aha": true
+        },
+        {
+          "id": "122",
+          "title": "生成销售或采购汇报的交互报告",
+          "aha": false
+        },
+        {
+          "id": "123",
+          "title": "给HTML加打印版和离线能力",
+          "aha": false
+        },
+        {
+          "id": "124",
+          "title": "静态信息卡和实时SharePoint视图区分",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "category": "智能体与复用",
+      "title": "Skills：业务规则沉淀与复用",
+      "desc": "将重复方法转化为可复用能力。",
+      "tips": [
+        {
+          "id": "125",
+          "title": "从流程到 SKILL.md",
+          "aha": true
+        },
+        {
+          "id": "126",
+          "title": "导入并重复使用技能",
+          "aha": true
+        },
+        {
+          "id": "127",
+          "title": "跨应用验证",
+          "aha": false
+        },
+        {
+          "id": "128",
+          "title": "在Copilot Chat用自然语言创建技能",
+          "aha": false
+        },
+        {
+          "id": "129",
+          "title": "发现并调用组织共享技能",
+          "aha": false
+        },
+        {
+          "id": "130",
+          "title": "技能版本与回归测试",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "category": "智能体与复用",
+      "title": "Agent Builder：轻量智能体",
+      "desc": "轻量知识助手与重复任务。",
+      "tips": [
+        {
+          "id": "131",
+          "title": "设计重复任务智能体",
+          "aha": false
+        },
+        {
+          "id": "132",
+          "title": "配置SharePoint与OneDrive知识源",
+          "aha": true
+        },
+        {
+          "id": "133",
+          "title": "编写智能体指令和建议问题",
+          "aha": false
+        },
+        {
+          "id": "134",
+          "title": "在Agent Builder添加自定义技能",
+          "aha": false
+        },
+        {
+          "id": "135",
+          "title": "测试、分享和团队试点",
+          "aha": false
+        },
+        {
+          "id": "136",
+          "title": "何时升级到Copilot Studio",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "category": "智能体与复用",
+      "title": "Copilot Studio：标准开发与企业发布",
+      "desc": "企业智能体的开发与治理。",
+      "tips": [
+        {
+          "id": "137",
+          "title": "建立测试环境与开发清单",
+          "aha": false
+        },
+        {
+          "id": "138",
+          "title": "配置主题与多轮问答",
+          "aha": false
+        },
+        {
+          "id": "139",
+          "title": "知识库问答与生成式回答",
+          "aha": false
+        },
+        {
+          "id": "140",
+          "title": "连接器或MCP的只读查询",
+          "aha": true
+        },
+        {
+          "id": "141",
+          "title": "设置人工升级与失败处理",
+          "aha": false
+        },
+        {
+          "id": "142",
+          "title": "设计可重复的Agent测试集",
+          "aha": true
+        },
+        {
+          "id": "143",
+          "title": "发布到M365 Copilot及Teams",
+          "aha": false
+        },
+        {
+          "id": "144",
+          "title": "从试点日志迭代智能体",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "category": "跨应用与自动化",
+      "title": "微软生态联动：从数据到业务行动",
+      "desc": "办公应用向业务系统联动。",
+      "tips": [
+        {
+          "id": "145",
+          "title": "Copilot设计Forms问卷 → Power Automate回收与通知",
+          "aha": false
+        },
+        {
+          "id": "146",
+          "title": "物料缺料监控：Copilot辅助分析，定时流负责执行",
+          "aha": true
+        },
+        {
+          "id": "147",
+          "title": "Copilot Studio只读物料查询：调用Agent flow",
+          "aha": true
+        },
+        {
+          "id": "148",
+          "title": "Copilot生成管理汇报 × Power BI实时数据展示",
+          "aha": false
+        },
+        {
+          "id": "149",
+          "title": "Power Apps登记质量问题 × Copilot Agent知识查询",
+          "aha": false
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "category": "智能体与复用",
+      "title": "业务 AI 进阶：安全、协作与 Cowork",
+      "desc": "安全使用、智能协作与条件可用进阶任务。",
+      "tips": [
+        {
+          "id": "150",
+          "title": "Chat、预建 Agent 和 Cowork 如何选",
+          "aha": true
+        },
+        {
+          "id": "151",
+          "title": "企业数据保护：验证权限与敏感标签",
+          "aha": false
+        },
+        {
+          "id": "152",
+          "title": "识别文档和邮件中的异常指令",
+          "aha": true
+        },
+        {
+          "id": "153",
+          "title": "用 Copilot 连接器跨系统检索工作资料",
+          "aha": true
+        },
+        {
+          "id": "154",
+          "title": "将有效提示词分享给团队",
+          "aha": false
+        },
+        {
+          "id": "155",
+          "title": "找回、重命名与整理 Copilot 会话",
+          "aha": false
+        },
+        {
+          "id": "156",
+          "title": "共享 Notebook／Workspace 前核查引用权限",
+          "aha": true
+        },
+        {
+          "id": "157",
+          "title": "Facilitator：让会议纪要实时协作",
+          "aha": true
+        },
+        {
+          "id": "158",
+          "title": "区分会中追赶与会后 Intelligent recap",
+          "aha": false
+        },
+        {
+          "id": "159",
+          "title": "从 Plugins／Agents 选择预建智能体",
+          "aha": false
+        },
+        {
+          "id": "160",
+          "title": "Cowork：将一次周报委派为多步骤任务",
+          "aha": true
+        },
+        {
+          "id": "161",
+          "title": "Cowork：内置 Skill 与自定义 Skill 组合",
+          "aha": true
+        },
+        {
+          "id": "162",
+          "title": "Cowork：管理周期任务和运行权限",
+          "aha": false
+        },
+        {
+          "id": "163",
+          "title": "Cowork：验收结果、纠错与安全结束",
+          "aha": true
+        }
+      ]
+    }
+  ]
+}

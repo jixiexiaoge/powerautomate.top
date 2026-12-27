@@ -1,5 +1,13 @@
 ---
 import courses from '../data/courses.json';
+import copilotTips from '../data/copilot-tips.json';
+
+// 148 项技巧目录：编号 → 标题（用于把 ?tips=001,002 带入邮件正文）
+const tipTitleById: Record<string, string> = {};
+for (const mod of copilotTips.modules) {
+  for (const tip of mod.tips) tipTitleById[tip.id] = tip.title;
+}
+const tipTitleJson = JSON.stringify(tipTitleById).replace(/</g, '\\u003c');
 
 const flagshipOptions = [
   { value: 'microsoft-365-copilot', label: 'Microsoft 365 Copilot 企业内训' },
@@ -55,6 +63,8 @@ const contacts = [
             ))}
           </select>
           <p class="prefill-note" id="coursePrefill" hidden></p>
+          <p class="prefill-note" id="tipsPrefill" hidden></p>
+          <script type="application/json" id="tipTitleMap" set:html={tipTitleJson}></script>
         </div>
         <div class="field field-full">
           <label for="q-need">想解决的问题 <span class="req" aria-hidden="true">*</span></label>
@@ -525,6 +535,7 @@ const contacts = [
     resources: ['资源中心', 'Resources page'],
     insights: ['文章页', 'Article page'],
     about: ['讲师介绍页', 'About page'],
+    tips: ['148 项技巧目录', '148 Copilot tips catalog'],
   };
   const query = new URLSearchParams(window.location.search);
   const fromKey = query.get('from') || '';
@@ -532,18 +543,63 @@ const contacts = [
     FROM_LABELS[fromKey] ||
     (location.pathname === '/' ? ['首页', 'Home page'] : location.pathname.startsWith('/courses/') ? ['课程体系', 'Courses'] : null);
   const paramCourse = query.get('course') || '';
+  let matchedCourseLabel = '';
   if (courseSelect && paramCourse) {
     const opt = Array.from(courseSelect.options).find((o) => o.value === paramCourse);
     if (opt && opt.value) {
       courseSelect.value = paramCourse;
-      if (coursePrefill) {
-        coursePrefill.textContent = isEn()
-          ? `Pre-filled from page: ${opt.textContent}. You can change it if needed.`
-          : `已从页面带入：${opt.textContent}，可直接修改。`;
+      matchedCourseLabel = (opt.textContent || '').trim();
+    }
+  }
+
+  // 从 148 项技巧目录带入的已选技巧（?from=tips&tips=001,002，白名单校验编号，最多 30 项）
+  const MAX_PICKED_TIPS = 30;
+  const tipsPrefill = document.getElementById('tipsPrefill');
+  let tipTitleById: Record<string, string> = {};
+  try {
+    tipTitleById = JSON.parse(document.getElementById('tipTitleMap')?.textContent || '{}');
+  } catch {
+    tipTitleById = {};
+  }
+  const rawTipIds = (query.get('tips') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => /^\d{3}$/.test(s) && Object.prototype.hasOwnProperty.call(tipTitleById, s));
+  const uniqueTipIds = Array.from(new Set(rawTipIds));
+  const pickedTips = uniqueTipIds.slice(0, MAX_PICKED_TIPS).map((id) => ({ id, title: tipTitleById[id] }));
+  const tipsTruncated = uniqueTipIds.length > MAX_PICKED_TIPS;
+
+  // 预填提示按当前语言渲染；英文词典异步加载完成后 i18n 会派发 site-lang-change
+  function renderPrefills() {
+    const en = isEn();
+    if (coursePrefill) {
+      if (matchedCourseLabel) {
+        coursePrefill.textContent = en
+          ? `Pre-filled from page: ${matchedCourseLabel}. You can change it if needed.`
+          : `已从页面带入：${matchedCourseLabel}，可直接修改。`;
         coursePrefill.hidden = false;
+      } else {
+        coursePrefill.hidden = true;
+      }
+    }
+    if (tipsPrefill) {
+      if (pickedTips.length) {
+        const sep = en ? '; ' : '、';
+        const preview = pickedTips
+          .slice(0, 3)
+          .map((t) => `${t.id} ${t.title}`)
+          .join(sep);
+        tipsPrefill.textContent = en
+          ? `Loaded from the tips catalog (${pickedTips.length} selected): ${preview}${pickedTips.length > 3 ? ` and ${pickedTips.length - 3} more` : ''}. They will be included in the email.`
+          : `已从技巧目录带入 ${pickedTips.length} 项想学的技巧：${preview}${pickedTips.length > 3 ? ` 等 ${pickedTips.length} 项` : ''}，会随邮件一并发送。`;
+        tipsPrefill.hidden = false;
+      } else {
+        tipsPrefill.hidden = true;
       }
     }
   }
+  renderPrefills();
+  document.addEventListener('site-lang-change', renderPrefills);
 
   document.querySelectorAll<HTMLElement>('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -610,6 +666,9 @@ const contacts = [
             'Company: ' + company,
             'Contact: ' + contact,
             courseText ? 'Preferred course: ' + courseText : '',
+            pickedTips.length ? `Selected tips (${pickedTips.length}):` : '',
+            ...pickedTips.map((t) => `${t.id} ${t.title}`),
+            tipsTruncated ? `(Only the first ${MAX_PICKED_TIPS} selected tips are included.)` : '',
             'Questions / goals: ' + need,
             size ? 'Expected attendees: ' + size : '',
             date ? 'Preferred date: ' + date : '',
@@ -622,6 +681,9 @@ const contacts = [
             '公司名称：' + company,
             '联系方式：' + contact,
             courseText ? '意向课程：' + courseText : '',
+            pickedTips.length ? `想学的技巧（${pickedTips.length} 项）：` : '',
+            ...pickedTips.map((t) => `${t.id} ${t.title}`),
+            tipsTruncated ? `（已选超过 ${MAX_PICKED_TIPS} 项，仅带入前 ${MAX_PICKED_TIPS} 项；完整清单见技巧目录页复制的清单）` : '',
             '想解决的问题：' + need,
             size ? '预计人数：' + size : '',
             date ? '期望日期：' + date : '',
