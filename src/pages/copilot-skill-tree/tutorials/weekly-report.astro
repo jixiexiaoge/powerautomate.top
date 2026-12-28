@@ -36,6 +36,23 @@ const jsonLd = [
     dateModified: '2026-12-19',
     mainEntityOfPage: url,
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: '如何用 Copilot 从邮件和会议纪要整理项目周报',
+    description:
+      '用 Microsoft 365 Copilot 或 Copilot Chat 把本周邮件、会议纪要和任务清单整理成一页可追溯的项目周报，并保留「未提及」项。',
+    image: 'https://powerautomate.top/images/skill-tree/result-weekly.webp',
+    inLanguage: 'zh-CN',
+    totalTime: 'PT10M',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: '准备三样材料', text: '准备本周相关邮件、会议纪要或回顾、任务清单；课堂或公开演示只用虚构、脱敏材料。' },
+      { '@type': 'HowToStep', position: 2, name: '选择入口', text: '有 Microsoft 365 Copilot 许可时直接引用邮件、会议回顾与任务文件；只有 Copilot Chat 时直接粘贴文本。' },
+      { '@type': 'HowToStep', position: 3, name: '粘贴提示词并补充资料', text: '使用提示词先让 Copilot 输出一版周报草稿，再按意见迭代修改。' },
+      { '@type': 'HowToStep', position: 4, name: '逐条核对来源', text: '回查进展来源，删除或标记找不到依据、或被自动补全的负责人和日期。' },
+      { '@type': 'HowToStep', position: 5, name: '人工确认后发送', text: 'Copilot 只产出草稿，经人工确认后再发送或同步任务。' },
+    ],
+  },
 ];
 ---
 
@@ -50,7 +67,8 @@ const jsonLd = [
   lead="周报难的不是写，而是从邮件、纪要和任务清单里找出「哪条有依据、哪条还没确认」。这篇教程用一份虚构的星桥项目数据，示范怎样让 Copilot 输出一页可追溯的项目周报，并保留「未提及」。"
   date="2026-12-19"
   readMins={5}
-  ogImage="/images/skill-tree/og-skill-tree.jpg"
+  ogImage="/images/skill-tree/result-weekly.webp"
+  ogImageAlt="星桥项目周报结果示意：本周结论、进展表格与风险提示"
   jsonLd={jsonLd}
   i18n={false}
 >

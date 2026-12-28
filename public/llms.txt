@@ -1,0 +1,52 @@
+# 机械小鸽 · 朱栋（Jeff Zhu）— powerautomate.top
+
+> 企业 AI 培训与实施顾问、连续五年 Microsoft MVP（微软最有价值专家）、LinkedIn Learning 课程讲师、Udemy 认证讲师、小鸽智能科技创办人。常驻苏州，面向制造业、外企与跨国团队提供中文/双语企业内训、定制工作坊、PoC 验证与项目实施。
+
+## 核心数据（统计截至 2026 年 12 月）
+- 服务企业及组织：150+ 家（含直接签约与培训机构合作）
+- 已登记学员所在企业：130+ 家
+- 累计培训交付：200+ 场
+- 累计培训人次：10,000+ 人次
+- 课程视频累计播放：200 万+
+
+## 主要页面
+- [首页（企业 AI 内训入口与咨询）](https://powerautomate.top/)
+- [讲师介绍（朱栋 Jeff）](https://powerautomate.top/aboutjeff/)
+- [2027 课程体系与选课指南（9 大系列 23 门课程）](https://powerautomate.top/courses/)
+- [机构合作（培训机构与咨询伙伴对接）](https://powerautomate.top/partners/)
+- [资源中心（按岗位分组的公开教程与案例）](https://powerautomate.top/resources/)
+- [文章与课程设计指南](https://powerautomate.top/insights/)
+- [隐私与数据保密说明](https://powerautomate.top/privacy/)
+
+## 核心课程落地页
+- [Microsoft 365 Copilot 企业内训](https://powerautomate.top/courses/microsoft-365-copilot/)
+- [Copilot Studio 企业智能体培训](https://powerautomate.top/courses/copilot-studio/)
+- [制造业采购 AI 培训（报价对比、核价与定点前询价）](https://powerautomate.top/courses/procurement-ai/)
+- [Power Automate 云端自动化企业培训（87 场交付）](https://powerautomate.top/courses/power-automate/)
+- [Power Automate Desktop 桌面自动化企业培训](https://powerautomate.top/courses/power-automate-desktop/)
+- [Power BI 数据分析与可视化实战培训](https://powerautomate.top/courses/power-bi/)
+- [Power Apps 低代码业务应用开发培训](https://powerautomate.top/courses/power-apps/)
+- [GitHub Copilot 软件开发全流程实战培训](https://powerautomate.top/courses/github-copilot/)
+
+## 公开学习资源与演示案例
+- [Microsoft 365 Copilot 技能树（24 个工具 / 100 项技能 / 3 个可交互案例）](https://powerautomate.top/copilot-skill-tree/)
+- [教程：如何用 Copilot 从邮件和会议纪要整理项目周报](https://powerautomate.top/copilot-skill-tree/tutorials/weekly-report/)
+- [教程：如何用 Excel Copilot 做可交互销售看板](https://powerautomate.top/copilot-skill-tree/tutorials/excel-sales-dashboard/)
+- [教程：Copilot 做供应商报价对比（缺失运费不按零处理）](https://powerautomate.top/copilot-skill-tree/tutorials/supplier-quote-comparison/)
+- [Microsoft 365 Copilot 148 项企业实战技巧目录（含 18 篇免费微课）](https://powerautomate.top/copilot-tips/)
+- [Copilot Studio 企业智能体公开演示案例库（10 个场景）](https://powerautomate.top/cases/copilot-studio/)
+- [M365 Copilot 内置 Agents 矩阵（10 个）](https://powerautomate.top/cases/copilot-studio/M365-Copilot-Agents/)
+- [Power Platform 技术底座知识卡（10 张）](https://powerautomate.top/cases/copilot-studio/Power-Platform-Cards/)
+- [M365 Copilot 办公协同知识卡（9 张）](https://powerautomate.top/cases/copilot-studio/M365-Copilot-Cards/)
+
+## 课程设计文章
+- [只有 Copilot Chat，企业培训怎么安排？](https://powerautomate.top/insights/copilot-chat-training/)
+- [Copilot Studio 培训：业务人员和 IT 应该分班吗？](https://powerautomate.top/insights/copilot-studio-training/)
+
+## 联系方式
+- 电话 / 微信：133 4581 8119
+- 邮箱：zhudongjer@hotmail.com
+- LinkedIn：https://cn.linkedin.com/in/jeffzhudong/zh-cn
+- Bilibili：https://space.bilibili.com/40097653
+- GitHub：https://github.com/jixiexiaoge
+- 网站：https://powerautomate.top/

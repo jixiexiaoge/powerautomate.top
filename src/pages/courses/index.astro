@@ -18,6 +18,11 @@ const courseBySlug = Object.fromEntries(courses.map((c) => [c.slug, c]));
 const deepLinks: Record<string, string> = {
   'copilot-office': '/courses/microsoft-365-copilot/',
   'copilot-studio': '/courses/copilot-studio/',
+  'power-automate-cloud': '/courses/power-automate/',
+  'power-automate-desktop': '/courses/power-automate-desktop/',
+  'power-bi': '/courses/power-bi/',
+  'power-apps': '/courses/power-apps/',
+  'github-copilot': '/courses/github-copilot/',
 };
 const allCatalogCourses = catalog.series.flatMap((s) =>
   s.courses.map((c) => ({ ...c, series: s.name }))
@@ -89,7 +94,7 @@ const rolePicks = [
     outcome: '环境与权限清单、连接器/工作流原型、发布检查表',
     links: [
       { href: '/courses/copilot-studio/', label: 'Copilot Studio 企业智能体培训' },
-      { href: '#github-copilot', label: 'GitHub Copilot 软件开发全流程实战' },
+      { href: '/courses/github-copilot/', label: 'GitHub Copilot 软件开发全流程实战' },
     ],
     from: 'role-it',
     course: 'copilot-studio',

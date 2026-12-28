@@ -1,0 +1,52 @@
+---
+import CoreCourseLanding from '../../components/CoreCourseLanding.astro';
+---
+
+<CoreCourseLanding
+  slug="power-bi"
+  pagePath="/courses/power-bi/"
+  title="Power BI 企业培训｜数据分析、Power Query 建模、DAX 与管理看板实战"
+  description="Power BI 数据分析与可视化实战企业内训：涵盖 Excel/SharePoint/Dataverse 数据接入、Power Query 清洗建模、DAX 核心度量值、管理看板设计与定时刷新。"
+  keywords="Power BI 培训,Power BI 企业内训,Power Query 建模,DAX 培训,管理看板培训,商业智能 BI 培训,朱栋,机械小鸽"
+  h1="Power BI 数据分析与可视化实战培训"
+  lead="从分散的 Excel 报表升级到可交互、可定时刷新的管理看板。系统掌握 Power Query 数据清洗、星型模型与日期表、DAX 核心度量值、可视化图表选型及 Copilot 辅助问数。"
+  workload="PT6H"
+  extraRequirements={[
+    '学员电脑提前安装最新版 Power BI Desktop（Windows 环境）',
+    '如需演示发布共享与定时刷新，需确认 Power BI 工作区与网关权限',
+    '建议使用脱敏的销售、财务、产线或供应链 Excel 样例表作为课堂素材',
+  ]}
+  caseTitle="典型场景：从多表手工汇总到一页可交互管理看板"
+  caseSummary="销售、财务与运营团队常常每周耗费大量时间手工拼表出周报。课堂以脱敏经营数据为例，完整跑通从数据到决策的链路："
+  caseBullets={[
+    '数据清洗与合并：用 Power Query 批量清洗多份明细表，固化可重复刷新步骤',
+    '数据建模与 DAX：搭建事实表/维度表关系与日期表，编写同比、环比与达成率度量值',
+    '交互看板设计：按管理层阅读逻辑布局 KPI 指标卡、趋势图与下钻筛选器',
+    '发布与协作：配置共享权限、定时刷新及 Copilot 辅助生成摘要与自然语言问数',
+  ]}
+  faqs={[
+    {
+      q: '没有数据库基础，只会 Excel 能学好 Power BI 吗？',
+      a: '完全可以。课程从熟悉的 Excel 业务数据切入，先讲 Power Query 清洗和清晰的表间关系，再讲最常用的 DAX 核心度量值，帮助业务人员实现从手工透视表到自动化看板的跨越。',
+    },
+    {
+      q: '1 天和 2 天课程安排有什么差别？',
+      a: '1 天版覆盖 Power Query 清洗、基础建模、常用 DAX 与一页交互式看板；2 天版增加复杂口径 DAX 练习、多页下钻、行级权限（RLS）设计及企业发布运维规范。',
+    },
+    {
+      q: '课程会结合企业自己的 KPI 报表定制吗？',
+      a: '可以。课前收集脱敏后的样例表与常用指标口径，课堂练习直接围绕贵司销售、财务、库存或产线关注的核心指标展开。',
+    },
+    {
+      q: 'Power BI 和 Excel Copilot 做看板怎么选？',
+      a: '临时单次汇报、小规模明细可用 Excel Copilot 快速出图和简报；多源长期经营分析、团队共享与定时自动刷新，推荐使用 Power BI。',
+    },
+  ]}
+  related={[
+    { href: '/copilot-skill-tree/tutorials/excel-sales-dashboard/', title: '教程：用 Excel Copilot 做可交互销售看板', desc: '虚构销售数据样例、可复制提示词与核对方法' },
+    { href: '/courses/microsoft-365-copilot/', title: 'Microsoft 365 Copilot 企业内训', desc: '全员与财务/采购/运营部门 AI 办公提效' },
+    { href: '/courses/power-automate/', title: 'Power Automate 云端自动化', desc: '自动刷新数据、异常告警与审批通知联动' },
+    { href: '/courses/power-apps/', title: 'Power Apps 低代码业务应用开发', desc: '将业务数据采集从 Excel 迁移至低代码应用' },
+    { href: '/courses/', title: '完整 23 门课程与选课指南', desc: '9 大系列、6 条选课路径与 5 大业务场景' },
+  ]}
+/>

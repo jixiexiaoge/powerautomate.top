@@ -1,0 +1,53 @@
+---
+import CoreCourseLanding from '../../components/CoreCourseLanding.astro';
+---
+
+<CoreCourseLanding
+  slug="power-automate-cloud"
+  pagePath="/courses/power-automate/"
+  title="Power Automate 企业培训｜云端流程自动化、审批流与 500+ 连接器实战"
+  description="Power Automate 云端自动化企业内训：已交付 87 场、覆盖 26 家企业及组织。涵盖触发器、审批流、定时任务、跨系统同步、500+ 连接器、Copilot 辅助开发与错误处理监控。"
+  keywords="Power Automate 培训,Power Automate 企业内训,Power Automate 云端自动化,审批流自动化,微软自动化培训,Power Platform 内训,朱栋,机械小鸽"
+  h1="Power Automate 云端自动化企业培训"
+  lead="已交付 87 场、覆盖 26 家企业及组织的旗舰自动化课程。把邮件通知、表单收集、多级审批与跨系统数据同步交给云端流，用贴近岗位的任务让业务与 IT 当堂搭出可跑通的流程。"
+  workload="PT6H"
+  extraRequirements={[
+    '确认 Microsoft 365 与 Power Automate 许可范围（标准连接器 / 高级连接器权限）',
+    '确认企业 DLP 数据丢失防护策略允许演练 Outlook、Teams、SharePoint、Excel 等常用连接器',
+    '建议提前整理 1–2 个本部门高频重复的审批或通知流程作为课堂练习素材',
+  ]}
+  caseTitle="典型场景：审批流、通知提醒与跨系统数据同步"
+  caseSummary="在财务、采购、HR 与供应链团队中，经常需要人工收集表单、逐级催批、抄送结果并录入台账。课程以脱敏表单与台账数据为例，带学员从零搭通完整云端流："
+  caseBullets={[
+    '触发与收集：从 Forms、SharePoint 列表或邮件触发，自动校验必填信息与附件',
+    '审批与通知：配置串行/并行审批、超时提醒与 Teams / Outlook 自动结果通知',
+    '容错与运维：加入作用域（Scope）异常捕获、失败告警与运行历史排查思路',
+    '与 Copilot / 桌面流衔接：演示 Copilot 辅助建流，以及需要操作旧系统时如何桥接桌面流',
+  ]}
+  faqs={[
+    {
+      q: '没有编程基础的业务同事能学会 Power Automate 吗？',
+      a: '可以。课程从触发器、条件、循环与常用办公连接器讲起，零代码也能上手搭出邮件提醒、表单归档和审批流；进阶表达式、API 与监控治理可按 IT 或骨干需求分层展开。',
+    },
+    {
+      q: 'Power Automate 全球版和世纪互联（21V）版课程一样吗？',
+      a: '核心理念和流程编排一致，但在连接器数量、Copilot 辅助能力与部分 AI 功能上存在差异。课前会与贵司确认租户环境（全球版 / 21V），再敲定课堂演练内容。',
+    },
+    {
+      q: '和 Power Automate Desktop 桌面自动化有什么区别？',
+      a: '云端流适合通过 API / 连接器直接打通 M365、ERP、邮件与数据库；桌面流适合处理没有 API 的老旧客户端、SAP GUI、本地 Excel / PDF 批量操作。两者可以联动配合，必要时可组合成 2 天课。',
+    },
+    {
+      q: '1 天和 2 天怎么选？',
+      a: '1 天适合入门与常用办公流程（审批、表单、邮件、SharePoint 同步）；2 天增加复杂数据处理、错误处理与运维监控、自定义连接器或与 Copilot Studio / 桌面流的联合演练。',
+    },
+  ]}
+  related={[
+    { href: '/courses/power-automate-desktop/', title: 'Power Automate Desktop 桌面自动化', desc: 'Excel / PDF / 浏览器与旧系统桌面任务自动化' },
+    { href: '/courses/copilot-studio/', title: 'Copilot Studio 企业智能体培训', desc: '让智能体调用 Power Automate 流程实现对话即办理' },
+    { href: '/courses/power-apps/', title: 'Power Apps 低代码业务应用开发', desc: '搭配表单应用与 Dataverse 形成完整业务闭环' },
+    { href: '/courses/microsoft-365-copilot/', title: 'Microsoft 365 Copilot 企业内训', desc: '面向全员与业务部门的 AI 智能办公实战' },
+    { href: '/cases/copilot-studio/', title: 'Copilot 企业案例库', desc: '含公共邮箱自动处理、工单分流与主动预警等联动场景' },
+    { href: '/courses/', title: '完整 23 门课程与选课指南', desc: '9 大系列、6 条选课路径与 5 大业务场景' },
+  ]}
+/>

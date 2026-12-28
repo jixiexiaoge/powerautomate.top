@@ -36,6 +36,23 @@ const jsonLd = [
     dateModified: '2026-12-19',
     mainEntityOfPage: url,
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: '如何用 Excel Copilot 做可交互销售看板',
+    description:
+      '用 Excel Copilot 或 Microsoft 365 Copilot 将区域销售实际与目标数据做成支持区域筛选与指标同步重算的可交互销售看板。',
+    image: 'https://powerautomate.top/images/skill-tree/result-sales.webp',
+    inLanguage: 'zh-CN',
+    totalTime: 'PT15M',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: '在 Excel 建表', text: '输入「区域 / 实际销售 / 销售目标」并转换为表格（Ctrl+T），保存到 OneDrive 或 SharePoint 并开启自动保存。' },
+      { '@type': 'HowToStep', position: 2, name: '对齐计算口径', text: '先让 Excel Copilot 列出合计、达成率公式与 100% 目标线阈值，核对无误后再生成看板。' },
+      { '@type': 'HowToStep', position: 3, name: '生成单文件 HTML 看板', text: '在支持生成文件的 Copilot 入口粘贴提示词与虚构数据输出 HTML 看板，切换区域验证指标同步重算。' },
+      { '@type': 'HowToStep', position: 4, name: 'Excel 原生替代方案', text: '如仅留在 Excel 内，可基于数据透视表与区域切片器实现联动看板。' },
+      { '@type': 'HowToStep', position: 5, name: '发布前检查共享范围', text: '确认不包含真实客户数据，并核查目标站点访问权限与数据使用策略。' },
+    ],
+  },
 ];
 ---
 
@@ -50,7 +67,8 @@ const jsonLd = [
   lead="三个区域、两组数字：实际销售与目标。用虚构数据让 Excel Copilot 先算清达成率口径，再生成一页能按区域筛选、切换后指标同步重算的销售看板。"
   date="2026-12-19"
   readMins={6}
-  ogImage="/images/skill-tree/og-skill-tree.jpg"
+  ogImage="/images/skill-tree/result-sales.webp"
+  ogImageAlt="区域销售简报结果示意：实际销售、目标、达成率与区域进度条"
   jsonLd={jsonLd}
   i18n={false}
 >

@@ -1,0 +1,183 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortalNavbar from '../../components/PortalNavbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '隐私与数据保密说明', item: 'https://powerautomate.top/privacy/' },
+    ],
+  },
+];
+---
+
+<Layout
+  title="隐私与数据保密说明｜机械小鸽 · powerautomate.top"
+  description="说明 powerautomate.top 的咨询信息处理方式、网站统计口径、企业内训课堂数据脱敏与保密边界。"
+  keywords="隐私政策,数据保密说明,企业内训保密,Copilot 数据安全,机械小鸽"
+  jsonLd={jsonLd}
+  i18n={false}
+>
+  <PortalNavbar showLang={false} />
+  <main id="main" class="priv-page">
+    <header class="priv-hero">
+      <div class="priv-wrap">
+        <nav class="priv-crumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <span>隐私与数据保密说明</span>
+        </nav>
+        <h1>隐私与数据保密说明</h1>
+        <p class="priv-lead">
+          面向企业采购、HR、IT 与合规团队，清晰说明本网站如何处理咨询信息，以及企业内训与演示场景中的数据使用与保密边界。
+        </p>
+        <p class="priv-meta">小鸽智能科技 · 朱栋（Jeff）· 更新于 2026-12-28</p>
+      </div>
+    </header>
+
+    <div class="priv-wrap priv-body">
+      <section class="priv-card">
+        <h2>1. 网站咨询信息处理</h2>
+        <p>
+          本站为静态展示站点，咨询表单在浏览器端整理您填写的公司名称、联系方式、意向课程与需求描述，用于生成邮件草稿或供您一键复制后通过微信/邮件发送。表单本身不会将您填写的内容静默写入第三方营销数据库。
+        </p>
+        <p>
+          您主动通过邮件（<code>zhudongjer@hotmail.com</code>）、电话或微信（<code>133 4581 8119</code>）提供的联络信息，仅用于内训需求沟通、方案评估与报价回复，不会向无关第三方出售或共享。
+        </p>
+      </section>
+
+      <section class="priv-card">
+        <h2>2. 网站访问统计与 Cookie</h2>
+        <p>
+          本站使用 Cloudflare Web Analytics（无 Cookie 统计方案）了解页面整体访问情况，不用于跨站广告追踪。本站仅在浏览器本地存储（<code>localStorage</code>）中保存界面偏好（如语言切换状态、演示页面亮/深色背景选择）。
+        </p>
+      </section>
+
+      <section class="priv-card">
+        <h2>3. 企业内训中的数据脱敏与保密边界</h2>
+        <ul>
+          <li><strong>优先使用脱敏或模拟数据：</strong>公开演示页面、免费微课、案例库与技能树所展示的数据均为虚构或脱敏改编场景，不指代具体企业或真实经营数据。</li>
+          <li><strong>真实业务材料需企业审批：</strong>如企业希望在定制内训或工作坊中使用真实业务文档、报价单或报表，请先完成内部脱敏与安全审批，并遵循贵司 Microsoft 365 租户的 DLP、敏感标签与数据使用政策。</li>
+          <li><strong>不用于公开模型训练或对外展示：</strong>培训过程中接触的企业资料、问题与截图，未经明确书面授权，不会用于公开案例展示、营销素材或外部模型训练。</li>
+          <li><strong>录制与材料留存：</strong>如需课堂录屏或内部回看，双方应在合作前约定录制范围、存储位置、访问权限与保密期限。</li>
+        </ul>
+      </section>
+
+      <section class="priv-card">
+        <h2>4. 统计口径与案例说明</h2>
+        <p>
+          本站涉及的服务企业数、学员所在企业数、交付场次等统计截至 2026 年 12 月，包含直接签约与培训机构合作交付；页面提及的企业名称仅用于说明学员来源与交付经验，不代表相关企业对本站的公开背书或商标授权。
+        </p>
+      </section>
+
+      <section class="priv-card">
+        <h2>5. 联系与更正</h2>
+        <p>
+          如对本站内容、企业名称展示、隐私或保密安排有任何疑问或更正需求，请联系：
+          <a href="mailto:zhudongjer@hotmail.com">zhudongjer@hotmail.com</a>，或致电 / 微信
+          <a href="tel:13345818119">133 4581 8119</a>（朱栋）。
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .priv-page {
+    background: var(--bg);
+    color: var(--text-1);
+    padding-bottom: 64px;
+  }
+  .priv-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .priv-hero {
+    padding: clamp(112px, 14vh, 144px) 0 40px;
+    color: #fff;
+    background: linear-gradient(135deg, #06233f 0%, #0a4173 60%, #0a66c2 100%);
+  }
+  .priv-crumb {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .priv-crumb a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .priv-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .priv-lead {
+    max-width: 700px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .priv-meta {
+    margin-top: 14px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .priv-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 28px;
+  }
+  .priv-card {
+    padding: clamp(20px, 3vw, 28px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .priv-card h2 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text-1);
+  }
+  .priv-card p,
+  .priv-card li {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-2);
+  }
+  .priv-card p + p {
+    margin-top: 10px;
+  }
+  .priv-card ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+  .priv-card a {
+    color: var(--brand-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .priv-card code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import CoreCourseLanding from '../../components/CoreCourseLanding.astro';
+---
+
+<CoreCourseLanding
+  slug="power-automate-desktop"
+  pagePath="/courses/power-automate-desktop/"
+  title="Power Automate Desktop 企业培训｜桌面自动化、Excel/PDF 与 SAP GUI 实战"
+  description="Power Automate Desktop（PAD）桌面自动化企业内训：涵盖流程录制、Excel/PDF/邮件/浏览器自动化、异常重试与云端流联动，适合财务、运营、采购与 IT。"
+  keywords="Power Automate Desktop 培训,PAD 培训,桌面自动化培训,微软 RPA 培训,SAP GUI 自动化,Excel PDF 批量处理,朱栋,机械小鸽"
+  h1="Power Automate Desktop 桌面自动化企业培训"
+  lead="把报表汇总、数据导出、PDF 归档、浏览器批量录入与旧系统操作交给桌面流，掌握变量、条件、循环、异常处理与云端流联动，解决「没有接口的最后一公里」重复工作。"
+  workload="PT6H"
+  extraRequirements={[
+    'Windows 10 / 11 桌面环境并预装 Power Automate Desktop 客户端',
+    '涉及浏览器自动化时建议确认 Edge / Chrome 扩展已启用',
+    '如需演练 SAP GUI 或内部系统自动化，须提前获企业授权并准备测试账号',
+  ]}
+  caseTitle="典型场景：批量表格汇总、PDF 处理与业务系统录单"
+  caseSummary="在财务对账、供应链导数和运营报表岗位中，大量工作依赖人工在本地 Excel、文件夹、PDF 与业务系统间来回复制粘贴。课堂围绕脱敏样例演练："
+  caseBullets={[
+    '文件与表格自动化：批量读取多份 Excel 报表、清洗字段并汇总至总表',
+    '邮件与 PDF 处理：按规则下载附件、分类归档并提取关键文本信息',
+    'Web 与客户端 UI 自动化：使用元素选择器稳健定位控件并增加异常处理与日志',
+    '云端流桥接：演示如何由 Power Automate 云端流定时触发桌面流',
+  ]}
+  faqs={[
+    {
+      q: '零基础业务人员能学 Power Automate Desktop 吗？',
+      a: '可以。课程从可视化录制器和基础动作讲起，循序渐进到变量、循环、子流与异常处理，不需要编写传统程序代码。',
+    },
+    {
+      q: 'PAD 可以和 SAP GUI 或没有 API 的旧系统配合吗？',
+      a: '可以。对于没有开放 API 的桌面客户端或网页系统，PAD 可以通过 UI 自动化或脚本动作实现批量查询与录入；但企业实际落地前需核查系统授权、稳定性与账号安全。',
+    },
+    {
+      q: 'Mac 电脑可以参加实操吗？',
+      a: 'Power Automate Desktop 仅支持 Windows 系统。如部分学员使用 Mac，建议提前准备 Windows 测试机、虚拟机或结对操作。',
+    },
+    {
+      q: '和影刀等 RPA 工具思路相通吗？',
+      a: '非常相通，核心都是流程拆解、元素定位、变量控制与异常处理。PAD 的优势在于与 Microsoft 365、Power Automate 云端流及微软生态原生衔接。',
+    },
+  ]}
+  related={[
+    { href: '/courses/power-automate/', title: 'Power Automate 云端自动化', desc: '跨系统 API 连接、审批流与定时触发' },
+    { href: '/courses/power-bi/', title: 'Power BI 数据分析与可视化实战', desc: '自动化采集后的建模、分析与管理看板' },
+    { href: '/courses/power-apps/', title: 'Power Apps 低代码业务应用开发', desc: '用低代码表单逐步替代人工 Excel 收集' },
+    { href: '/courses/procurement-ai/', title: '制造业采购 AI 培训', desc: '报价口径统一、比价与异常识别实战' },
+    { href: '/courses/', title: '完整 23 门课程与选课指南', desc: '9 大系列、6 条选课路径与 5 大业务场景' },
+  ]}
+/>

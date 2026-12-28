@@ -300,8 +300,8 @@ const jsonLd = [
         <div class="st-tut-grid">
           {cases.map((c) => (
             <article class="st-tut-card">
-              <a class="st-tut-thumb" href={c.tutorial} aria-hidden="true" tabindex="-1">
-                <img src={`/images/skill-tree/result-${c.id}.webp`} alt="" width="720" height="420" loading="lazy" decoding="async" />
+              <a class="st-tut-thumb" href={c.tutorial} tabindex="-1">
+                <img src={`/images/skill-tree/result-${c.id}.webp`} alt={`${c.title}结果示意`} width="720" height="420" loading="lazy" decoding="async" />
               </a>
               <div class="st-tut-body">
                 <span class="st-tut-tag">{c.order} · {c.short}</span>

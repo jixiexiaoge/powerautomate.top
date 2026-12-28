@@ -36,6 +36,23 @@ const jsonLd = [
     dateModified: '2026-12-19',
     mainEntityOfPage: url,
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: '如何用 Copilot 做供应商报价对比',
+    description:
+      '统一按含税单价 × 数量 + 运费 + 其他费用对比两家供应商报价，缺失项标注「未提供」而不是按 0 计算。',
+    image: 'https://powerautomate.top/images/skill-tree/result-quote.webp',
+    inLanguage: 'zh-CN',
+    totalTime: 'PT10M',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: '把报价整理成文本或表格', text: '仅保留原文给出的字段；原文没有的字段留空或写「未提供」，不要补 0。' },
+      { '@type': 'HowToStep', position: 2, name: '选择入口', text: '有 Microsoft 365 Copilot 许可时在 Excel 表格内调用；只有 Copilot Chat 时直接粘贴报价文本。' },
+      { '@type': 'HowToStep', position: 3, name: '粘贴提示词', text: '要求 Copilot 先输出逐项对比表与缺失项，再输出结论和追问清单。' },
+      { '@type': 'HowToStep', position: 4, name: '手工复算关键数字', text: '至少复算各供应商总价与差额各一遍，核对结果准确性。' },
+      { '@type': 'HowToStep', position: 5, name: '发出前确认缺失项', text: '把缺失项与追问清单发给供应商或采购负责人确认，再决定是否议价或定点。' },
+    ],
+  },
 ];
 ---
 
@@ -50,7 +67,8 @@ const jsonLd = [
   lead="两家报价都含税、同交期，一家单价低但要另付运费，另一家包邮。把「没写运费」当成 0，可能让结论直接反过来。用这份虚构样例走一遍：逐项对比表、已知条件下的最低价，以及必须追问供应商的缺失项。"
   date="2026-12-19"
   readMins={5}
-  ogImage="/images/skill-tree/og-skill-tree.jpg"
+  ogImage="/images/skill-tree/result-quote.webp"
+  ogImageAlt="供应商报价对比结果示意：逐项对比表与缺失运费风险提示"
   jsonLd={jsonLd}
   i18n={false}
 >

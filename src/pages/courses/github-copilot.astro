@@ -1,0 +1,51 @@
+---
+import CoreCourseLanding from '../../components/CoreCourseLanding.astro';
+---
+
+<CoreCourseLanding
+  slug="github-copilot"
+  pagePath="/courses/github-copilot/"
+  title="GitHub Copilot 企业培训｜CLI、IDE、桌面与云端四端研发提效实战"
+  description="面向研发与 IT 团队的 GitHub Copilot 全流程实战培训：覆盖终端 CLI、IDE 插件、桌面端与云端 Agents，涵盖需求拆解、代码生成、单元测试、重构、PR 评审与安全治理。"
+  keywords="GitHub Copilot 培训,GitHub Copilot 企业内训,AI 编程培训,研发提效工作坊,GitHub Copilot CLI,代码评审 AI,朱栋,机械小鸽"
+  h1="GitHub Copilot 软件开发全流程实战培训"
+  lead="面向研发工程师与技术负责人的工程效能课。打通终端 CLI、IDE 插件、桌面 App 与云端 Agents 四端协同，围绕需求拆解、编码测试、重构与 PR 评审，练透上下文工程与代码安全边界。"
+  workload="PT6H"
+  extraRequirements={[
+    '每位参训学员具备可用 GitHub Copilot 授权及常用 IDE（如 VS Code）',
+    '提前准备练习仓库（建议使用脱敏或公开示例项目，避免未授权核心代码外发）',
+    '如需演练 CLI 与云端工作流，请确认企业网络策略与 GitHub 权限设置',
+  ]}
+  caseTitle="典型场景：从需求拆解到单元测试与 PR 评审的闭环工作流"
+  caseSummary="在真实研发团队中，AI 辅助编程的关键不只是「补全一行代码」，而是稳定可控的上下文与工程规范。课堂以示例仓库全流程演练："
+  caseBullets={[
+    '需求与方案拆解：结合项目上下文将模糊需求转为可执行任务与接口草稿',
+    '编码与重构：用清晰的指令与规范文件（如 Instructions）约束风格与架构边界',
+    '测试与质量：快速生成单元测试与边界用例，辅助定位缺陷与重构遗留代码',
+    '评审与安全治理：生成 PR 摘要、识别明显安全风险，并明确人工 Code Review 职责',
+  ]}
+  faqs={[
+    {
+      q: '这门课适合只做补全的初学者，还是有经验的研发团队？',
+      a: '都适合。对于初学者重点建立四端入口与提问习惯；对于有经验的研发团队，重点在上下文工程、仓库级规范约束、CLI 自动化、单元测试与 PR 评审治理。',
+    },
+    {
+      q: '课程会讲代码安全、隐私和团队规范吗？',
+      a: '会。除了提效技巧，课堂会专门梳理组织级策略、敏感信息规避、生成结果的测试验证以及 Code Review 把关责任，避免盲目采纳 AI 代码。',
+    },
+    {
+      q: '支持用我们公司自己的语言栈（Java / Python / C# / TypeScript）演示吗？',
+      a: '可以。课前沟通团队主力技术栈和工程工具链，课堂演示与实操任务可围绕主流语言和团队实际痛点定制。',
+    },
+    {
+      q: '非研发的业务团队该选这门课吗？',
+      a: '业务团队建议优先选择 Microsoft 365 Copilot 或 Power Platform 低代码系列；GitHub Copilot 面向研发、测试、DevOps 与 IT 开发团队。',
+    },
+  ]}
+  related={[
+    { href: '/courses/copilot-studio/', title: 'Copilot Studio 企业智能体培训', desc: '面向业务与 IT 的低代码智能体与 MCP/API 集成' },
+    { href: '/courses/power-automate/', title: 'Power Automate 云端自动化', desc: '打通审批、通知与企业系统连接器' },
+    { href: '/courses/power-apps/', title: 'Power Apps 低代码业务应用开发', desc: '快速构建内部业务表单与数据应用' },
+    { href: '/courses/', title: '完整 23 门课程与选课指南', desc: '9 大系列、6 条选课路径与 5 大业务场景' },
+  ]}
+/>

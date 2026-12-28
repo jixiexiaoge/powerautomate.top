@@ -137,9 +137,10 @@ const contacts = [
       </div>
       <pre class="result-text" id="resultText"></pre>
       <div class="result-actions">
-        <button type="button" class="btn btn-primary" id="copyInquiry">复制需求内容</button>
+        <button type="button" class="btn btn-primary" id="copyInquiry">复制需求内容（发微信推荐）</button>
         <a class="btn btn-ghost" id="mailtoLink" href="mailto:zhudongjer@hotmail.com">重新打开邮件</a>
         <button type="button" class="btn btn-ghost" data-copy="13345818119">复制微信号</button>
+        <button type="button" class="btn btn-ghost" data-copy="zhudongjer@hotmail.com">复制邮箱</button>
         <a class="btn btn-ghost" href="tel:13345818119">拨打 133 4581 8119</a>
       </div>
     </div>
@@ -525,6 +526,11 @@ const contacts = [
     'course-microsoft-365-copilot': ['Microsoft 365 Copilot 课程页', 'Microsoft 365 Copilot course page'],
     'course-copilot-studio': ['Copilot Studio 课程页', 'Copilot Studio course page'],
     'course-procurement-ai': ['制造业采购 AI 课程页', 'Procurement AI course page'],
+    'course-power-automate-cloud': ['Power Automate 云端自动化课程页', 'Power Automate Cloud course page'],
+    'course-power-automate-desktop': ['Power Automate Desktop 课程页', 'Power Automate Desktop course page'],
+    'course-power-bi': ['Power BI 课程页', 'Power BI course page'],
+    'course-power-apps': ['Power Apps 课程页', 'Power Apps course page'],
+    'course-github-copilot': ['GitHub Copilot 课程页', 'GitHub Copilot course page'],
     'tutorial-weekly': ['周报教程页', 'Weekly report tutorial'],
     'tutorial-quote': ['采购比价教程页', 'Supplier quote tutorial'],
     'tutorial-sales': ['销售看板教程页', 'Sales dashboard tutorial'],
@@ -542,7 +548,11 @@ const contacts = [
   const fromEntry =
     FROM_LABELS[fromKey] ||
     (location.pathname === '/' ? ['首页', 'Home page'] : location.pathname.startsWith('/courses/') ? ['课程体系', 'Courses'] : null);
-  const paramCourse = query.get('course') || '';
+  const COURSE_ALIASES: Record<string, string> = {
+    'power-automate': 'power-automate-cloud',
+  };
+  const rawCourse = query.get('course') || '';
+  const paramCourse = COURSE_ALIASES[rawCourse] || rawCourse;
   let matchedCourseLabel = '';
   if (courseSelect && paramCourse) {
     const opt = Array.from(courseSelect.options).find((o) => o.value === paramCourse);

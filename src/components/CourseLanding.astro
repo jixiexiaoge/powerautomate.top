@@ -11,18 +11,21 @@ interface Props {
   lead: string;
   meta: { label: string; value: string }[];
   jsonLd?: Record<string, unknown>[];
+  ogImage?: string;
+  ogImageAlt?: string;
+  contactCourse?: string;
 }
 
-const { title, description, keywords, h1, lead, meta, jsonLd } = Astro.props;
+const { title, description, keywords, h1, lead, meta, jsonLd, ogImage, ogImageAlt, contactCourse } = Astro.props;
 
 // 课程页咨询入口带入课程与来源，咨询区自动预填
-const courseSlug = Astro.url.pathname.split('/').filter(Boolean)[1] || '';
+const courseSlug = contactCourse || Astro.url.pathname.split('/').filter(Boolean)[1] || '';
 const contactHref = courseSlug
   ? `/?course=${courseSlug}&from=course-${courseSlug}#contact`
   : '/?from=courses#contact';
 ---
 
-<Layout title={title} description={description} keywords={keywords} jsonLd={jsonLd}>
+<Layout title={title} description={description} keywords={keywords} jsonLd={jsonLd} ogImage={ogImage} ogImageAlt={ogImageAlt}>
   <PortalNavbar />
   <main id="main" class="cl-page">
     <section class="cl-hero">
@@ -90,6 +93,10 @@ const contactHref = courseSlug
         </p>
       </div>
     </section>
+    <div class="cl-mobile-bar" role="region" aria-label="快捷咨询">
+      <a class="cl-mobile-bar-call" href="tel:13345818119">电话 / 微信</a>
+      <a class="cl-mobile-bar-cta" href={contactHref}>获取企业内训方案</a>
+    </div>
   </main>
   <Footer />
 </Layout>
@@ -585,6 +592,10 @@ const contactHref = courseSlug
       grid-template-columns: 1fr;
     }
   }
+  .cl-mobile-bar {
+    display: none;
+  }
+
   @media (max-width: 680px) {
     .cl-hero {
       padding: 116px 0 44px;
@@ -610,6 +621,45 @@ const contactHref = courseSlug
     }
     .cl-cta-actions .cl-btn {
       width: 100%;
+    }
+    .cl-cta-section {
+      padding-bottom: 108px;
+    }
+    .cl-mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 24px rgba(10, 37, 64, 0.08);
+    }
+    .cl-mobile-bar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .cl-mobile-bar-call {
+      color: var(--brand-1);
+      background: #f2f8ff;
+      border: 1px solid #c9e1f6;
+    }
+    .cl-mobile-bar-cta {
+      color: #fff;
+      background: var(--brand-grad, linear-gradient(135deg, #0a66c2, #0a66c2));
+      box-shadow: 0 6px 16px rgba(10, 102, 194, 0.28);
     }
   }
 </style>

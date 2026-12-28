@@ -1,0 +1,276 @@
+---
+import CourseLanding from './CourseLanding.astro';
+import CourseSample from './CourseSample.astro';
+import courses from '../data/courses.json';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface RelatedItem {
+  href: string;
+  title: string;
+  desc: string;
+}
+
+interface Props {
+  slug: string;
+  pagePath: string;
+  title: string;
+  description: string;
+  keywords: string;
+  h1: string;
+  lead: string;
+  workload?: string;
+  faqs: FaqItem[];
+  related: RelatedItem[];
+  extraRequirements?: string[];
+  caseTitle?: string;
+  caseSummary?: string;
+  caseBullets?: string[];
+}
+
+const {
+  slug,
+  pagePath,
+  title,
+  description,
+  keywords,
+  h1,
+  lead,
+  workload = 'PT6H',
+  faqs,
+  related,
+  extraRequirements = [],
+  caseTitle,
+  caseSummary,
+  caseBullets = [],
+} = Astro.props;
+
+const course = courses.find((c) => c.slug === slug);
+if (!course) throw new Error(`Unknown course slug: ${slug}`);
+
+const canonicalUrl = `https://powerautomate.top${pagePath}`;
+const topClients = course.clients.slice(0, 8);
+const requirements = [course.env, ...extraRequirements];
+
+const meta = [
+  { label: '适合对象', value: course.audience },
+  { label: '建议时长', value: course.duration },
+  { label: '历史交付', value: `已交付 ${course.sessions} 场 · ${course.clientCount} 家企业` },
+  { label: '课前确认', value: course.env },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://powerautomate.top/' },
+      { '@type': 'ListItem', position: 2, name: '课程体系', item: 'https://powerautomate.top/courses/' },
+      { '@type': 'ListItem', position: 3, name: h1, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: h1,
+    description,
+    image: `https://powerautomate.top${course.cover}`,
+    provider: { '@type': 'Organization', name: '小鸽智能科技', sameAs: 'https://powerautomate.top/' },
+    instructor: { '@type': 'Person', name: '朱栋（Jeff Zhu）', jobTitle: '企业 AI 培训与实施顾问｜Microsoft MVP' },
+    inLanguage: 'zh-CN',
+    url: canonicalUrl,
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: ['onsite', 'online'],
+      courseWorkload: workload,
+      location: '企业现场 / 线上',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<CourseLanding
+  title={title}
+  description={description}
+  keywords={keywords}
+  h1={h1}
+  lead={lead}
+  meta={meta}
+  jsonLd={jsonLd}
+  ogImage={course.cover}
+  ogImageAlt={`${course.title}课程封面`}
+  contactCourse={course.slug}
+>
+  <section class="cl-section" id="overview">
+    <div class="cl-wrap">
+      <span class="cl-kicker">{course.category}</span>
+      <h2 class="cl-h2">{course.tagline}：{course.title}</h2>
+      <p class="cl-p">{course.desc}</p>
+      <div class="cl-badge-row">
+        {course.points.map((pt) => (
+          <span class="cl-badge">{pt}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section cl-section-tint" id="curriculum">
+    <div class="cl-wrap">
+      <span class="cl-kicker">课程重点与衍生方向</span>
+      <h2 class="cl-h2">核心模块与可组合专题</h2>
+      <div class="cl-grid-2">
+        <div class="cl-card">
+          <span class="cl-card-tag">课堂核心重点</span>
+          <h3>重点掌握的 3 件事</h3>
+          <ul class="cl-list">
+            {course.points.map((pt) => (
+              <li>{pt}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="cl-card">
+          <span class="cl-card-tag">可组合课纲</span>
+          <h3>同一主题下的进阶与专题</h3>
+          <ul class="cl-list">
+            {course.variants.map((v) => (
+              <li><strong>{v}</strong></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section" id="outcome">
+    <div class="cl-wrap">
+      <span class="cl-kicker">学员收获与课前准备</span>
+      <h2 class="cl-h2">课堂产出与环境确认</h2>
+      <div class="cl-grid-2">
+        <div class="cl-card">
+          <span class="cl-card-tag">预期课堂成果</span>
+          <h3>{course.outcome}</h3>
+          <p>具体成果以企业账号权限、软件许可条件及班型约定为准；如需对接企业生产系统，建议先以开发/测试环境完成验证。</p>
+        </div>
+        <div class="cl-card">
+          <span class="cl-card-tag">课前环境检查</span>
+          <h3>开课前建议确认</h3>
+          <ul class="cl-list">
+            {requirements.map((req) => (
+              <li>{req}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {course.clients.length > 0 && (
+    <section class="cl-section cl-section-tint" id="delivery">
+      <div class="cl-wrap">
+        <span class="cl-kicker">真实交付记录</span>
+        <h2 class="cl-h2">已累计交付 {course.sessions} 场（{course.clientCount} 家企业及组织）</h2>
+        <p class="cl-p">
+          以下为部分已记录的培训主题与场次（统计口径截至 2026 年 12 月，含直接签约与机构合作交付；企业名称仅用于说明交付经验与学员来源，不代表企业公开背书）。
+        </p>
+        <div class="cl-table-wrap">
+          <table class="cl-table">
+            <thead>
+              <tr>
+                <th>企业 / 组织</th>
+                <th>场次</th>
+                <th>相关交付主题</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topClients.map((cl) => (
+                <tr>
+                  <td><strong>{cl.name}</strong></td>
+                  <td>{cl.sessions} 场</td>
+                  <td>{cl.topics.join('；')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CourseSample
+    slug={course.slug}
+    from={`course-${course.slug}`}
+    title={course.title}
+    meta={[
+      { label: '适合对象', value: course.audience },
+      { label: '建议时长', value: course.duration },
+      { label: '核心产出', value: course.outcome },
+    ]}
+    modules={course.variants.length > 1 ? course.variants : course.points}
+    requirements={requirements}
+    outcome={`${course.outcome}；具体成果按账号权限、许可条件与班型约定。`}
+  />
+
+  {caseTitle && caseSummary && (
+    <section class="cl-section" id="case">
+      <div class="cl-wrap">
+        <span class="cl-kicker">脱敏场景示例</span>
+        <h2 class="cl-h2">{caseTitle}</h2>
+        <div class="cl-case">
+          <p>{caseSummary}</p>
+          {caseBullets.length > 0 && (
+            <ul class="cl-list">
+              {caseBullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+          <p class="cl-case-note">
+            说明：以上为课堂练习与方案讨论的典型脱敏场景，不指代具体企业，也不构成上线或收益承诺。
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="cl-section cl-section-tint" id="faq">
+    <div class="cl-wrap">
+      <span class="cl-kicker">常见问题</span>
+      <h2 class="cl-h2">关于 {course.title}</h2>
+      <div class="cl-faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-section" id="related">
+    <div class="cl-wrap">
+      <span class="cl-kicker">相关课程与资源</span>
+      <h2 class="cl-h2">继续了解</h2>
+      <div class="cl-related">
+        {related.map((r) => (
+          <a href={r.href}>
+            <strong>{r.title}</strong>
+            <span>{r.desc}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</CourseLanding>

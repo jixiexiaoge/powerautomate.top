@@ -1,0 +1,52 @@
+---
+import CoreCourseLanding from '../../components/CoreCourseLanding.astro';
+---
+
+<CoreCourseLanding
+  slug="power-apps"
+  pagePath="/courses/power-apps/"
+  title="Power Apps 企业培训｜低代码业务应用开发、Power Fx 与 Dataverse 实战"
+  description="Power Apps 低代码业务应用开发企业内训：已交付 15 场。覆盖画布应用、Power Fx 公式、SharePoint/Dataverse 数据源、审批联动与发布权限管理。"
+  keywords="Power Apps 培训,Power Apps 企业内训,低代码培训,Power Fx 教学,Dataverse 培训,Power Platform 开发,朱栋,机械小鸽"
+  h1="Power Apps 低代码业务应用开发培训"
+  lead="面向业务骨干与 IT 的低代码实战课，已累计交付 15 场。从画布应用、Power Fx 与表单查询做起，接入 SharePoint / Dataverse 并联动 Power Automate 审批通知，当堂搭出可提交和查询记录的业务小应用。"
+  workload="PT6H"
+  extraRequirements={[
+    '确认 Power Platform 开发/测试环境可用，避免直接在生产环境演练',
+    '确认 SharePoint 列表或 Dataverse 表的读写权限及环境许可类型',
+    '建议提前梳理 1 个轻量业务表单需求（如巡检记录、申请台账或设备报修）',
+  ]}
+  caseTitle="典型场景：替代线下 Excel 台账的轻量业务应用"
+  caseSummary="设备报修、访客登记、现场巡检与物料申请等场景往往依赖微信群与 Excel 传来传去。课程带学员按闭环思路亲手搭建："
+  caseBullets={[
+    '数据模型设计：对比 Excel、SharePoint 列表与 Dataverse 的选型边界',
+    '页面与交互：完成列表浏览、搜索筛选、表单新增编辑与移动端适配',
+    'Power Fx 核心公式：掌握常用筛选、校验、状态切换与条件显示写法',
+    '审批与发布：联动 Power Automate 自动发通知、走审批，并配置应用共享权限',
+  ]}
+  faqs={[
+    {
+      q: '不会写代码的业务骨干能学会 Power Apps 吗？',
+      a: '可以。Power Apps 画布应用的交互逻辑和 Power Fx 公式类似 Excel 函数，业务同事很容易理解；涉及复杂数据权限、Dataverse 架构与发布治理时，可与 IT 同事分工协作。',
+    },
+    {
+      q: 'SharePoint 列表和 Dataverse 怎么选？',
+      a: '轻量台账、小团队应用且无额外许可预算时，常用 SharePoint 列表快速验证；需要强关系建模、精细行级权限、较高数据量与规范化 ALM 时，建议评估 Dataverse。',
+    },
+    {
+      q: 'Power Apps 和 Copilot Studio 交互式表单怎么选？',
+      a: '高频、多字段、需可视化列表和复杂筛选的业务管理适合 Power Apps；轻量化、以自然语言收集信息并发起流程的场景，也可以通过 Copilot Studio 交互卡片完成。',
+    },
+    {
+      q: '1 天课程够吗，还是建议 2 天？',
+      a: '1 天可完成单表增删改查画布应用与基础 Power Fx 练习；2 天版增加关联多表、移动端扫码/拍照、审批流集成与发布权限治理。',
+    },
+  ]}
+  related={[
+    { href: '/courses/power-automate/', title: 'Power Automate 云端自动化', desc: '为 Power Apps 提供审批流、邮件通知与跨系统同步' },
+    { href: '/courses/power-bi/', title: 'Power BI 数据分析与可视化实战', desc: '把应用采集的业务数据直接做成管理看板' },
+    { href: '/courses/copilot-studio/', title: 'Copilot Studio 企业智能体培训', desc: '探索对话式录单与知识问答智能体' },
+    { href: '/cases/copilot-studio/Power-Platform-Cards/', title: 'Power Platform 知识卡片（10 张）', desc: '一图看懂五大组件、Dataverse、21V 与连接器' },
+    { href: '/courses/', title: '完整 23 门课程与选课指南', desc: '9 大系列、6 条选课路径与 5 大业务场景' },
+  ]}
+/>
