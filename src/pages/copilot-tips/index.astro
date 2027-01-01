@@ -122,8 +122,9 @@ const jsonLd = [
         <div class="tips-hero-actions">
           <a class="tips-btn tips-btn-primary" href="#free-lessons">免费学习 18 项 ↓</a>
           <a class="tips-btn tips-btn-ghost" href="#catalog">浏览全部 148 项 ↓</a>
-          <a class="tips-hero-link" href="/?from=tips#contact">获取企业内训方案 →</a>
+          <a class="tips-hero-link" href="/?course=microsoft-365-copilot&from=tips#contact">获取企业内训方案 →</a>
           <a class="tips-hero-link" href="/copilot-skill-tree/">打开 Copilot 技能树 →</a>
+          <a class="tips-hero-link" href="/courses/microsoft-365-copilot/">查看企业内训课程 →</a>
         </div>
         <dl class="tips-stats">
           <div>
@@ -286,7 +287,7 @@ const jsonLd = [
           </p>
         </div>
         <div class="tips-cta-actions">
-          <a class="tips-btn tips-btn-primary" href="/?from=tips#contact">获取企业内训方案</a>
+          <a class="tips-btn tips-btn-primary" href="/?course=microsoft-365-copilot&from=tips#contact">获取企业内训方案</a>
           <a class="tips-cta-link" href="/courses/microsoft-365-copilot/">查看 Microsoft 365 Copilot 课程 →</a>
         </div>
       </div>
@@ -306,7 +307,7 @@ const jsonLd = [
       <div class="tips-dock-actions">
         <button type="button" class="tips-dock-btn" id="tipsCopy">复制咨询清单</button>
         <button type="button" class="tips-dock-btn" id="tipsReset">清空选择</button>
-        <a class="tips-dock-btn tips-dock-btn-primary" id="tipsContact" href="/?from=tips#contact">带入咨询表单 →</a>
+        <a class="tips-dock-btn tips-dock-btn-primary" id="tipsContact" href="/?course=microsoft-365-copilot&from=tips#contact">带入咨询表单 →</a>
       </div>
     </div>
   </div>
@@ -1243,7 +1244,7 @@ const jsonLd = [
             : '可复制清单与团队沟通，或直接带入咨询表单';
     }
     if (contactLink) {
-      contactLink.href = n > 0 ? `/?from=tips&tips=${sortedSelected().slice(0, MAX_TIPS).join(',')}#contact` : '/?from=tips#contact';
+      contactLink.href = n > 0 ? `/?course=microsoft-365-copilot&from=tips&tips=${sortedSelected().slice(0, MAX_TIPS).join(',')}#contact` : '/?course=microsoft-365-copilot&from=tips#contact';
     }
   }
 

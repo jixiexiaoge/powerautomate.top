@@ -42,6 +42,7 @@ const contacts = [
         提交后会生成一封需求邮件，也可以复制内容通过微信发送。常驻苏州，支持线上 / 线下 / 混合式交付。
       </p>
       <p class="contact-channel-note">在线咨询采用邮件方式：提交后生成需求邮件，请在邮箱中确认发送；急事可直接拨打 / 微信 133 4581 8119（朱栋）。</p>
+      <p class="contact-channel-note">邮件草稿可能包含本次访问的公开入口和推广渠道，便于了解您从哪里看到课程；不会自动提交您的身份或需求信息。</p>
     </div>
 
     <div class="inquiry-grid">
@@ -542,11 +543,15 @@ const contacts = [
     insights: ['文章页', 'Article page'],
     about: ['讲师介绍页', 'About page'],
     tips: ['148 项技巧目录', '148 Copilot tips catalog'],
+    'tips-lesson': ['Copilot 免费微课', 'Copilot free lesson'],
+    'cases-agents': ['M365 内置 Agents', 'M365 built-in agents'],
+    'cases-office-cards': ['M365 Copilot 办公卡', 'M365 Copilot office cards'],
+    'cases-platform-cards': ['Power Platform 知识卡', 'Power Platform knowledge cards'],
   };
   const query = new URLSearchParams(window.location.search);
   const fromKey = query.get('from') || '';
   const fromEntry =
-    FROM_LABELS[fromKey] ||
+    (Object.prototype.hasOwnProperty.call(FROM_LABELS, fromKey) ? FROM_LABELS[fromKey] : null) ||
     (location.pathname === '/' ? ['首页', 'Home page'] : location.pathname.startsWith('/courses/') ? ['课程体系', 'Courses'] : null);
   const COURSE_ALIASES: Record<string, string> = {
     'power-automate': 'power-automate-cloud',
@@ -659,6 +664,9 @@ const contacts = [
         : '';
       const fromZh = fromEntry ? fromEntry[0] : '';
       const fromEn = fromEntry ? fromEntry[1] : '';
+      const attribution = (window as any).siteAttribution?.get?.();
+      const channel = attribution?.source ? [attribution.source, attribution.medium, attribution.campaign].filter(Boolean).join(" / ") : "";
+      const landing = attribution?.landing || "";
 
       if (!company || !contact || !need) {
         if (formError) {
@@ -683,6 +691,8 @@ const contacts = [
             size ? 'Expected attendees: ' + size : '',
             date ? 'Preferred date: ' + date : '',
             fromEn ? 'Source page: ' + fromEn : '',
+            channel ? 'Discovery channel: ' + channel : '',
+            landing ? 'Landing page: ' + landing : '',
             '',
             '(Submitted from the training inquiry form on powerautomate.top)',
           ].filter(Boolean)
@@ -698,6 +708,8 @@ const contacts = [
             size ? '预计人数：' + size : '',
             date ? '期望日期：' + date : '',
             fromZh ? '来源页面：' + fromZh : '',
+            channel ? '发现渠道：' + channel : '',
+            landing ? '首次进入页面：' + landing : '',
             '',
             '（来自 powerautomate.top 内训需求表单）',
           ].filter(Boolean);

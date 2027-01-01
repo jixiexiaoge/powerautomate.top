@@ -179,6 +179,10 @@ const jsonLd = [
       </div>
     </section>
 
+    <section class="st-cta st-cta-early" aria-label="学习路径">
+      <div class="st-container"><div class="st-cta-card"><div><span class="st-cta-kicker">从免费体验到团队实训</span><h2>找到想学的场景，再按岗位安排课程</h2><p>先试上面的公开案例，或浏览 148 项技巧与 18 项免费微课；需要现场实操时，把团队岗位和许可告诉我，再决定课程内容。</p></div><div class="st-cta-actions"><a class="st-cta-btn st-cta-btn-primary" href="/copilot-tips/#free-lessons">免费微课与技巧目录 →</a><a class="st-cta-btn st-cta-btn-ghost" href="/?course=microsoft-365-copilot&from=skill-tree#contact">获取企业内训方案</a></div></div></div>
+    </section>
+
     <!-- ======================= 技能树：桌面导图 / 手机任务列表 ======================= -->
     <section class="st-explorer" id="skills">
       <div class="st-container">
@@ -331,7 +335,7 @@ const jsonLd = [
           </div>
           <div class="st-cta-actions">
             <a class="st-cta-btn st-cta-btn-primary" href="/courses/microsoft-365-copilot/">查看 Microsoft 365 Copilot 课程</a>
-            <a class="st-cta-btn st-cta-btn-ghost" href="/?from=skill-tree#contact">获取企业内训方案</a>
+            <a class="st-cta-btn st-cta-btn-ghost" href="/?course=microsoft-365-copilot&from=skill-tree#contact">获取企业内训方案</a>
             <a class="st-cta-btn st-cta-btn-text" href="/copilot-tips/">查看 148 项技巧目录 →</a>
             <a class="st-cta-btn st-cta-btn-text" href="/courses/">浏览全部 23 门课程 →</a>
           </div>
@@ -1118,6 +1122,8 @@ const jsonLd = [
   .st-cta {
     padding: 0 0 64px;
   }
+  .st-cta-early { padding-bottom: 24px; }
+  .st-cta-early .st-cta-card { padding: clamp(18px, 3vw, 28px); }
   .st-cta-card {
     display: flex;
     flex-wrap: wrap;
